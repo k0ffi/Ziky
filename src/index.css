@@ -104,6 +104,7 @@
   }
 
   body {
+      font-family: system-ui, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
     line-height: inherit;
   }
 
