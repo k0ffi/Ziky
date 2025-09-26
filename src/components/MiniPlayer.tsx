@@ -1,6 +1,6 @@
 import { Play, Pause, SkipBack, SkipForward } from 'lucide-react';
 import { Button } from './ui/button';
-import { Track } from './Playlist';
+import type {Track} from './Playlist';
 
 interface MiniPlayerProps {
   currentTrack: Track | null;

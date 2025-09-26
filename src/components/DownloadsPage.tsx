@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Plus, Download } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { DownloadList, DownloadItem } from './DownloadList';
+import { DownloadList, type DownloadItem } from './DownloadList';
 
 interface DownloadsPageProps {
   downloads: DownloadItem[];

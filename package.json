@@ -33,6 +33,8 @@
             "clsx": "*",
             "cmdk": "^1.1.1",
             "embla-carousel-react": "^8.6.0",
+            "google-protobuf": "^4.0.0",
+            "grpc-web": "^2.0.2",
             "input-otp": "^1.4.2",
             "lucide-react": "^0.487.0",
             "next-themes": "^0.4.6",
@@ -48,6 +50,7 @@
             "vaul": "^1.1.2"
       },
       "devDependencies": {
+            "@types/google-protobuf": "^3.15.12",
             "@types/node": "^20.10.0",
             "@types/react": "^19.1.13",
             "@types/react-dom": "^19.1.9",
@@ -55,10 +58,9 @@
             "vite": "^5.4.20",
             "vite-plugin-pwa": "^1.0.3"
       },
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  }
-
+      "scripts": {
+            "dev": "vite",
+            "build": "vite build",
+            "preview": "vite preview"
+      }
 }

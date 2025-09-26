@@ -2,13 +2,14 @@ import { Download, X, CheckCircle, Clock } from 'lucide-react';
 import { Button } from './ui/button';
 import { ScrollArea } from './ui/scroll-area';
 
-export interface DownloadItem {
-  id: string;
-  url: string;
-  title?: string;
-  status: 'pending' | 'downloading' | 'completed' | 'error';
-  progress?: number;
-}
+export type DownloadItem = {
+    id: string;
+    url: string;
+    title?: string;
+    status: "pending" | "downloading" | "completed" | "failed" | "error";
+    progress: number;
+};
+
 
 interface DownloadListProps {
   items: DownloadItem[];

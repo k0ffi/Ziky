@@ -1,6 +1,6 @@
 import { Play, Music } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
-import { Track } from './Playlist';
+import type {Track} from './Playlist';
 
 interface LibraryPageProps {
   tracks: Track[];

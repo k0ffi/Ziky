@@ -1,6 +1,6 @@
 import { Cover } from './Cover';
 import { Controls } from './Controls';
-import { Playlist, Track } from './Playlist';
+import { Playlist, type Track } from './Playlist';
 
 interface PlayerPageProps {
   currentTrack: Track | null;
