@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-srv
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/use-regex: 'true'  
+spec: 
+  rules:
+    - host: repostify.local
+      http: 
+        paths: 
+          - path: /api/Musique
+            pathType: Prefix
+            backend:
+              service:
+                name: musiqueservice-clusterip-srv
+                port: 
+                  number: 80
+          - path: /api/Album
+            pathType: Prefix
+            backend:
+              service:
+                name: albumservice-clusterip-srv
+                port: 
+                  number: 80

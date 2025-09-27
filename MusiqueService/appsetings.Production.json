@@ -1,0 +1,7 @@
+
+
+
+{
+
+    "AlbumService ": "http://albumservice-clusterip-srv:80/api/Album"
+}

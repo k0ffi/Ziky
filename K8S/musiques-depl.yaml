@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: musiques-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: musiqueservice
+  template:
+    metadata:
+      labels:
+        app: musiqueservice
+    spec:
+      containers:
+        - name: musiqueservice
+          image: k0ffi/musiqueservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: musiqueservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: musiqueservice
+  ports:
+  - name: musiqueservice
+    protocol: TCP  
+    port: 80
+    targetPort: 8080
+        

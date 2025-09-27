@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: albums-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: albumservice
+  template:
+    metadata:
+      labels:
+        app:  albumservice
+    spec:
+      containers:
+        - name: albumservice
+          image: k0ffi/albumservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: albumservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: albumservice
+  ports:
+  - name: albumservice
+    protocol: TCP  
+    port: 80
+    targetPort: 8080
+        
