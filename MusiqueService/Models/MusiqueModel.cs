@@ -14,8 +14,6 @@ namespace MusiqueService.Models
         [Required]
         public string Artiste { get; set; }    // artiste ou groupe
 
-        public string Album { get; set; }      // nom de l'album
-        [Required]
         public string Genre { get; set; }      // genre musical ()
         [Required]
         public double Duree { get; set; }    // durée du morceau en minutes

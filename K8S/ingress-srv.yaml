@@ -24,3 +24,10 @@ spec:
                 name: albumservice-clusterip-srv
                 port: 
                   number: 80
+          -- path: /api/Youtube
+            pathType: Prefix
+            backend:
+              service:
+                name: youtubeservice-clusterip-srv
+                port: 
+                  number: 80

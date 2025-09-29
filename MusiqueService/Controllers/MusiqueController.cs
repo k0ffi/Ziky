@@ -6,6 +6,7 @@ using MusiqueService.Data;
 using MusiqueService.Dtos;
 using MusiqueService.Models;
 using MusiqueService.SyncDataService.Http;
+using MusiqueService.AsyncDataServices;
 namespace MusiqueService.Controllers
 {
      [Route("api/[controller]")]
@@ -16,16 +17,19 @@ namespace MusiqueService.Controllers
         readonly IMusiqueRepo _repository;
         readonly IMapper _mapper;   
         readonly IAlbumDataClient  _albumDataClient; 
-        readonly ILogger<MusiqueController> _logger; // After 
+        readonly ILogger<MusiqueController> _logger; // After
+        readonly IMessageBusClient _messageBusClient;
         public MusiqueController(IMusiqueRepo repository,
         IMapper mapper,
 
-        IAlbumDataClient albumDataClient)
+        IAlbumDataClient albumDataClient,
+        IMessageBusClient messageBusClient)
         {
             _repository = repository;
             _mapper = mapper;
             _albumDataClient = albumDataClient;
-           // _logger = logger; // After
+            // _logger = logger; // After
+            _messageBusClient = messageBusClient; 
         }
 
 
@@ -68,6 +72,22 @@ namespace MusiqueService.Controllers
                 
                 Console.WriteLine("--> Could not send synchronously:" + ex.Message);
             }*/
+
+            // send async message
+            try
+            {
+                var musiquePublishedDto = _mapper.Map<MusiquePublishedDto>(musiqueReadDto);
+
+                musiquePublishedDto.Event = "Musique_Published"; 
+                _messageBusClient.PublishNewMusique(musiquePublishedDto); 
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Could not send asynchronously : {ex.Message}");
+            }
+
+            // publish to message bus
+
             return CreatedAtRoute(nameof(GetMusiqueById), new { Id = musiqueReadDto.Id }, musiqueReadDto);
         }
        

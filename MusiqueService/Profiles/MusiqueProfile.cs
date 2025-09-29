@@ -15,6 +15,8 @@ namespace MusiqueService.Profiles
             // Reverse mapping for write operations 
             // Target -> source ( write operations)
             CreateMap<MusiqueWriteDto, MusiqueModel>();
+
+            CreateMap<MusiqueReadDto, MusiquePublishedDto>();
         }
     }
 }
