@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { PlayerPage } from './components/PlayerPage';
 import { DownloadsPage } from './components/DownloadsPage';
@@ -46,6 +46,21 @@ export default function App() {
     const [library] = useState<Track[]>(mockTracks);
     const [downloads, setDownloads] = useState<DownloadItem[]>([]);
 
+    // 🌙 Ajout du mode sombre
+    const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+    useEffect(() => {
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    };
+
     const handlePlayPause = () => {
         setIsPlaying(!isPlaying);
     };
@@ -83,7 +98,7 @@ export default function App() {
             url,
             title: `Track from ${new URL(url).hostname}`,
             status: 'pending',
-            progress: 0, // 👈 ajouté pour cohérence
+            progress: 0,
         };
         setDownloads([...downloads, newDownload]);
     };
@@ -94,7 +109,6 @@ export default function App() {
 
     function toSafeInt32(n: number | string): number {
         const num = typeof n === "string" ? parseInt(n, 10) : n;
-        // clamp dans la plage int32
         const INT32_MAX = 2147483647;
         const INT32_MIN = -2147483648;
         if (num > INT32_MAX) return num % INT32_MAX;
@@ -106,7 +120,6 @@ export default function App() {
         for (const item of downloads) {
             if (item.status !== "pending") continue;
 
-            // Marquer comme "downloading"
             setDownloads(prev =>
                 prev.map(d =>
                     d.id === item.id
@@ -116,11 +129,9 @@ export default function App() {
             );
 
             try {
-                // 👇 Appel gRPC-Web
                 const res = await sendLink(item.url, toSafeInt32(item.id));
                 console.log("✅ Backend response:", res);
 
-                // Mettre l’item en "completed"
                 setDownloads(prev =>
                     prev.map(d =>
                         d.id === item.id
@@ -130,7 +141,6 @@ export default function App() {
                 );
             } catch (err) {
                 console.error("❌ Erreur backend:", err);
-                // Mettre en "failed"
                 setDownloads(prev =>
                     prev.map(d =>
                         d.id === item.id
@@ -183,14 +193,23 @@ export default function App() {
     };
 
     return (
-        <div className="h-screen flex bg-background text-foreground">
+        <div className="h-screen flex bg-background text-foreground dark:bg-gray-900 dark:text-gray-100 relative">
+            {/* Bouton toggle mode sombre */}
+            <button
+                onClick={toggleTheme}
+                className="absolute top-2 right-2 px-3 py-1 rounded-md
+                           bg-muted text-sm text-foreground dark:bg-gray-800 dark:text-gray-100 hover:bg-accent"
+            >
+                {theme === 'light' ? ' Dark' : 'Light'}
+            </button>
+
             {/* Sidebar */}
             <div className="hidden md:block flex-shrink-0">
                 <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
             </div>
 
             {/* Mobile navigation */}
-            <div className="md:hidden fixed top-0 left-0 right-0 bg-background border-b border-border z-10">
+            <div className="md:hidden fixed top-0 left-0 right-0 bg-background border-b border-border z-10 dark:bg-gray-900 dark:border-gray-700">
                 <div className="flex">
                     {['player', 'downloads', 'library'].map((tab) => (
                         <button
@@ -199,7 +218,7 @@ export default function App() {
                             className={`flex-1 py-3 px-4 text-sm capitalize ${
                                 activeTab === tab
                                     ? 'text-primary border-b-2 border-primary'
-                                    : 'text-muted-foreground'
+                                    : 'text-muted-foreground dark:text-gray-400'
                             }`}
                         >
                             {tab}
