@@ -3,7 +3,7 @@
     "music_id": "b9921306-a68d-492b-8b00-31f7cc4b2ab9",
     "titre": "Golden Brown x Female cover ( 𝙨𝙡𝙤𝙬𝙚𝙙 + 𝙧𝙚𝙫𝙚𝙧𝙗 ) | 𝘿𝙖𝙠𝙞𝙟𝙠𝙤",
     "artiste": "Kvkslvr.",
-    "album": "\u003cnil\u003e",
+    "album": "\u003cni nl\u003e",
     "genre": "\u003cnil\u003e",
     "duree": 5.466666666666667,
     "date_sortie": "2025-09-20T00:00:00Z",
@@ -18,6 +18,27 @@
       "type": "image/jpeg",
       "path": "covers/ba8b7fc8-fcc9-4ea6-b2fc-a2641bb07e2e.jpg",
       "filename": "ba8b7fc8-fcc9-4ea6-b2fc-a2641bb07e2e.jpg"
+    }
+  },
+  {
+    "music_id": "a6502cc2-0221-4a1b-97fe-e65a15cfefd8",
+    "titre": "The Family Jewels",
+    "artiste": "MARINA",
+    "album": "The Family Jewels",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.1,
+    "date_sortie": "2021-09-24T00:00:00Z",
+    "audio": {
+      "file_id": "a1e5fb25-3e17-4770-bd97-2f0b3616d08f",
+      "type": "audio/mpeg",
+      "path": "storage/a1e5fb25-3e17-4770-bd97-2f0b3616d08f-a1e5fb25-3e17-4770-bd97-2f0b3616d08f.mp3",
+      "filename": "a1e5fb25-3e17-4770-bd97-2f0b3616d08f.mp3"
+    },
+    "cover": {
+      "file_id": "2ff194b0-356e-4313-9b42-20e91985f548",
+      "type": "image/jpeg",
+      "path": "storage/2ff194b0-356e-4313-9b42-20e91985f548-2ff194b0-356e-4313-9b42-20e91985f548.jpg",
+      "filename": "2ff194b0-356e-4313-9b42-20e91985f548.jpg"
     }
   }
 ]

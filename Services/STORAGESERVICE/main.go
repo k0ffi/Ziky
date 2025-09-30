@@ -1,21 +1,45 @@
 package main
 
 import (
-  "fmt"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
 )
 
-//TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
+func uploadHandler(w http.ResponseWriter, r *http.Request) {
+	r.ParseMultipartForm(10 << 20) // 10MB max
+
+	file, handler, err := r.FormFile("file")
+	if err != nil {
+		http.Error(w, "invalid file", http.StatusBadRequest)
+		return
+	}
+	defer file.Close()
+
+	fileID := r.FormValue("file_id")
+	fileType := r.FormValue("type")
+
+	// Choisir répertoire
+	dir := "storage"
+	os.MkdirAll(dir, 0755)
+
+	savePath := filepath.Join(dir, fmt.Sprintf("%s-%s", fileID, handler.Filename))
+	out, _ := os.Create(savePath)
+	defer out.Close()
+	io.Copy(out, file)
+
+	resp := map[string]string{
+		"path": savePath,
+		"type": fileType,
+	}
+	json.NewEncoder(w).Encode(resp)
+}
 
 func main() {
-  //TIP <p>Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
-  // to see how GoLand suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
-  s := "gopher"
-  fmt.Printf("Hello and welcome, %s!\n", s)
-
-  for i := 1; i <= 5; i++ {
-	//TIP <p>To start your debugging session, right-click your code in the editor and select the Debug option.</p> <p>We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-	// for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.</p>
-	fmt.Println("i =", 100/i)
-  }
+	http.HandleFunc("/upload", uploadHandler)
+	fmt.Println("🚀 Service stockage démarré sur :9000")
+	http.ListenAndServe(":9000", nil)
 }

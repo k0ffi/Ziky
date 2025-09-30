@@ -1,10 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io"
+	"mime/multipart"
 	"net/http"
 	"os"
 	"os/exec"
@@ -18,7 +20,6 @@ import (
 
 // ================= Structures =================
 
-// Info sur un fichier (audio ou image)
 type FileInfo struct {
 	FileID   string `json:"file_id"`
 	Type     string `json:"type"`
@@ -26,7 +27,6 @@ type FileInfo struct {
 	Filename string `json:"filename"`
 }
 
-// Info sur une musique + références fichiers
 type MusicInfo struct {
 	MusicID    string    `json:"music_id"`
 	Titre      string    `json:"titre"`
@@ -42,7 +42,6 @@ type MusicInfo struct {
 
 // ================= Utils =================
 
-// Détermine le binaire yt-dlp selon l'OS
 func getYtDlpPath() string {
 	switch runtime.GOOS {
 	case "windows":
@@ -54,7 +53,7 @@ func getYtDlpPath() string {
 	}
 }
 
-// Téléchargement d’un fichier (ex: cover image)
+// Téléchargement cover locale
 func downloadFile(url, filename string) error {
 	resp, err := http.Get(url)
 	if err != nil {
@@ -72,7 +71,58 @@ func downloadFile(url, filename string) error {
 	return err
 }
 
-// Envoi du JSON à RabbitMQ
+// Upload vers service stockage
+func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
+	storageURL := "http://localhost:9000/upload"
+
+	file, err := os.Open(filePath)
+	if err != nil {
+		return "", err
+	}
+	defer file.Close()
+
+	body := &bytes.Buffer{}
+	writer := multipart.NewWriter(body)
+
+	part, err := writer.CreateFormFile("file", filepath.Base(filePath))
+	if err != nil {
+		return "", err
+	}
+	if _, err := io.Copy(part, file); err != nil {
+		return "", err
+	}
+
+	// métadonnées
+	writer.WriteField("file_id", fileID)
+	writer.WriteField("type", fileType)
+	writer.Close()
+
+	req, err := http.NewRequest("POST", storageURL, body)
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Content-Type", writer.FormDataContentType())
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("upload failed: %s", resp.Status)
+	}
+
+	var res map[string]string
+	if err := json.NewDecoder(resp.Body).Decode(&res); err != nil {
+		return "", err
+	}
+
+	return res["path"], nil
+}
+
+// Publier dans RabbitMQ
 func publishToRabbit(info MusicInfo) error {
 	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
 	if err != nil {
@@ -88,11 +138,7 @@ func publishToRabbit(info MusicInfo) error {
 
 	q, err := ch.QueueDeclare(
 		"Musique_Published",
-		true,  // durable
-		false, // auto-delete
-		false, // exclusive
-		false, // no-wait
-		nil,
+		true, false, false, false, nil,
 	)
 	if err != nil {
 		return fmt.Errorf("queue declare error: %v", err)
@@ -107,14 +153,9 @@ func publishToRabbit(info MusicInfo) error {
 	defer cancel()
 
 	err = ch.PublishWithContext(ctx,
-		"",     // default exchange
-		q.Name, // routing key
-		false,
-		false,
-		amqp.Publishing{
-			ContentType: "application/json",
-			Body:        body,
-		})
+		"", q.Name, false, false,
+		amqp.Publishing{ContentType: "application/json", Body: body},
+	)
 	if err != nil {
 		return fmt.Errorf("publish error: %v", err)
 	}
@@ -123,31 +164,24 @@ func publishToRabbit(info MusicInfo) error {
 	return nil
 }
 
-// Sauvegarde dans musique.json (logs locaux)
+// Sauvegarde locale dans musique.json
 func saveToJSON(info MusicInfo, filename string) error {
 	var musiques []MusicInfo
-
-	// Charger l’existant si le fichier existe
 	if _, err := os.Stat(filename); err == nil {
 		data, err := os.ReadFile(filename)
 		if err == nil && len(data) > 0 {
 			_ = json.Unmarshal(data, &musiques)
 		}
 	}
-
-	// Ajouter la nouvelle musique
 	musiques = append(musiques, info)
-
-	// Réécrire tout le fichier
 	data, err := json.MarshalIndent(musiques, "", "  ")
 	if err != nil {
 		return err
 	}
-
 	return os.WriteFile(filename, data, 0644)
 }
 
-// ================= Fonction Principale =================
+// ================= Main Logic =================
 
 func ytbtomp3(link string, id int) error {
 	app := getYtDlpPath()
@@ -201,11 +235,16 @@ func ytbtomp3(link string, id int) error {
 	}
 
 	// --- Associer fichier audio ---
+	audioPath, err := uploadFileToStorage(audioFilename, audioID, "audio/mpeg")
+	if err != nil {
+		fmt.Println("⚠️ Erreur upload audio:", err)
+		audioPath = audioFilename // fallback local
+	}
 	info.Audio = FileInfo{
 		FileID:   audioID,
 		Type:     "audio/mpeg",
-		Path:     audioFilename,
-		Filename: audioFilename,
+		Path:     audioPath,
+		Filename: filepath.Base(audioFilename),
 	}
 
 	// --- Cover ---
@@ -215,10 +254,15 @@ func ytbtomp3(link string, id int) error {
 	if thumb, ok := meta["thumbnail"].(string); ok {
 		if err := downloadFile(thumb, coverPath); err == nil {
 			fmt.Println("🖼️ Cover téléchargée ->", coverPath)
+			uploadedCoverPath, err := uploadFileToStorage(coverPath, coverID, "image/jpeg")
+			if err != nil {
+				fmt.Println("⚠️ Erreur upload cover:", err)
+				uploadedCoverPath = coverPath // fallback
+			}
 			info.Cover = FileInfo{
 				FileID:   coverID,
 				Type:     "image/jpeg",
-				Path:     coverPath,
+				Path:     uploadedCoverPath,
 				Filename: filepath.Base(coverPath),
 			}
 		} else {
@@ -231,7 +275,7 @@ func ytbtomp3(link string, id int) error {
 		return fmt.Errorf("RabbitMQ publish failed: %v", err)
 	}
 
-	// 💾 Sauvegarde dans musique.json
+	// 💾 Sauvegarde locale
 	if err := saveToJSON(info, "musique.json"); err != nil {
 		fmt.Println("⚠️ Erreur sauvegarde musique.json:", err)
 	} else {
