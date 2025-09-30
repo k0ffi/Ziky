@@ -10,7 +10,7 @@ import (
 )
 
 func uploadHandler(w http.ResponseWriter, r *http.Request) {
-	r.ParseMultipartForm(10 << 20) // 10MB max
+	r.ParseMultipartForm(50 << 20) // 50MB max
 
 	file, handler, err := r.FormFile("file")
 	if err != nil {
@@ -20,19 +20,30 @@ func uploadHandler(w http.ResponseWriter, r *http.Request) {
 	defer file.Close()
 
 	fileID := r.FormValue("file_id")
-	fileType := r.FormValue("type")
+	fileType := r.FormValue("type") // "audio/mpeg" ou "image/jpeg"
 
-	// Choisir répertoire
-	dir := "storage"
+	// Détermine dossier en fonction du type
+	baseDir := "storage"
+	var subDir string
+	if fileType == "audio/mpeg" {
+		subDir = "music"
+	} else if fileType == "image/jpeg" {
+		subDir = "cover"
+	} else {
+		subDir = "other"
+	}
+
+	dir := filepath.Join(baseDir, subDir)
 	os.MkdirAll(dir, 0755)
 
+	// Construit chemin final
 	savePath := filepath.Join(dir, fmt.Sprintf("%s-%s", fileID, handler.Filename))
 	out, _ := os.Create(savePath)
 	defer out.Close()
 	io.Copy(out, file)
 
 	resp := map[string]string{
-		"path": savePath,
+		"path": savePath, // ex: storage/music/uuid.mp3
 		"type": fileType,
 	}
 	json.NewEncoder(w).Encode(resp)
