@@ -12,21 +12,35 @@ import (
 	"runtime"
 	"time"
 
+	"github.com/google/uuid"
 	amqp "github.com/rabbitmq/amqp091-go"
 )
 
-// Structure pour les infos musique
-type MusicInfo struct {
-	Id         int       `json:"Id"`
-	Titre      string    `json:"Titre"`
-	Artiste    string    `json:"Artiste"`
-	Album      string    `json:"Album,omitempty"`
-	Genre      string    `json:"Genre"`
-	Duree      float64   `json:"Duree"`      // minutes
-	DateSortie time.Time `json:"DateSortie"` // date sortie
-	CoverURL   string    `json:"CoverURL"`
-	// URL cover
+// ================= Structures =================
+
+// Info sur un fichier (audio ou image)
+type FileInfo struct {
+	FileID   string `json:"file_id"`
+	Type     string `json:"type"`
+	Path     string `json:"path"`
+	Filename string `json:"filename"`
 }
+
+// Info sur une musique + références fichiers
+type MusicInfo struct {
+	MusicID    string    `json:"music_id"`
+	Titre      string    `json:"titre"`
+	Artiste    string    `json:"artiste"`
+	Album      string    `json:"album,omitempty"`
+	Genre      string    `json:"genre"`
+	Duree      float64   `json:"duree"`
+	DateSortie time.Time `json:"date_sortie"`
+
+	Audio FileInfo `json:"audio"`
+	Cover FileInfo `json:"cover"`
+}
+
+// ================= Utils =================
 
 // Détermine le binaire yt-dlp selon l'OS
 func getYtDlpPath() string {
@@ -40,7 +54,7 @@ func getYtDlpPath() string {
 	}
 }
 
-// Téléchargement de fichiers (cover notamment)
+// Téléchargement d’un fichier (ex: cover image)
 func downloadFile(url, filename string) error {
 	resp, err := http.Get(url)
 	if err != nil {
@@ -109,24 +123,53 @@ func publishToRabbit(info MusicInfo) error {
 	return nil
 }
 
-// Fonction principale pour télécharger + envoyer les infos
+// Sauvegarde dans musique.json (logs locaux)
+func saveToJSON(info MusicInfo, filename string) error {
+	var musiques []MusicInfo
+
+	// Charger l’existant si le fichier existe
+	if _, err := os.Stat(filename); err == nil {
+		data, err := os.ReadFile(filename)
+		if err == nil && len(data) > 0 {
+			_ = json.Unmarshal(data, &musiques)
+		}
+	}
+
+	// Ajouter la nouvelle musique
+	musiques = append(musiques, info)
+
+	// Réécrire tout le fichier
+	data, err := json.MarshalIndent(musiques, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile(filename, data, 0644)
+}
+
+// ================= Fonction Principale =================
+
 func ytbtomp3(link string, id int) error {
 	app := getYtDlpPath()
+	musicID := uuid.New().String()
 
-	// Étape 1 : téléchargement audio (si dispo)
-	downloadArgs := []string{"-x", "--audio-format", "mp3", "--audio-quality", "0", link}
+	// --- Audio ---
+	audioID := uuid.New().String()
+	audioFilename := fmt.Sprintf("%s.mp3", audioID)
+
+	downloadArgs := []string{"-x", "--audio-format", "mp3", "--audio-quality", "0", "-o", audioFilename, link}
 	cmd := exec.Command(app, downloadArgs...)
-	if _, err := cmd.CombinedOutput(); err != nil {
+	if output, err := cmd.CombinedOutput(); err != nil {
 		fmt.Printf("⚠️ Audio MP3 indisponible, tentative fallback M4A...\n")
-		fallbackArgs := []string{"-f", "140", link}
+		fmt.Println(string(output))
+		fallbackArgs := []string{"-f", "140", "-o", audioFilename, link}
 		cmdFallback := exec.Command(app, fallbackArgs...)
 		if fbOutput, fbErr := cmdFallback.CombinedOutput(); fbErr != nil {
 			fmt.Printf("❌ Échec du téléchargement audio : %v\nSortie: %s\n", fbErr, string(fbOutput))
 		}
-		fmt.Println("➡️ Continuation avec métadonnées uniquement")
 	}
 
-	// Étape 2 : métadonnées (toujours disponibles avec --skip-download)
+	// --- Métadonnées ---
 	args := []string{"--print-json", "--skip-download", link}
 	cmdMeta := exec.Command(app, args...)
 	outputMeta, err := cmdMeta.CombinedOutput()
@@ -139,8 +182,9 @@ func ytbtomp3(link string, id int) error {
 		return fmt.Errorf("json parse error: %v", err)
 	}
 
+	// --- Extraction infos ---
 	info := MusicInfo{
-		Id:      id,
+		MusicID: musicID,
 		Titre:   fmt.Sprintf("%v", meta["title"]),
 		Artiste: fmt.Sprintf("%v", meta["uploader"]),
 		Album:   fmt.Sprintf("%v", meta["album"]),
@@ -150,19 +194,33 @@ func ytbtomp3(link string, id int) error {
 	if dur, ok := meta["duration"].(float64); ok {
 		info.Duree = dur / 60.0
 	}
-	if dateStr, ok := meta["upload_date"].(string); ok {
-		if len(dateStr) == 8 {
-			if t, parseErr := time.Parse("20060102", dateStr); parseErr == nil {
-				info.DateSortie = t
-			}
+	if dateStr, ok := meta["upload_date"].(string); ok && len(dateStr) == 8 {
+		if t, parseErr := time.Parse("20060102", dateStr); parseErr == nil {
+			info.DateSortie = t
 		}
 	}
+
+	// --- Associer fichier audio ---
+	info.Audio = FileInfo{
+		FileID:   audioID,
+		Type:     "audio/mpeg",
+		Path:     audioFilename,
+		Filename: audioFilename,
+	}
+
+	// --- Cover ---
+	coverID := uuid.New().String()
+	os.MkdirAll("covers", 0755)
+	coverPath := filepath.Join("covers", fmt.Sprintf("%s.jpg", coverID))
 	if thumb, ok := meta["thumbnail"].(string); ok {
-		info.CoverURL = thumb
-		os.MkdirAll("covers", 0755)
-		coverPath := filepath.Join("covers", fmt.Sprintf("%d.jpg", id))
 		if err := downloadFile(thumb, coverPath); err == nil {
 			fmt.Println("🖼️ Cover téléchargée ->", coverPath)
+			info.Cover = FileInfo{
+				FileID:   coverID,
+				Type:     "image/jpeg",
+				Path:     coverPath,
+				Filename: filepath.Base(coverPath),
+			}
 		} else {
 			fmt.Println("⚠️ Impossible de télécharger la cover:", err)
 		}
@@ -171,6 +229,13 @@ func ytbtomp3(link string, id int) error {
 	// 🔥 Envoi à RabbitMQ
 	if err := publishToRabbit(info); err != nil {
 		return fmt.Errorf("RabbitMQ publish failed: %v", err)
+	}
+
+	// 💾 Sauvegarde dans musique.json
+	if err := saveToJSON(info, "musique.json"); err != nil {
+		fmt.Println("⚠️ Erreur sauvegarde musique.json:", err)
+	} else {
+		fmt.Println("💾 Données sauvegardées dans musique.json")
 	}
 
 	return nil
