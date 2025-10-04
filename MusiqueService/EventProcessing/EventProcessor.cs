@@ -1,91 +1,91 @@
-
-
 using System;
 using System.Text.Json;
 using AutoMapper;
-using CommandsService.Data;
-using CommandsService.Dtos;
-using CommandsService.Models;
+using MusiqueService.Data;
+using MusiqueService.Dtos;
+using MusiqueService.Models;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CommandsService.EventProcessing
+namespace MusiqueService.EventProcessing
 {
-    public class EventProcessor : IEventProcessor
+public class EventProcessor : IEventProcessor
+{
+private readonly IServiceScopeFactory _scopeFactory;
+private readonly IMapper _mapper;
+
+
+    public EventProcessor(IServiceScopeFactory scopeFactory, IMapper mapper)
     {
-        private readonly IServiceScopeFactory _scopeFactory;
-        private readonly IMapper _mapper;
+        _scopeFactory = scopeFactory;
+        _mapper = mapper;
+    }
 
-        public EventProcessor(IServiceScopeFactory scopeFactory, AutoMapper.IMapper mapper)
+    public void ProcessEvent(string message)
+    {
+        var eventType = DetermineEvent(message);
+
+        switch (eventType)
         {
-            _scopeFactory = scopeFactory;
-            _mapper = mapper;
-        }
-
-        public void ProcessEvent(string message)
-        {
-            var eventType = DetermineEvent(message);
-
-            switch (eventType)
-            {
-                case EventType.PlatformPublished:
-                    addPlatform(message);
-                    break;
-                default:
-                    break;
-            }
-        }
-
-        private EventType DetermineEvent(string notifcationMessage)
-        {
-            Console.WriteLine("--> Determining Event");
-
-            var eventType = JsonSerializer.Deserialize<GenericEventDto>(notifcationMessage);
-
-            switch(eventType.Event)
-            {
-                case "Platform_Published":
-                    Console.WriteLine("--> Platform Published Event Detected");
-                    return EventType.PlatformPublished;
-                default:
-                    Console.WriteLine("--> Could not determine the event type");
-                    return EventType.Undetermined;
-            }
-        }
-
-        private void addPlatform(string platformPublishedMessage)
-        {
-            using (var scope = _scopeFactory.CreateScope())
-            {
-                var repo = scope.ServiceProvider.GetRequiredService<ICommandRepo>();
-                
-                var platformPublishedDto = JsonSerializer.Deserialize<PlatformPublishedDto>(platformPublishedMessage);
-
-                try
-                {
-                    var plat = _mapper.Map<Platform>(platformPublishedDto);
-                    if(!repo.ExternalPlatformExists(plat.ExternalID))
-                    {
-                        repo.CreatePlatform(plat);
-                        repo.SaveChanges();
-                        Console.WriteLine("--> Platform added!");
-                    }
-                    else
-                    {
-                        Console.WriteLine("--> Platform already exisits...");
-                    }
-
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"--> Could not add Platform to DB {ex.Message}");
-                }
-            }
+            case EventType.MusiquePublished:
+                AddMusique(message);
+                break;
+            default:
+                break;
         }
     }
 
-    enum EventType
+    private EventType DetermineEvent(string notifcationMessage)
     {
-        PlatformPublished,
-        Undetermined
+        Console.WriteLine("--> Determining Event");
+
+        var eventType = JsonSerializer.Deserialize<MusiquePublishedDto>(notifcationMessage);
+
+        switch (eventType.Event)
+        {
+            case "Musique_Published":
+                Console.WriteLine("--> Musique Published Event Detected");
+                return EventType.MusiquePublished;
+            default:
+                Console.WriteLine("--> Could not determine the event type");
+                return EventType.Undetermined;
+        }
     }
+
+    private void AddMusique(string musiquePublishedMessage)
+    {
+        using (var scope = _scopeFactory.CreateScope())
+        {
+            var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+
+            var musiquePublishedDto = JsonSerializer.Deserialize<MusiquePublishedDto>(musiquePublishedMessage);
+
+            try
+            {
+                var musique = _mapper.Map<MusiqueModel>(musiquePublishedDto);
+                //if (!repo.ExternalMusiqueExists(musique.Id))
+                //{
+                    repo.CreateMusique(musique);
+                    repo.SaveChanges();
+                    Console.WriteLine("--> Musique added!");
+               // }
+               // else
+               // {
+                //    Console.WriteLine("--> Musique already exists...");
+               // }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Could not add Musique to DB {ex.Message}");
+            }
+        }
+    }
+}
+
+enum EventType
+{
+    MusiquePublished,
+    Undetermined
+}
+
+
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MusiqueService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a26059a3666d61a26226800788d0635b735c6af6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f52b20da91e97853d9a11beb97d9c0ca61d693a2")]
 [assembly: System.Reflection.AssemblyProductAttribute("MusiqueService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MusiqueService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

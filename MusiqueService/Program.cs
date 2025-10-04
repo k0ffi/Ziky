@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MusiqueService.Data;
 using MusiqueService.SyncDataService.Http;
 using MusiqueService.AsyncDataServices;
+using MusiqueService.EventProcessing; 
+using MusiqueService;           
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,16 +14,11 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-
-// Affiche la valeur de RabbitMQHost
-Console.WriteLine($"Environment: {builder.Configuration["RabbitMQHost"]}");
  
 // Configure DbContext based on environment
 if (builder.Environment.IsProduction())
 {
-    var connectionString =
-        "Server=mssql-clusterip-srv,1433;Initial Catalog=Musiquesdb;User ID=sa;Password=paSSw0rd;TrustServerCertificate=True;";
-
+    var connectionString = builder.Configuration.GetConnectionString("MusiquesConn") ; 
     Console.WriteLine("--> Using SqlServer Db");
 
     builder.Services.AddDbContext<AppDbContext>(opt =>
@@ -34,33 +31,29 @@ else
     builder.Services.AddDbContext<AppDbContext>(opt =>
         opt.UseInMemoryDatabase("InMemDb"));
 }
+
 // Dependency Injection
-services.AddHostedService<MessageBusSubscriber>();
-
+builder.Services.AddHostedService<MessageBusSubscriber>(); // ✅ correction Services
 builder.Services.AddScoped<IMusiqueRepo, MusiqueRepo>();
-
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
-// Add services for Album
+// Add services for Album & RabbitMQ EventProcessor
+builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // ✅ EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddScoped<IMessageBusClient, MessageBusClient>();
 
 var app = builder.Build();
 
-
-
-
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
-   PrepaData.prepPopulation(app,false);
+    PrepaData.prepPopulation(app, false);
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 else 
 {
-   PrepaData.prepPopulation(app,app.Environment.IsProduction());
-
+    PrepaData.prepPopulation(app, app.Environment.IsProduction());
 }
 
 // app.UseHttpsRedirection(); 

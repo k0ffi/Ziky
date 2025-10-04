@@ -1,22 +1,28 @@
+using System;
+using MusiqueService.Models ; 
 namespace MusiqueService.Dtos
 {
-    public class  MusiquePublishedDto
+    public class MusiquePublishedDto
     {
+        public Guid MusicId { get; set; }         // "music_id"
 
-        public int Id { get; set; }            // identifiant unique    
-        public string Titre { get; set; }      // titre de la musique
-         
-        public string Artiste { get; set; }    // artiste ou groupe
+        public string Titre { get; set; }         // "titre"
 
-    
-        public string Genre { get; set; }      // genre musical ()
-          
-        public double Duree { get; set; }    // durée du morceau
+        public string Artiste { get; set; }       // "artiste"
 
-        public DateTime DateSortie { get; set; } // date de sortie
-     
-     
-        public int AlbumId { get; set; }  // clé étrangère vers l'album
-        public string Event { get; set; }  // type d'événement (ex: "Musique_Publiée")
+        public string? Album { get; set; }        // "album" (nullable)
+
+        public string? Genre { get; set; }        // "genre" (nullable)
+
+        public double Duree { get; set; }         // "duree"
+
+        public DateTime DateSortie { get; set; }  // "date_sortie"
+
+        public FileInfoDto Audio { get; set; }    // sous-objet "audio"
+
+        public FileInfoDto Cover { get; set; }    // sous-objet "cover"
+
+        public string Event { get; set; }         // type d'événement, ex: "Musique_Published"
     }
+
 }

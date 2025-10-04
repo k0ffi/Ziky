@@ -6,14 +6,7 @@ namespace  MusiqueService.Data
     {
         bool SaveChanges()  ; 
         IEnumerable<MusiqueModel> GetAllMusique();
-        MusiqueModel GetMusiqueById(int id);
+        MusiqueModel GetMusiqueById(Guid id);
         void CreateMusique(MusiqueModel musique);
-      
     }
-    
-        
-
-        
-
-    
 }

@@ -1,5 +1,3 @@
-
-
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using MusiqueService.Data;
@@ -7,32 +5,34 @@ using MusiqueService.Dtos;
 using MusiqueService.Models;
 using MusiqueService.SyncDataService.Http;
 using MusiqueService.AsyncDataServices;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 namespace MusiqueService.Controllers
 {
-     [Route("api/[controller]")]
-     [ApiController]
+    [Route("api/[controller]")]
+    [ApiController]
     public class MusiqueController : ControllerBase
     {
-       
-        readonly IMusiqueRepo _repository;
-        readonly IMapper _mapper;   
-        readonly IAlbumDataClient  _albumDataClient; 
-        readonly ILogger<MusiqueController> _logger; // After
-        readonly IMessageBusClient _messageBusClient;
-        public MusiqueController(IMusiqueRepo repository,
-        IMapper mapper,
+        private readonly IMusiqueRepo _repository;
+        private readonly IMapper _mapper;
+        private readonly IAlbumDataClient _albumDataClient;
+        private readonly IMessageBusClient _messageBusClient;
 
-        IAlbumDataClient albumDataClient,
-        IMessageBusClient messageBusClient)
+        public MusiqueController(
+            IMusiqueRepo repository,
+            IMapper mapper,
+            IAlbumDataClient albumDataClient,
+            IMessageBusClient messageBusClient)
         {
             _repository = repository;
             _mapper = mapper;
             _albumDataClient = albumDataClient;
-            // _logger = logger; // After
-            _messageBusClient = messageBusClient; 
+            _messageBusClient = messageBusClient;
         }
 
-
+        // GET: api/Musique
         [HttpGet]
         public ActionResult<IEnumerable<MusiqueReadDto>> GetAllMusique()
         {
@@ -40,11 +40,11 @@ namespace MusiqueService.Controllers
             return Ok(_mapper.Map<IEnumerable<MusiqueReadDto>>(musiqueItems));
         }
 
-
+        // GET: api/Musique/{id}
         [HttpGet("{id}", Name = "GetMusiqueById")]
-        public ActionResult<MusiqueReadDto> GetMusiqueById(int id)
+        public ActionResult<MusiqueReadDto> GetMusiqueById(Guid id)
         {
-            var musiqueItem  = _repository.GetMusiqueById(id);
+            var musiqueItem = _repository.GetMusiqueById(id);
             if (musiqueItem != null)
             {
                 return Ok(_mapper.Map<MusiqueReadDto>(musiqueItem));
@@ -52,45 +52,32 @@ namespace MusiqueService.Controllers
             return NotFound();
         }
 
+        // POST: api/Musique
         [HttpPost]
         public async Task<ActionResult<MusiqueReadDto>> CreateMusiqueAsync(MusiqueWriteDto musiqueWriteDto)
         {
+            // Mapping DTO -> Model
             var musiqueModel = _mapper.Map<MusiqueModel>(musiqueWriteDto);
+
             _repository.CreateMusique(musiqueModel);
             _repository.SaveChanges();
 
+            // Mapping Model -> ReadDto
             var musiqueReadDto = _mapper.Map<MusiqueReadDto>(musiqueModel);
 
-            // send sync message
-            /*
-            try
-            {
-                await _albumDataClient.SendMusiqueToAlbum(musiqueReadDto);
-            }
-            catch (Exception ex)
-            {
-                
-                Console.WriteLine("--> Could not send synchronously:" + ex.Message);
-            }*/
-
-            // send async message
+            // Envoi asynchrone vers RabbitMQ
             try
             {
                 var musiquePublishedDto = _mapper.Map<MusiquePublishedDto>(musiqueReadDto);
-
-                musiquePublishedDto.Event = "Musique_Published"; 
-                _messageBusClient.PublishNewMusique(musiquePublishedDto); 
+                musiquePublishedDto.Event = "Musique_Published";
+                _messageBusClient.PublishNewMusique(musiquePublishedDto);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"--> Could not send asynchronously : {ex.Message}");
+                Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
             }
 
-            // publish to message bus
-
-            return CreatedAtRoute(nameof(GetMusiqueById), new { Id = musiqueReadDto.Id }, musiqueReadDto);
+            return CreatedAtRoute(nameof(GetMusiqueById), new { id = musiqueReadDto.MusicId }, musiqueReadDto);
         }
-       
     }
-
 }

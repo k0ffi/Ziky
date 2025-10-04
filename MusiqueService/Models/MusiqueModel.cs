@@ -1,5 +1,3 @@
-
-
 using System.ComponentModel.DataAnnotations;
 
 namespace MusiqueService.Models
@@ -8,19 +6,48 @@ namespace MusiqueService.Models
     {
         [Key]
         [Required]
-        public int Id { get; set; }            // identifiant unique
-        [Required]
-        public string Titre { get; set; }      // titre de la musique
-        [Required]
-        public string Artiste { get; set; }    // artiste ou groupe
+        public Guid MusicId { get; set; }   =  Guid.NewGuid();   // correspond à "music_id" (UUID)
 
-        public string Genre { get; set; }      // genre musical ()
+        [Required]
+        public string Titre { get; set; }    // titre de la musique
+
+        [Required]
+        public string Artiste { get; set; }  // artiste ou groupe
+
+        public string? Album { get; set; }   // nom de l’album (nullable)
+
+        public string? Genre { get; set; }   // genre musical (nullable)
+
         [Required]
         public double Duree { get; set; }    // durée du morceau en minutes
 
         public DateTime DateSortie { get; set; } // date de sortie
         
+        public Guid AudioId { get; set; }
+        public Guid CoverId { get; set; }
+ 
+
+        // Fichier audio associé
+        public FileInfoDto Audio { get; set; }
+
+        // Image de couverture associée
+        public FileInfoDto Cover { get; set; }
+    }
+
+    // Sous-modèle pour les fichiers (audio & cover)
+    public class FileInfoDto
+    {
+        [Key]
+        public Guid FileId { get; set; }   =   Guid.NewGuid();  // correspond à "file_id" (UUID)
+
         [Required]
-        public int AlbumId { get; set; }  // clé étrangère vers l'album
+        public string Type { get; set; }     // type MIME (ex: audio/mpeg, image/jpeg)
+
+        [Required]
+        public string Path { get; set; }     // chemin du fichier
+
+        [Required]
+        public string Filename { get; set; } // nom du fichier
     }
 }
+

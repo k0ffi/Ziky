@@ -11,8 +11,9 @@ namespace AlbumService.Models
     public string Titre { get; set; }
         [Required]
     public string Artiste { get; set; }
-    public string CoverUrl { get; set; }
+    
     public DateTime DateSortie { get; set; }
     public string Genre { get; set; }
+    public string CoverUrl { get; set; }
     }
 }

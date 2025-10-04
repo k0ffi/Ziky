@@ -1,28 +1,28 @@
-
-
-
+using System;
 using System.ComponentModel.DataAnnotations;
-
+using MusiqueService.Models ; 
 namespace MusiqueService.Dtos
 {
     public class MusiqueReadDto
     {
+        public Guid MusicId { get; set; }         // correspond à "music_id"
 
-        public int Id { get; set; }            // identifiant unique
+        public string Titre { get; set; }         // "titre"
 
-        public string Titre { get; set; }      // titre de la musique
+        public string Artiste { get; set; }       // "artiste"
 
-        public string Artiste { get; set; }    // artiste ou groupe
+        public string? Album { get; set; }        // "album" (nullable)
 
-        public string Album { get; set; }      // nom de l'album
+        public string? Genre { get; set; }        // "genre" (nullable)
 
-        public string Genre { get; set; }      // genre musical ()
+        public double Duree { get; set; }         // "duree"
 
-        public double Duree { get; set; }    // durée du morceau
+        public DateTime DateSortie { get; set; }  // "date_sortie"
 
-        public DateTime DateSortie { get; set; } // date de sortie
-        
-        public int AlbumId { get; set; }  // clé étrangère vers l'album
-    }   
+        public FileInfoDto Audio { get; set; }    // sous-objet "audio"
 
+        public FileInfoDto Cover { get; set; }    // sous-objet "cover"
+    }
+
+ 
 }

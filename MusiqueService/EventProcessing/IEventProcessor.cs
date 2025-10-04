@@ -1,6 +1,6 @@
 
 
-namespace CommandsService.EventProcessing
+namespace MusiqueService.EventProcessing
 {
     public interface IEventProcessor
     {
