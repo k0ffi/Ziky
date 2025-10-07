@@ -7,6 +7,7 @@ export interface Track {
   artist: string;
   duration: string;
   cover?: string;
+  src?: string;
 }
 
 interface PlaylistProps {
