@@ -23,7 +23,7 @@ export function ProgressBar({
         <Box
             sx={{
                 position: 'fixed',
-                bottom: 69, 
+                bottom: 73,
                 left: 0,
                 right: 0,
                 zIndex: 60,
@@ -49,8 +49,8 @@ export function ProgressBar({
                         boxShadow: '0 0 6px rgba(187, 134, 252, 0.5)', // 💡 glow subtil violet
                         transition: 'transform 0.2s ease, width 0.2s ease, height 0.2s ease, box-shadow 0.3s ease',
                         '&:hover, &.Mui-active': {
-                            width: 16,
-                            height: 16,
+                            width: 18,
+                            height: 18,
                             boxShadow: '0 0 10px rgba(187, 134, 252, 0.7)',
                             transform: 'translateY(-50%) scale(1.1)',
                         },

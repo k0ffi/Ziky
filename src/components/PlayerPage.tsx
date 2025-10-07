@@ -51,6 +51,7 @@ export function PlayerPage({
                 }}
             >
                 <Cover
+                    key={currentTrack?.id || 'no-track'}
                     image={currentTrack?.cover}
                     title={currentTrack?.title || 'No track selected'}
                     artist={currentTrack?.artist || 'Unknown artist'}
