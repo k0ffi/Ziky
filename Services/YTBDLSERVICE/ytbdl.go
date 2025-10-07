@@ -21,20 +21,20 @@ import (
 // ================= Structures =================
 
 type FileInfo struct {
-	FileID   string `json:"file_id"`
+	FileID   string `json:"fileId"`
 	Type     string `json:"type"`
 	Path     string `json:"path"`
 	Filename string `json:"filename"`
 }
 
 type MusicInfo struct {
-	MusicID    string    `json:"music_id"`
+	MusicID    string    `json:"musicId"`
 	Titre      string    `json:"titre"`
 	Artiste    string    `json:"artiste"`
 	Album      string    `json:"album,omitempty"`
 	Genre      string    `json:"genre"`
 	Duree      float64   `json:"duree"`
-	DateSortie time.Time `json:"date_sortie"`
+	DateSortie time.Time `json:"dateSortie"`
 
 	Audio FileInfo `json:"audio"`
 	Cover FileInfo `json:"cover"`

@@ -1,23 +1,44 @@
 [
   {
-    "music_id": "eacb1cbc-6410-49c7-8d2b-c5680fd5b117",
+    "musicId": "",
     "titre": "Golden Brown x Female cover ( 𝙨𝙡𝙤𝙬𝙚𝙙 + 𝙧𝙚𝙫𝙚𝙧𝙗 ) | 𝘿𝙖𝙠𝙞𝙟𝙠𝙤",
     "artiste": "Kvkslvr.",
     "album": "\u003cnil\u003e",
     "genre": "\u003cnil\u003e",
     "duree": 5.466666666666667,
-    "date_sortie": "2025-09-20T00:00:00Z",
+    "dateSortie": "0001-01-01T00:00:00Z",
     "audio": {
-      "file_id": "7c6b854d-31c4-4818-8516-5eac8d5de329",
+      "fileId": "",
       "type": "audio/mpeg",
       "path": "storage/music/7c6b854d-31c4-4818-8516-5eac8d5de329-7c6b854d-31c4-4818-8516-5eac8d5de329.mp3",
       "filename": "7c6b854d-31c4-4818-8516-5eac8d5de329.mp3"
     },
     "cover": {
-      "file_id": "8bb56d1f-a23b-4651-96be-1bfd49b0d35a",
+      "fileId": "",
       "type": "image/jpeg",
       "path": "storage/cover/8bb56d1f-a23b-4651-96be-1bfd49b0d35a-8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg",
       "filename": "8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg"
+    }
+  },
+  {
+    "musicId": "99140d70-fe62-494c-8e85-4fa172251226",
+    "titre": "wutiwant - saraunholy (Slowed and Reverb) best part | Tiktok Remix x \"who am I supposed to please!?\"",
+    "artiste": "𝙉𝙞𝙭𝙠𝙯𝙮 🎼",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 15.633333333333333,
+    "dateSortie": "2024-09-17T00:00:00Z",
+    "audio": {
+      "fileId": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251",
+      "type": "audio/mpeg",
+      "path": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251.mp3",
+      "filename": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251.mp3"
+    },
+    "cover": {
+      "fileId": "df33f5f3-c878-496d-ab00-65a37d8d9e23",
+      "type": "image/jpeg",
+      "path": "covers/df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg",
+      "filename": "df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg"
     }
   }
 ]
