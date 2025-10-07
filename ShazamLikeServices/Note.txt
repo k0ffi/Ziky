@@ -1,0 +1,154 @@
+#Commande
+
+clear && python3 -m grpc_tools.protoc -I./protos --python_out=. --grpc_python_out=. ./protos/users.proto  && rm -rf ../client/protos && rm -f ../client/users_pb2_grpc.py && rm -f ../client/users_pb2.py && cp users_pb2_grpc.py ../client/ && cp users_pb2.py ../client/ && cp -r protos ../client/  && cp protos/users.proto ../client/protos/users.proto && python3 app.py
+
+
+
+clear && ./rebuild.sh && python3 app.py 
+
+
+
+#Instalation docker sur arch
+https://linuxiac.com/how-to-install-docker-on-arch-linux/
+
+#Tuto Suivi : https://www.youtube.com/watch?v=E0CaocyNYKg
+
+
+#sql
+https://medium.com/@victoria.kruczek_15509/create-a-local-database-with-docker-compose-and-view-it-in-mysql-workbench-974aee047874
+
+#Instalation docker
+docker pull python
+docker pull python:3.12
+
+
+Dans le fichier de docker compose s'assurer d'utiliser "restart" car ça va prendre du temps de build
+est un ont besoin que ça ping continuelement la bdd jusqu'à ce que cela fonctionne
+
+
+#Réalisation
+On va d'abord commencer par installer deux environements python
+cf: https://www.arch.jhu.edu/python-virtual-environments/ 
+Creation des environements python : 
+$ python3 -m venv server/venv
+$ python3 -m venv client/venv
+
+
+Dans des terminaux différents:
+
+$ source server/venv/bin/activate
+$ source client/venv/bin/activate
+
+ou si déjà dans le dossier:
+$ source venv/bin/activate
+
+
+Editer un fichier docker-compose.yml d'écrivant les deux 
+docke
+
+#docker-compose.yml
+#-----------------------
+
+version: '3.8'
+services:
+  server:
+    build: ./server
+    ports:
+      -"8080:8000"
+    volumes:
+      -./client:/app
+    restart: always
+    depends_on:
+      - db
+
+
+  client:
+      build: ./client
+      ports:
+        - "8081:8000"
+      volumes:
+        - ./client:/app
+      restart: always
+      depends_on:
+        - server
+        - db
+
+  db: 
+    image: mysql:5.7
+    environement:
+      MYSQL_ROOT_PASSWORD: "root"
+    ports:
+      -"3306:3306"
+
+#Dockerfile
+#-----------------------
+    #Note
+    Utlisation d'autre docker s'assure qu'il sont sur des ports  différents
+
+
+
+Création de client/app.py 
+Création de server/app.py 
+
+Création et édition ddes Dockerfile dans server et client
+
+soit : 
+#-----------------------
+FROM python3
+WORKDIR /app
+COPY ./app.py /app/app.py
+COPY ./requirement.txt /app/requirement.txt
+RUN pip install -r requirement.txt
+CMD ["python","app.py"]
+#-----------------------
+
+Install les libs
+
+Le client
+$ pip install grpcio
+Le server 
+$ pip install grpcio
+$ python3 -m pip install grpcio-tools
+$ pip install shazamio
+$ pip install audioop-lts
+
+Création de server/protos/users.proto qui stock les protocol    
+#Note le fichier est rédiger en Protobuf Support (Protols Language Server) 3  soit proto3
+
+
+Création de point d'entré
+ rpc Getuser     (GetUserRequest)     returns (GetUserResponse)     {}
+
+
+On execute la commnde: 
+
+python3 -m grpc_tools.protoc -I./protos --python_out=. --grpc_python_out=. ./protos/users.proto
+
+qui génère les fihciers suivant : 
+users_pb2_grpc.py 
+users_pb2.py 
+On les copy dans le client avec le dossier protos
+
+On complete ensuite les app.py de client et serveur
+
+
+########
+
+
+gRPC service methods have exactly one input message and exactly one output message. Typically, these messages are used as input and output to only one method. This is on purpose, as it allows easily adding new parameters later (to the messages) while maintaining backward compatibility.
+
+If you don't want any input or output parameters, you can use the well-known proto google.protobuf.Empty. However, this is discouraged as it prevents you from adding parameters to the method in the future. Instead, you would be encouraged to follow the normal practice of having a message for the request, but simply with no contents:
+
+service Greeter {
+    rpc SayHello (SayHelloRequest) returns (SayHelloResponse) {}
+}
+
+message SayHelloRequest {} // service has no input
+
+Similarly, if you want two request parameters, just include both in the request message:
+
+message SayHelloRequest { // service has two inputs
+    string request = 1;
+    string anotherRequestParam = 2;
+}
+
