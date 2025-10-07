@@ -1,45 +1,65 @@
+import { Box, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import { Music, Download, Library } from 'lucide-react';
 
 interface SidebarProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
+    activeTab: string;
+    onTabChange: (tab: string) => void;
 }
 
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
-  const tabs = [
-    { id: 'player', label: 'Player', icon: Music },
-    { id: 'downloads', label: 'Downloads', icon: Download },
-    { id: 'library', label: 'Library', icon: Library },
-  ];
+    const tabs = [
+        { id: 'player', label: 'Player', icon: Music },
+        { id: 'downloads', label: 'Downloads', icon: Download },
+        { id: 'library', label: 'Library', icon: Library },
+    ];
 
-  return (
-    <div className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col">
-      <div className="p-6 border-b border-sidebar-border">
-        <h1 className="text-sidebar-foreground">Audio Player</h1>
-      </div>
-      
-      <nav className="flex-1 p-4">
-        <ul className="space-y-2">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <li key={tab.id}>
-                <button
-                  onClick={() => onTabChange(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
-                    activeTab === tab.id
-                      ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
-                  }`}
-                >
-                  <Icon size={20} />
-                  <span>{tab.label}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </div>
-  );
+    return (
+        <Box
+            sx={{
+                width: 256,
+                height: '100vh',
+                bgcolor: 'background.paper',
+                borderRight: 1,
+                borderColor: 'divider',
+                display: 'flex',
+                flexDirection: 'column',
+            }}
+        >
+            <Box sx={{ p: 3, borderBottom: 1, borderColor: 'divider' }}>
+                <Typography variant="h3" color="text.primary">
+                    Audio Player
+                </Typography>
+            </Box>
+
+            <List sx={{ flex: 1, p: 2 }}>
+                {tabs.map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeTab === tab.id;
+
+                    return (
+                        <ListItem key={tab.id} disablePadding sx={{ mb: 1 }}>
+                            <ListItemButton
+                                onClick={() => onTabChange(tab.id)}
+                                selected={isActive}
+                                sx={{
+                                    borderRadius: 2,
+                                    '&.Mui-selected': {
+                                        bgcolor: 'action.selected',
+                                        '&:hover': {
+                                            bgcolor: 'action.selected',
+                                        },
+                                    },
+                                }}
+                            >
+                                <ListItemIcon sx={{ minWidth: 40 }}>
+                                    <Icon size={20} />
+                                </ListItemIcon>
+                                <ListItemText primary={tab.label} />
+                            </ListItemButton>
+                        </ListItem>
+                    );
+                })}
+            </List>
+        </Box>
+    );
 }

@@ -1,61 +1,88 @@
+import { Box, Typography, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { Play, Pause } from 'lucide-react';
-import { ScrollArea } from './ui/scroll-area';
 
 export interface Track {
-  id: string;
-  title: string;
-  artist: string;
-  duration: string;
-  cover?: string;
-  src?: string;
+    id: string;
+    title: string;
+    artist: string;
+    duration: string;
+    cover?: string;
+    src?: string;
 }
 
 interface PlaylistProps {
-  tracks: Track[];
-  currentTrack: Track | null;
-  isPlaying: boolean;
-  onTrackSelect: (track: Track) => void;
+    tracks: Track[];
+    currentTrack: Track | null;
+    isPlaying: boolean;
+    onTrackSelect: (track: Track) => void;
 }
 
 export function Playlist({ tracks, currentTrack, isPlaying, onTrackSelect }: PlaylistProps) {
-  return (
-    <div className="w-full">
-      <h3 className="mb-4 text-foreground">Now Playing</h3>
-      <ScrollArea className="h-80">
-        <div className="space-y-2">
-          {tracks.map((track) => {
-            const isCurrentTrack = currentTrack?.id === track.id;
-            return (
-              <div
-                key={track.id}
-                onClick={() => onTrackSelect(track)}
-                className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
-                  isCurrentTrack
-                    ? 'bg-accent text-accent-foreground'
-                    : 'hover:bg-muted'
-                }`}
-              >
-                <div className="w-10 h-10 bg-muted rounded flex items-center justify-center flex-shrink-0">
-                  {isCurrentTrack && isPlaying ? (
-                    <Pause size={16} className="text-primary" />
-                  ) : (
-                    <Play size={16} className="text-muted-foreground" />
-                  )}
-                </div>
-                
-                <div className="flex-1 min-w-0">
-                  <div className="truncate">{track.title}</div>
-                  <div className="text-sm text-muted-foreground truncate">{track.artist}</div>
-                </div>
-                
-                <div className="text-sm text-muted-foreground">
-                  {track.duration}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </ScrollArea>
-    </div>
-  );
+    return (
+        <Box sx={{ width: '100%' }}>
+            <Typography variant="h3" sx={{ mb: 2 }}>
+                Now Playing
+            </Typography>
+
+            <Box sx={{ maxHeight: 320, overflowY: 'auto' }}>
+                <List sx={{ p: 0 }}>
+                    {tracks.map((track) => {
+                        const isCurrentTrack = currentTrack?.id === track.id;
+
+                        return (
+                            <ListItem key={track.id} disablePadding sx={{ mb: 1 }}>
+                                <ListItemButton
+                                    onClick={() => onTrackSelect(track)}
+                                    selected={isCurrentTrack}
+                                    sx={{
+                                        borderRadius: 2,
+                                        '&.Mui-selected': {
+                                            bgcolor: 'action.selected',
+                                            '&:hover': {
+                                                bgcolor: 'action.selected',
+                                            },
+                                        },
+                                    }}
+                                >
+                                    <ListItemIcon
+                                        sx={{
+                                            minWidth: 40,
+                                            width: 40,
+                                            height: 40,
+                                            bgcolor: 'background.default',
+                                            borderRadius: 1,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}
+                                    >
+                                        {isCurrentTrack && isPlaying ? (
+                                            <Pause size={16} style={{ color: 'var(--mui-palette-primary-main)' }} />
+                                        ) : (
+                                            <Play size={16} style={{ color: 'var(--mui-palette-text-secondary)' }} />
+                                        )}
+                                    </ListItemIcon>
+
+                                    <ListItemText
+                                        primary={track.title}
+                                        secondary={track.artist}
+                                        primaryTypographyProps={{
+                                            sx: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+                                        }}
+                                        secondaryTypographyProps={{
+                                            sx: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+                                        }}
+                                    />
+
+                                    <Typography variant="body2" color="text.secondary" sx={{ ml: 2 }}>
+                                        {track.duration}
+                                    </Typography>
+                                </ListItemButton>
+                            </ListItem>
+                        );
+                    })}
+                </List>
+            </Box>
+        </Box>
+    );
 }

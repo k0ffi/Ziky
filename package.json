@@ -3,6 +3,10 @@
       "version": "0.1.0",
       "private": true,
       "dependencies": {
+            "@emotion/react": "^11.14.0",
+            "@emotion/styled": "^11.14.1",
+            "@mui/icons-material": "^7.1.0",
+            "@mui/material": "^7.1.0",
             "@radix-ui/react-accordion": "^1.2.3",
             "@radix-ui/react-alert-dialog": "^1.1.6",
             "@radix-ui/react-aspect-ratio": "^1.1.2",
@@ -47,6 +51,7 @@
             "recharts": "^2.15.2",
             "sonner": "^2.0.3",
             "tailwind-merge": "*",
+            "typescript": "^5.9.3",
             "vaul": "^1.1.2"
       },
       "devDependencies": {

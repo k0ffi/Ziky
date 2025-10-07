@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
-import { Cover } from "./Cover";
-import { Controls } from "./Controls";
-import { Playlist, type Track } from "./Playlist";
+import { Box } from '@mui/material';
+import { Cover } from './Cover';
+import { Controls } from './Controls';
+import { Playlist, type Track } from './Playlist';
 
 interface PlayerPageProps {
     currentTrack: Track | null;
@@ -30,38 +30,30 @@ export function PlayerPage({
                                onRepeat,
                                onTrackSelect,
                            }: PlayerPageProps) {
-    const audioRef = useRef<HTMLAudioElement | null>(null);
-
-    // ▶️ / ⏸️ contrôle lecture automatique
-    useEffect(() => {
-        const audio = audioRef.current;
-        if (!audio) return;
-
-        if (isPlaying) {
-            audio.play().catch((err) => console.warn("Playback failed:", err));
-        } else {
-            audio.pause();
-        }
-    }, [isPlaying, currentTrack]);
-
     return (
-        <div className="flex flex-col lg:flex-row gap-8 h-full">
-            {/* Audio caché — joue juste le son */}
-            {currentTrack?.src && (
-                <audio
-                    ref={audioRef}
-                    src={currentTrack.src}
-                    onEnded={onNext}
-                    preload="metadata"
-                />
-            )}
-
+        <Box
+            sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', lg: 'row' },
+                gap: 4,
+                height: '100%',
+            }}
+        >
             {/* Left section - Cover and Controls */}
-            <div className="flex-1 flex flex-col items-center justify-center space-y-8">
+            <Box
+                sx={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 4,
+                }}
+            >
                 <Cover
                     image={currentTrack?.cover}
-                    title={currentTrack?.title || "No track selected"}
-                    artist={currentTrack?.artist || "Unknown artist"}
+                    title={currentTrack?.title || 'No track selected'}
+                    artist={currentTrack?.artist || 'Unknown artist'}
                 />
 
                 <Controls
@@ -74,17 +66,17 @@ export function PlayerPage({
                     shuffleActive={shuffleActive}
                     repeatActive={repeatActive}
                 />
-            </div>
+            </Box>
 
             {/* Right section - Playlist */}
-            <div className="w-full lg:w-96 flex-shrink-0">
+            <Box sx={{ width: { xs: '100%', lg: 384 }, flexShrink: 0 }}>
                 <Playlist
                     tracks={playlist}
                     currentTrack={currentTrack}
                     isPlaying={isPlaying}
                     onTrackSelect={onTrackSelect}
                 />
-            </div>
-        </div>
+            </Box>
+        </Box>
     );
 }

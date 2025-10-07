@@ -1,81 +1,151 @@
+import { Box, Typography, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { Play, Music } from 'lucide-react';
-import { ScrollArea } from './ui/scroll-area';
 import type {Track} from './Playlist';
 
 interface LibraryPageProps {
-  tracks: Track[];
-  currentTrack: Track | null;
-  onTrackSelect: (track: Track) => void;
+    tracks: Track[];
+    currentTrack: Track | null;
+    onTrackSelect: (track: Track) => void;
 }
 
 export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPageProps) {
-  if (tracks.length === 0) {
+    if (tracks.length === 0) {
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100%',
+                    textAlign: 'center',
+                }}
+            >
+                <Music size={64} style={{ color: 'var(--mui-palette-text-secondary)', marginBottom: 16 }} />
+                <Typography variant="h3" color="text.secondary" sx={{ mb: 1 }}>
+                    Your library is empty
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                    Download some tracks to see them here
+                </Typography>
+            </Box>
+        );
+    }
+
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <Music size={64} className="text-muted-foreground mb-4" />
-        <h3 className="mb-2 text-muted-foreground">Your library is empty</h3>
-        <p className="text-sm text-muted-foreground">
-          Download some tracks to see them here
-        </p>
-      </div>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <Box>
+                <Typography variant="h2" sx={{ mb: 0.5 }}>
+                    Library
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                    {tracks.length} track{tracks.length !== 1 ? 's' : ''}
+                </Typography>
+            </Box>
+
+            <Box sx={{ maxHeight: 'calc(100vh - 12rem)', overflowY: 'auto' }}>
+                <List sx={{ p: 0 }}>
+                    {tracks.map((track, index) => {
+                        const isCurrentTrack = currentTrack?.id === track.id;
+
+                        return (
+                            <ListItem key={track.id} disablePadding sx={{ mb: 0.5 }}>
+                                <ListItemButton
+                                    onClick={() => onTrackSelect(track)}
+                                    selected={isCurrentTrack}
+                                    sx={{
+                                        borderRadius: 2,
+                                        '&.Mui-selected': {
+                                            bgcolor: 'action.selected',
+                                            '&:hover': {
+                                                bgcolor: 'action.selected',
+                                            },
+                                        },
+                                        '& .track-number': {
+                                            display: 'block',
+                                        },
+                                        '& .track-play-icon': {
+                                            display: 'none',
+                                        },
+                                        '&:hover': {
+                                            '& .track-number': {
+                                                display: 'none',
+                                            },
+                                            '& .track-play-icon': {
+                                                display: 'block',
+                                            },
+                                        },
+                                    }}
+                                >
+                                    {/* Track number / Play icon */}
+                                    <ListItemIcon sx={{ minWidth: 32, textAlign: 'center' }}>
+                                        <Typography
+                                            variant="body2"
+                                            color={isCurrentTrack ? 'primary' : 'text.secondary'}
+                                            className="track-number"
+                                        >
+                                            {index + 1}
+                                        </Typography>
+                                        <Play
+                                            size={16}
+                                            className="track-play-icon"
+                                            style={{ color: isCurrentTrack ? 'var(--mui-palette-primary-main)' : 'inherit' }}
+                                        />
+                                    </ListItemIcon>
+
+                                    {/* Track info */}
+                                    <ListItemText
+                                        primary={
+                                            <Box
+                                                sx={{
+                                                    display: 'grid',
+                                                    gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+                                                    gap: 1,
+                                                    alignItems: 'center',
+                                                }}
+                                            >
+                                                <Box sx={{ minWidth: 0 }}>
+                                                    <Typography
+                                                        variant="body1"
+                                                        color={isCurrentTrack ? 'primary' : 'text.primary'}
+                                                        sx={{
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            whiteSpace: 'nowrap',
+                                                        }}
+                                                    >
+                                                        {track.title}
+                                                    </Typography>
+                                                    <Typography
+                                                        variant="body2"
+                                                        color="text.secondary"
+                                                        sx={{
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            whiteSpace: 'nowrap',
+                                                        }}
+                                                    >
+                                                        {track.artist}
+                                                    </Typography>
+                                                </Box>
+
+                                                {/* Duration */}
+                                                <Typography
+                                                    variant="body2"
+                                                    color="text.secondary"
+                                                    sx={{ textAlign: { xs: 'left', md: 'right' } }}
+                                                >
+                                                    {track.duration}
+                                                </Typography>
+                                            </Box>
+                                        }
+                                    />
+                                </ListItemButton>
+                            </ListItem>
+                        );
+                    })}
+                </List>
+            </Box>
+        </Box>
     );
-  }
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="mb-2">Library</h2>
-        <p className="text-muted-foreground text-sm">
-          {tracks.length} track{tracks.length !== 1 ? 's' : ''}
-        </p>
-      </div>
-
-      <ScrollArea className="h-[calc(100vh-12rem)]">
-        <div className="space-y-1">
-          {tracks.map((track, index) => {
-            const isCurrentTrack = currentTrack?.id === track.id;
-            return (
-              <div
-                key={track.id}
-                onClick={() => onTrackSelect(track)}
-                className={`flex items-center gap-4 p-3 rounded-lg cursor-pointer transition-colors group ${
-                  isCurrentTrack
-                    ? 'bg-accent text-accent-foreground'
-                    : 'hover:bg-muted'
-                }`}
-              >
-                {/* Track number / Play icon */}
-                <div className="w-8 text-center flex-shrink-0">
-                  <span className={`text-sm ${isCurrentTrack ? 'text-primary' : 'text-muted-foreground'} group-hover:hidden`}>
-                    {index + 1}
-                  </span>
-                  <Play 
-                    size={16} 
-                    className={`hidden group-hover:block ${isCurrentTrack ? 'text-primary' : 'text-foreground'}`} 
-                  />
-                </div>
-
-                {/* Track info */}
-                <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 gap-2">
-                  <div className="min-w-0">
-                    <div className={`truncate ${isCurrentTrack ? 'text-primary' : 'text-foreground'}`}>
-                      {track.title}
-                    </div>
-                    <div className="text-sm text-muted-foreground truncate">
-                      {track.artist}
-                    </div>
-                  </div>
-                  
-                  {/* Duration */}
-                  <div className="text-sm text-muted-foreground text-right">
-                    {track.duration}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </ScrollArea>
-    </div>
-  );
 }
