@@ -1,7 +1,2 @@
-grpcio
-grpcio-tools
-shazamio
-audioop-lts
 flask
 redis
-gunicorn
