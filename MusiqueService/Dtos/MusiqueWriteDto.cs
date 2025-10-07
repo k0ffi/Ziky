@@ -14,7 +14,9 @@ namespace MusiqueService.Dtos
         public string Artiste { get; set; }     // "artiste"
 
         public string? Album { get; set; }      // "album" (nullable)
-
+        
+        public Guid AlbumId { get; set; } 
+        
         public string? Genre { get; set; }      // "genre" (nullable)
 
         [Required]

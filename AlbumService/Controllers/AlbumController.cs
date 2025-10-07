@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using AlbumService.Data;
 using AlbumService.Dtos;
 using AlbumService.Models;
+using AlbumService.Services; 
 
 namespace AlbumService.Controllers
 {
@@ -16,44 +17,73 @@ namespace AlbumService.Controllers
         readonly IAlbumRepo _repository;
         readonly IMapper _mapper;   
         readonly ILogger<AlbumController> _logger; // After 
+        private readonly  AlbumsService _albumService;
+        
+        /*
         public AlbumController(IAlbumRepo repository, IMapper mapper)
         {
             _repository = repository;
             _mapper = mapper;
         }
+        */
+
+        public AlbumController(AlbumsService  AlbumService) => 
+            _albumService = AlbumService ;  
 
 
+
+         // GET: api/album
         [HttpGet]
-        public ActionResult<IEnumerable<AlbumReadDto>> GetAllMusique()
+        public async Task<ActionResult<List<AlbumModel>>> GetAll()
         {
-            var albumItems = _repository.GetAllAlbum();
-            return Ok(_mapper.Map<IEnumerable<AlbumReadDto>>(albumItems));
+            var albums = await _albumService.GetAsync();
+            return Ok(albums);
         }
 
-
-        [HttpGet("{id}", Name = "GetAlbumById")]
-        public ActionResult<AlbumReadDto> GetAlbumById(int id)
+        // GET: api/album/{id}
+        [HttpGet("{id:length(24)}")]
+        public async Task<ActionResult<AlbumModel>> GetById(Guid id)
         {
-            var albumItem  = _repository.GetAlbumById(id);
-            if (albumItem != null)
-            {
-                return Ok(_mapper.Map<AlbumReadDto>(albumItem));
-            }
-            return NotFound();
+            var album = await _albumService.GetAsync(id);
+
+            if (album is null)
+                return NotFound();
+
+            return Ok(album);
         }
 
+        // POST: api/album
         [HttpPost]
-        public ActionResult<AlbumReadDto>CreateAlbum(AlbumWriteDto albumWriteDto)
+        public async Task<IActionResult> Create(AlbumModel newAlbum)
         {
-            var albumModel = _mapper.Map<AlbumModel>(albumWriteDto);
-            _repository.CreateAlbum(albumModel);
-            _repository.SaveChanges();
-
-            var albumReadDto = _mapper.Map<AlbumReadDto>(albumModel);
-
-            return CreatedAtRoute(nameof(GetAlbumById), new { Id = albumReadDto.Id }, albumReadDto);
+            await _albumService.CreateAsync(newAlbum);
+            return CreatedAtAction(nameof(GetById), new { id = newAlbum.Id }, newAlbum);
         }
-       
+
+        // PUT: api/album/{id}
+        [HttpPut("{id:length(24)}")]
+        public async Task<IActionResult> Update(Guid id, AlbumModel updatedAlbum)
+        {
+            var album = await _albumService.GetAsync(id);
+            if (album is null)
+                return NotFound();
+
+            updatedAlbum.Id = album.Id;
+            await _albumService.UpdateAsync(id, updatedAlbum);
+            return NoContent();
+        }
+
+        // DELETE: api/album/{id}
+        [HttpDelete("{id:length(24)}")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var album = await _albumService.GetAsync(id);
+            if (album is null)
+                return NotFound();
+
+            await _albumService.RemoveAsync(id);
+            return NoContent();
+        }
     }
 
 }

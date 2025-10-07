@@ -21,6 +21,12 @@ namespace AlbumService.Data
                   _context.Albums.Add(album);
 
         }
+        public void UpdateAlbum(AlbumModel album )
+        { 
+            if( album==null)
+                throw  new ArgumentNullException ( nameof(album)); 
+            _context.Albums.Update(album) ;  
+        }
               
 
         public IEnumerable<AlbumModel> GetAllAlbum()
@@ -28,7 +34,7 @@ namespace AlbumService.Data
              return _context.Albums.ToList();
         }
 
-        public AlbumModel GetAlbumById(int id)
+        public AlbumModel GetAlbumById(Guid id)
         {
             return _context.Albums.FirstOrDefault(a => a.Id == id);
         }

@@ -6,7 +6,7 @@ import (
 	"log"
 	"net/http"
 
-	pb "YTBDLSERVICE/proto" // correspond au module YTBDLSERVICE + dossier proto
+	pb "YTBDLSERVICE/proto" // ton module gRPC généré
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
@@ -19,7 +19,7 @@ type youtubeServer struct {
 	pb.UnimplementedYoutubeServiceServer
 }
 
-// Appel de ta fonction ytbtomp3 (définie dans ytbdl.go)
+// Appel de ytbtomp3 (défini dans ytbdl.go)
 func (s *youtubeServer) SendLink(ctx context.Context, req *pb.YoutubeRequest) (*pb.Ack, error) {
 	url := req.GetUrl()
 	id := int(req.GetId())
@@ -35,7 +35,7 @@ func (s *youtubeServer) SendLink(ctx context.Context, req *pb.YoutubeRequest) (*
 }
 
 func main() {
-	// Crée un serveur gRPC
+	// gRPC server
 	grpcServer := grpc.NewServer()
 	pb.RegisterYoutubeServiceServer(grpcServer, &youtubeServer{})
 	reflection.Register(grpcServer)
@@ -43,8 +43,7 @@ func main() {
 	// gRPC-Web wrapper
 	wrappedGrpc := grpcweb.WrapServer(grpcServer,
 		grpcweb.WithOriginFunc(func(origin string) bool {
-			// Dev: autorise tout. En prod: restreins à ton domaine frontend
-			return true
+			return true // ⚠️ à restreindre en prod
 		}),
 	)
 

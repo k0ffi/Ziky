@@ -14,7 +14,10 @@ namespace MusiqueService.Models
         [Required]
         public string Artiste { get; set; }  // artiste ou groupe
 
+       
         public string? Album { get; set; }   // nom de l’album (nullable)
+
+        public Guid  AlbumId { get ; set  ;  } =  Guid.NewGuid()  ;  
 
         public string? Genre { get; set; }   // genre musical (nullable)
 

@@ -15,6 +15,8 @@ namespace AlbumService.Profiles
             // Reverse mapping for write operations 
             // Target -> source ( write operations)
             CreateMap<AlbumWriteDto, AlbumModel>();
+            
+            CreateMap<AlbumModel,AlbumPublishedDto>() ; 
         }
     }
 }

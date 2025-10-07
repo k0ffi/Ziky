@@ -69,7 +69,7 @@ namespace MusiqueService.Controllers
             try
             {
                 var musiquePublishedDto = _mapper.Map<MusiquePublishedDto>(musiqueReadDto);
-                musiquePublishedDto.Event = "Musique_Published";
+                musiquePublishedDto.Event = "Album_Published";
                 _messageBusClient.PublishNewMusique(musiquePublishedDto);
             }
             catch (Exception ex)

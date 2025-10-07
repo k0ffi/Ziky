@@ -5,6 +5,10 @@ using MusiqueService.AsyncDataServices;
 using MusiqueService.EventProcessing; 
 using MusiqueService;           
 
+Console.WriteLine("--------------------------") ; 
+Console.WriteLine(" MUSIQUE SERVICE  RUNNING  ") ; 
+Console.WriteLine("--------------------------") ;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services for controllers
@@ -33,7 +37,7 @@ else
 }
 
 // Dependency Injection
-builder.Services.AddHostedService<MessageBusSubscriber>(); // ✅ correction Services
+builder.Services.AddHostedService<MessageBusSubscriber>();
 builder.Services.AddScoped<IMusiqueRepo, MusiqueRepo>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
@@ -58,5 +62,8 @@ else
 
 // app.UseHttpsRedirection(); 
 
+
+
 app.MapControllers();
 app.Run();
+

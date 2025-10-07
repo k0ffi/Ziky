@@ -6,8 +6,9 @@ namespace  AlbumService.Data
     {
         bool SaveChanges()  ; 
         IEnumerable<AlbumModel> GetAllAlbum();
-        AlbumModel GetAlbumById(int id);
+        AlbumModel GetAlbumById(Guid id);
         void CreateAlbum(AlbumModel album);
+        void UpdateAlbum(AlbumModel album) ;
       
     }
     
