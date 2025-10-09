@@ -1,11 +1,4 @@
-import { Box, Slider } from '@mui/material';
-
-interface ProgressBarProps {
-    currentTime: number;
-    duration: number;
-    isPlaying: boolean;
-    onSeek: (time: number) => void;
-}
+import { Box, Slider, useTheme } from '@mui/material';
 
 export function ProgressBar({
                                 currentTime,
@@ -13,11 +6,13 @@ export function ProgressBar({
                                 isPlaying,
                                 onSeek,
                             }: ProgressBarProps) {
-    const handleChange = (_: Event, newValue: number | number[]) => {
-        onSeek(newValue as number);
-    };
+    const theme = useTheme();
+    const handleChange = (_: Event, newValue: number | number[]) => onSeek(newValue as number);
 
     if (duration === 0) return null;
+
+    const glowColor = theme.palette.primary.main;
+    const secondaryGlow = theme.palette.secondary.main;
 
     return (
         <Box
@@ -37,35 +32,35 @@ export function ProgressBar({
                 aria-label="progress"
                 sx={{
                     width: '100%',
-                    height: 15,
-                    color: 'primary.main',
+                    height: 14,
+                    color: theme.palette.primary.main,
                     padding: 0,
                     '& .MuiSlider-thumb': {
                         width: 16,
                         height: 16,
-                        position: 'relative',
-                        top: '50%',
                         transform: 'translateY(-50%)',
-                        boxShadow: '0 0 6px rgba(187, 134, 252, 0.5)', // 💡 glow subtil violet
-                        transition: 'transform 0.2s ease, width 0.2s ease, height 0.2s ease, box-shadow 0.3s ease',
+                        boxShadow: `0 0 8px ${glowColor}`,
+                        transition: 'all 0.25s ease',
                         '&:hover, &.Mui-active': {
                             width: 18,
                             height: 18,
-                            boxShadow: '0 0 10px rgba(187, 134, 252, 0.7)',
+                            boxShadow: `0 0 14px ${secondaryGlow}`,
                             transform: 'translateY(-50%) scale(1.1)',
                         },
                     },
                     '& .MuiSlider-rail': {
-                        opacity: 0.25,
-                        height: 3,
+                        opacity: 0.2,
+                        height: 4,
                     },
                     '& .MuiSlider-track': {
                         height: 6,
                         border: 'none',
-                        boxShadow: '0 0 4px rgba(187, 134, 252, 0.3)', // effet lumineux sur la ligne
+                        background: `linear-gradient(90deg, ${glowColor}, ${secondaryGlow})`,
+                        boxShadow: `0 0 6px ${glowColor}`,
                     },
                 }}
             />
         </Box>
     );
 }
+
