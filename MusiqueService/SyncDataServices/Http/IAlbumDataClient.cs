@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using MusiqueService.Dtos;
 
-namespace MusiqueService.SyncDataService.Http
+namespace MusiqueService.SyncDataServices.Http
 {
     public interface IAlbumDataClient
     {

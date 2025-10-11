@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.Json;
 using MusiqueService.Dtos;
-using MusiqueService.SyncDataService.Http;
+using MusiqueService.SyncDataServices.Http;
 
-namespace MusiqueService.SyncDataService.Http
+namespace MusiqueService.SyncDataServices.Http
 {
     public class HttpAlbumDataClient : IAlbumDataClient
     {

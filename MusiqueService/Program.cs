@@ -1,9 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using MusiqueService.Data;
-using MusiqueService.SyncDataService.Http;
+using MusiqueService.SyncDataServices.Http;
+using MusiqueService.SyncDataServices.Grpc ; 
 using MusiqueService.AsyncDataServices;
 using MusiqueService.EventProcessing; 
-using MusiqueService;           
+using MusiqueService;  
+using Grpc.AspNetCore;
+
 
 Console.WriteLine("--------------------------") ; 
 Console.WriteLine(" MUSIQUE SERVICE  RUNNING  ") ; 
@@ -13,7 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services for controllers
 builder.Services.AddControllers();
-
+builder.Services.AddGrpc(); 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -42,9 +45,10 @@ builder.Services.AddScoped<IMusiqueRepo, MusiqueRepo>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 // Add services for Album & RabbitMQ EventProcessor
-builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // ✅ EventProcessor OK
+builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddScoped<IMessageBusClient, MessageBusClient>();
+
 
 var app = builder.Build();
 
@@ -65,5 +69,7 @@ else
 
 
 app.MapControllers();
+app.MapGrpcService<GrpcMusiqueService>()  ; 
+app.MapGet("/protos/Musiques.Protos", ()=> "Service gRPC Musique Acif  .... "); 
 app.Run();
 

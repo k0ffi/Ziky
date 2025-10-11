@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using MusiqueService.Data;
 using MusiqueService.Dtos;
 using MusiqueService.Models;
-using MusiqueService.SyncDataService.Http;
+using MusiqueService.SyncDataServices.Http;
 using MusiqueService.AsyncDataServices;
 using System;
 using System.Collections.Generic;

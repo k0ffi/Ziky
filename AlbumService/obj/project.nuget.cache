@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "cpDhr13MDrY=",
+  "dgSpecHash": "W08DujKTYdI=",
   "success": true,
   "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/AlbumService.csproj",
   "expectedPackageFiles": [
@@ -9,6 +9,11 @@
     "/Users/mario/.nuget/packages/azure.core/1.38.0/azure.core.1.38.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/azure.identity/1.11.4/azure.identity.1.11.4.nupkg.sha512",
     "/Users/mario/.nuget/packages/dnsclient/1.6.1/dnsclient.1.6.1.nupkg.sha512",
+    "/Users/mario/.nuget/packages/google.protobuf/3.32.1/google.protobuf.3.32.1.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.core.api/2.71.0/grpc.core.api.2.71.0.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.net.client/2.71.0/grpc.net.client.2.71.0.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.net.common/2.71.0/grpc.net.common.2.71.0.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.tools/2.72.0/grpc.tools.2.72.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/mario/.nuget/packages/microsoft.aspnetcore.openapi/8.0.8/microsoft.aspnetcore.openapi.8.0.8.nupkg.sha512",
     "/Users/mario/.nuget/packages/microsoft.bcl.asyncinterfaces/7.0.0/microsoft.bcl.asyncinterfaces.7.0.0.nupkg.sha512",

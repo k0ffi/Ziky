@@ -47,6 +47,18 @@ public MusiqueModel GetMusiqueById(Guid musicId)
 }
 
 
+public void DeleteMusique( Guid musicId)
+{
+   var musique  =  _context.Musiques .FirstOrDefault(m => m.MusicId == musicId);
+   if ( musique ==null)
+         throw  new ArgumentNullException($"Musique avec l'ID {musicId} introuvable") ; 
+   
+
+   _context.Musiques.Remove(musique) ;  
+   _context.SaveChanges();
+}
+
+
         // Vérifie si la musique existe par GUID (externe)
         public bool ExternalMusiqueExists(Guid musicId)
         {
