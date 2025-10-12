@@ -17,7 +17,6 @@ namespace AlbumService.Models
     public DateTime DateSortie { get; set; }
      public string Genre { get; set; }
        // Navigation property pour les musiques
-       [BsonRepresentation(BsonType.String)]
        public List<Guid> MusiqueIds { get; set; } = new List<Guid>();
     }
 
