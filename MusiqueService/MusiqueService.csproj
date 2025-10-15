@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <Protobuf Include="Protos\Musique.proto" GrpcServices="Server" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
 </Project>

@@ -24,7 +24,7 @@ namespace AlbumService.Data
 
             if (existingAlbums == null || !existingAlbums.Any())
             {
-                Console.WriteLine("👉 Ajout des données de test (seed) dans MongoDB...");
+                Console.WriteLine(" Ajout des données de test (seed) dans MongoDB...");
 
                 var albums = new List<AlbumModel>
                 {

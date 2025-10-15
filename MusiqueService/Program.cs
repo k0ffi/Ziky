@@ -14,6 +14,7 @@ Console.WriteLine("--------------------------") ;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Add services for controllers
 builder.Services.AddControllers();
 builder.Services.AddGrpc(); 
@@ -70,6 +71,6 @@ else
 
 app.MapControllers();
 app.MapGrpcService<GrpcMusiqueService>()  ; 
-app.MapGet("/protos/Musiques.Protos", ()=> "Service gRPC Musique Acif  .... "); 
+app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
 app.Run();
 

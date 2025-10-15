@@ -12,7 +12,8 @@ Console.WriteLine("--------------------------") ;
 Console.WriteLine(" ALBUM SERVICE  RUNNING  ") ; 
 Console.WriteLine("--------------------------") ;
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddGrpc() ; 
+
+
 
 
     //var connectionString = builder.Configuration.GetConnectionString("AlbumConn") ; 
@@ -27,10 +28,10 @@ builder.Configuration.GetSection("MongoDbSettings"));
 
 
 // Ajouter les services nécessaires
-builder.Services.AddControllers()
+builder.Services.AddControllers() // REST 
 .AddJsonOptions(
         options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
-
+builder.Services.AddGrpc() ; // Grpc 
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -59,5 +60,5 @@ else
 
 app.MapControllers();
 app.MapGrpcService<GrpcAlbumService>()  ; 
-app.MapGet("/protos/Albums.Protos", ()=> "Service gRPC Album Acif  .... "); 
+app.MapGet("/", ()=> "Service gRPC Album Acif  .... "); 
 app.Run();
