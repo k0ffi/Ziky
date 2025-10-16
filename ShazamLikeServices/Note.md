@@ -1,12 +1,15 @@
-
+npm install expo-av
 
 docker build --no-cache -t test .
 docker run test
 docker-compose
 
 
+Gestion des permissions (micro problèmes)
+https://docs.expo.dev/guides/permissions/ 
 
-ici
+
+Ici
 https://www.reddit.com/r/Python/comments/72v16x/how_can_i_have_virtualenv_set_in_a_docker/?tl=fr 
 
 problem actuel: /usr/local/bin/python: No module named flask

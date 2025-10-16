@@ -1,6 +1,6 @@
 services:
   web:
-    build: ./server
+    build: .
     container_name: flask_app
     ports:
       - "5000:5000"
@@ -10,7 +10,7 @@ services:
       - FLASK_ENV=development
     volumes:
       # Monte uniquement le fichier app.py, pas tout le dossier
-      - ./server/app.py:/code/app.py
+      - ./app.py:/code/app.py
       # (optionnel) monte d'autres fichiers si besoin, mais pas ne pas écraser /code complet
   redis:
     image: redis:alpine

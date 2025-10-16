@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package shazam;
+
+service ShazamService {
+  rpc SendAudio (SendAudioRequest) returns (SendAudioResponse) {}
+}
+
+message SendAudioRequest {
+  string audio_path = 1;
+}
+
+message SendAudioResponse {
+  bool success = 1;
+  string message = 2;//objet de shazam.io
+}

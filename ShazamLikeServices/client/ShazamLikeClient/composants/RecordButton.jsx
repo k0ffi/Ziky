@@ -1,88 +1,146 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { StyleSheet, View, TouchableWithoutFeedback, Text } from 'react-native'
+import React, { useRef, useState } from 'react';
+import { View, Button, Platform, Alert } from 'react-native';
+import { Audio } from 'expo-av';
 
-const AUTO_STOP_DELAY = 60 * 1000 // délai d’arrêt auto en ms (1 min)
+const RecordButton = ({ hasPermission, onRecorded, sliceDuration = -1, minDuration = 1 }) => {
+  const recorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const chunksRef = useRef([]);
+  const sliceTimerRef = useRef(null);
+  const recordingStartRef = useRef(null);
+  const [isRecording, setIsRecording] = useState(false);
 
-const RecordButton = () => {
-  const [isActive, setIsActive] = useState(false)
-  const timeoutRef = useRef(null)
+  const startRecording = async () => {
+    recordingStartRef.current = Date.now();
 
-  // Fonction déclenchée lors de l’appui
-  const onClick = () => {
-    if (!isActive) {
-      console.log('Start Record')
-      startRecord()
-      setIsActive(true)
-      timeoutRef.current = setTimeout(() => {
-        StopRecord() // arrêt auto après délai
-      }, AUTO_STOP_DELAY)
+    // --- MOBILE ---
+    if (Platform.OS !== 'web') {
+      if (!hasPermission) {
+        const { granted } = await Audio.requestPermissionsAsync();
+        if (!granted) {
+          Alert.alert('Permission micro refusée');
+          return;
+        }
+        await Audio.setAudioModeAsync({
+          allowsRecordingIOS: true,
+          playsInSilentModeIOS: true,
+        });
+      }
+
+      if (recorderRef.current) return;
+
+      const { recording } = await Audio.Recording.createAsync(
+        Audio.RecordingOptionsPresets.HIGH_QUALITY
+      );
+      recorderRef.current = recording;
+      setIsRecording(true);
+
+      // slice automatique
+      if (sliceDuration > 0) {
+        clearInterval(sliceTimerRef.current);
+        sliceTimerRef.current = setInterval(async () => {
+          if (recorderRef.current) {
+            const status = await recorderRef.current.getStatusAsync();
+            if (status.isRecording) {
+              await stopRecording(false);
+              startRecording();
+            }
+          }
+        }, sliceDuration * 1000);
+      }
+
+      return;
+    }
+
+    // --- WEB / PWA ---
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+
+      const recorder = new MediaRecorder(stream);
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+
+      recorder.onstart = () => setIsRecording(true);
+
+      recorder.onstop = () => {
+        const duration = (Date.now() - recordingStartRef.current) / 1000;
+        if (duration >= minDuration) {
+          const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          if (onRecorded) onRecorded(url);
+        } else {
+          console.log(`Enregistrement ignoré (${duration.toFixed(2)}s < ${minDuration}s)`);
+        }
+        setIsRecording(false);
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      recorder.start();
+
+      // slice automatique pour web
+      if (sliceDuration > 0) {
+        clearInterval(sliceTimerRef.current);
+        sliceTimerRef.current = setInterval(() => {
+          if (recorderRef.current && recorderRef.current.state === 'recording') {
+            recorderRef.current.stop();
+            startRecording();
+          }
+        }, sliceDuration * 1000);
+      }
+
+    } catch (err) {
+      console.error('Erreur accès micro :', err);
+      Alert.alert('Impossible d’accéder au micro', 'HTTPS requis ou permission refusée.');
+    }
+  };
+
+  const stopRecording = async (manualStop = true) => {
+    clearInterval(sliceTimerRef.current);
+    sliceTimerRef.current = null;
+
+    // MOBILE
+    if (Platform.OS !== 'web' && recorderRef.current) {
+      const duration = (Date.now() - recordingStartRef.current) / 1000;
+      await recorderRef.current.stopAndUnloadAsync();
+      const uri = recorderRef.current.getURI();
+      recorderRef.current = null;
+      setIsRecording(false);
+
+      if (duration >= minDuration && onRecorded) {
+        onRecorded(uri);
+      } else {
+        console.log(`Enregistrement mobile ignoré (${duration.toFixed(2)}s < ${minDuration}s)`);
+      }
+    }
+
+    // WEB
+    if (Platform.OS === 'web' && recorderRef.current) {
+      recorderRef.current.stop();
+    }
+  };
+
+  const handleRecordPress = async () => {
+    if (isRecording) {
+      await stopRecording(true);
     } else {
-      console.log('Stop Record')
-      StopRecord()
+      await startRecording();
     }
-  }
-
-  // Démarrage de l’enregistrement
-  const startRecord = () => {
-    console.log('StartRecord() appelée')
-    // -> logique d’enregistrement ici (micro, vidéo, etc.)
-  }
-
-  // Arrêt de l’enregistrement (manuel ou automatique)
-  const StopRecord = () => {
-    console.log('StopRecord() appelée')
-    setIsActive(false)
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
-    }
-  }
-
-  // Nettoyage à la destruction du composant
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current)
-    }
-  }, [])
+  };
 
   return (
-    <TouchableWithoutFeedback onPress={onClick}>
-      <View
-        style={[
-          styles.burgerButton,
-          isActive ? styles.burgerButtonActive : styles.burgerButtonInactive
-        ]}
-      >
-        <Text style={styles.buttonText}>{isActive ? 'Recording...' : 'Start'}</Text>
-      </View>
-    </TouchableWithoutFeedback>
-  )
-}
+    <View style={{ marginVertical: 10 }}>
+      <Button
+        title={isRecording ? 'Arrêter' : 'Enregistrer'}
+        color={isRecording ? 'red' : 'green'}
+        onPress={handleRecordPress}
+      />
+    </View>
+  );
+};
 
-const styles = StyleSheet.create({
-  burgerButton: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5
-  },
-  burgerButtonInactive: {
-    backgroundColor: 'green'
-  },
-  burgerButtonActive: {
-    backgroundColor: 'red'
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold'
-  }
-})
-
-export default RecordButton
+export default RecordButton;
