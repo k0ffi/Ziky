@@ -1,0 +1,6 @@
+flask
+redis
+grpcio-tools
+grpcio
+shazamio
+requests

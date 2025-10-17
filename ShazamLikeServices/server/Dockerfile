@@ -29,7 +29,9 @@ ENV FLASK_RUN_HOST=0.0.0.0
 COPY . .
 
 # Exposer le port 5000
-EXPOSE 5000
+EXPOSE 5000 5051
 
 # Lancer Flask depuis le venv
-CMD ["flask", "run"]
+ENV FLASK_APP=app.py
+#CMD ["flask", "run"]
+CMD ["python", "app.py"]

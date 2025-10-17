@@ -23,7 +23,10 @@ python3 -m grpc_tools.protoc -I./protos --python_out=. --grpc_python_out=. ./pro
 deactivate "$VENV_DIR"
 rm -rf "$VENV_DIR" || true
 
-
+mkdir -p ../client/protos
+cp shazam_pb2_grpc.py ../client/
+cp shazam_pb2.py ../client/
+cp protos/shazam.proto ../client/protos/shazam.proto
 
 docker-compose down --volumes --remove-orphans
 docker-compose build
