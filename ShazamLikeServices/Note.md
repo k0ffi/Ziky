@@ -1,5 +1,15 @@
 npm install expo-av
 
+ATTENTION
+POUR BUILD 
+FAIRE dans ./server/build.sh
+
+
+
+
+
+
+
 docker build --no-cache -t test .
 docker run test
 docker-compose

@@ -2,6 +2,11 @@ import time
 import threading
 from concurrent import futures
 import socket
+import tempfile
+import asyncio
+from shazamio import Shazam
+
+
 
 import redis
 import grpc
@@ -38,11 +43,22 @@ def hello():
 class ShazamServiceServicer(shazam_pb2_grpc.ShazamServiceServicer):
     def SendAudio(self, request, context):
         audio_path = request.audio_path
-        print(f"Received audio path: {audio_path}")
-        # Simulons une réponse
+        audio_content = request.audio_content  # le blob reçu
+        print(f"Received audio path: {audio_path}, {len(audio_content)} bytes")
+
+        # Créer un fichier temporaire pour Shazam
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=True) as tmp_file:
+            tmp_file.write(audio_content)
+            tmp_file.flush()  # s'assurer que tout est écrit
+            shazam = Shazam()
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            out = loop.run_until_complete(shazam.recognize(tmp_file.name))  # fichier temporaire
+            loop.close()
+
         return shazam_pb2.SendAudioResponse(
             success=True,
-            message=f"Audio received: {audio_path}"
+            message=f"Audio recognized: {out}"
         )
 
 def serve_grpc():

@@ -8,7 +8,8 @@ WORKDIR /code
 RUN apk add --no-cache \
     gcc musl-dev linux-headers \
     rust cargo build-base \
-    pkgconfig alsa-lib-dev python3-dev
+    pkgconfig alsa-lib-dev python3-dev \
+    ffmpeg
 
 
 # Créer un environnement virtuel Python dans /code/venv

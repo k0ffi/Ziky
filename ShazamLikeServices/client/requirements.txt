@@ -4,3 +4,5 @@ grpcio-tools
 grpcio
 shazamio
 requests
+pydub
+ffprobe-python

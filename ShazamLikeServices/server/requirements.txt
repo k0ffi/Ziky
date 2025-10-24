@@ -3,3 +3,7 @@ redis
 grpcio>=1.76.0
 grpcio-tools>=1.76.0
 shazamio
+ffmpeg
+pydub
+ffprobe-python
+tempfile
