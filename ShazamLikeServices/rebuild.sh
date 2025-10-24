@@ -21,6 +21,8 @@ source "$VENV_DIR/bin/activate"
 pip install -r ./server/requirements.txt
 python3 -m grpc_tools.protoc -I./server/protos --python_out=. --grpc_python_out=. ./server/protos/shazam.proto
 deactivate "$VENV_DIR"
+
+
 rm -rf "$VENV_DIR" || true
 
 mkdir -p ./client/protos

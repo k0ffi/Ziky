@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0cshazam.proto\x12\x06shazam\"&\n\x10SendAudioRequest\x12\x12\n\naudio_path\x18\x01 \x01(\t\"5\n\x11SendAudioResponse\x12\x0f\n\x07success\x18\x01 \x01(\x08\x12\x0f\n\x07message\x18\x02 \x01(\t2S\n\rShazamService\x12\x42\n\tSendAudio\x12\x18.shazam.SendAudioRequest\x1a\x19.shazam.SendAudioResponse\"\x00\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0cshazam.proto\x12\x06shazam\"=\n\x10SendAudioRequest\x12\x12\n\naudio_path\x18\x01 \x01(\t\x12\x15\n\raudio_content\x18\x02 \x01(\x0c\"5\n\x11SendAudioResponse\x12\x0f\n\x07success\x18\x01 \x01(\x08\x12\x0f\n\x07message\x18\x02 \x01(\t2S\n\rShazamService\x12\x42\n\tSendAudio\x12\x18.shazam.SendAudioRequest\x1a\x19.shazam.SendAudioResponse\"\x00\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,9 +32,9 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'shazam_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_SENDAUDIOREQUEST']._serialized_start=24
-  _globals['_SENDAUDIOREQUEST']._serialized_end=62
-  _globals['_SENDAUDIORESPONSE']._serialized_start=64
-  _globals['_SENDAUDIORESPONSE']._serialized_end=117
-  _globals['_SHAZAMSERVICE']._serialized_start=119
-  _globals['_SHAZAMSERVICE']._serialized_end=202
+  _globals['_SENDAUDIOREQUEST']._serialized_end=85
+  _globals['_SENDAUDIORESPONSE']._serialized_start=87
+  _globals['_SENDAUDIORESPONSE']._serialized_end=140
+  _globals['_SHAZAMSERVICE']._serialized_start=142
+  _globals['_SHAZAMSERVICE']._serialized_end=225
 # @@protoc_insertion_point(module_scope)

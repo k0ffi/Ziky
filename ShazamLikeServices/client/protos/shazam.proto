@@ -8,9 +8,10 @@ service ShazamService {
 
 message SendAudioRequest {
   string audio_path = 1;
+  bytes audio_content = 2; // contenu binaire
 }
 
 message SendAudioResponse {
   bool success = 1;
-  string message = 2;//objet de shazam.io
+  string message = 2; // objet shazam
 }
