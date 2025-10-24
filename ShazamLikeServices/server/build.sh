@@ -2,9 +2,9 @@
 clear 
 
 set -e
-
-docker rm -f redis || true
-docker rm -f flask_app || true
+docker rm  redis || true
+docker rmi redis || true
+docker rm  flask_app || true
 
 rm -rf ../client/protos || true
 rm -f ../client/shazam_pb2_grpc.py ../client/shazam_pb2.py || true
