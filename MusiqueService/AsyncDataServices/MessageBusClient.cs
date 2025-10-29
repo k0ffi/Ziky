@@ -62,6 +62,21 @@ namespace MusiqueService.AsyncDataServices
 
         }
 
+        public void PublishMusiqueDeleted( MusiqueDeletedDto musiqueDeletedDto)
+        {
+            var message = JsonSerializer.Serialize(musiqueDeletedDto); 
+            
+               if (_connection.IsOpen)
+            {
+                Console.WriteLine("--> RabbitMQ Connection Open, sending message...");
+                SendMessage(message);
+            }
+            else
+            {
+                Console.WriteLine("--> RabbitMQ Connection Closed, not sending");
+            }
+        }
+
         private void SendMessage(string message)
         {
             var body = Encoding.UTF8.GetBytes(message);

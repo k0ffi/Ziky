@@ -2,8 +2,10 @@
 using System.Threading.Tasks;
 using AutoMapper;
 using Grpc.Core;
-using MusiqueService.Data ;   
+using MusiqueService.Data ;  
+using MusiqueService.Dtos; 
 using MusiqueService.Models ; 
+using MusiqueService.AsyncDataServices;
 using AutoMapper;
 
 
@@ -17,14 +19,17 @@ namespace MusiqueService.SyncDataServices.Grpc
 
         private readonly  IMusiqueRepo _repository  ; 
         private readonly IMapper  _mapper  ;
+        private readonly IMessageBusClient _messageBusClient;
 
 
-        public GrpcMusiqueService( IMusiqueRepo repository , IMapper mapper )
-        {
-            _repository = repository ; 
-            _mapper = mapper  ; 
-            
-        }
+        public GrpcMusiqueService(IMusiqueRepo repository, IMapper mapper, IMessageBusClient messageBusClient)
+    
+            {
+                _repository = repository;
+                _mapper = mapper;
+                _messageBusClient = messageBusClient;
+            }
+
 
 
         public override Task<MusiqueResponse> GetAllMusiques ( GetAllMusiquesRequest  resquest ,  ServerCallContext context  )
@@ -54,51 +59,73 @@ namespace MusiqueService.SyncDataServices.Grpc
             }
 
 
-public override Task<ActionResponse> CreateMusique(CreateMusiqueResquest request, ServerCallContext context)
+public override async Task<ActionResponse> CreateMusique(CreateMusiqueResquest request, ServerCallContext context)
+{
+    var musique = _mapper.Map<MusiqueModel>(request.Musique);
+    _repository.CreateMusique(musique);
+    _repository.SaveChanges();
+
+    var actionResponse = new ActionResponse
     {
-        // implémentation : map request.Musique -> MusiqueModel, save, return ActionResponse
-        
-        var Musique = _mapper.Map<MusiqueModel>(request.Musique) ; 
-         _repository.CreateMusique(Musique) ;
-         _repository.SaveChanges()  ; 
+        Success = true,
+        Message = "Musique ajoutée avec succès !"
+    };
+
+    try
+    {
+        // Conversion pour l’envoi asynchrone
+        var musiqueReadDto = _mapper.Map<MusiqueReadDto>(musique);
+        var musiquePublishedDto = _mapper.Map<MusiquePublishedDto>(musiqueReadDto);
+        musiquePublishedDto.Event = "Musique_Created_To_Album";
+
+        // Envoi vers RabbitMQ
+        _messageBusClient.PublishNewMusique(musiquePublishedDto);
+
+        Console.WriteLine("--> Musique publiée sur RabbitMQ depuis GRPC !");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"--> Impossible d'envoyer le message RabbitMQ : {ex.Message}");
+    }
+
+    return await Task.FromResult(actionResponse);
+}
+
+
+
+   public override async Task<ActionResponse> DeleteMusique(DeleteMusiqueResquest request, ServerCallContext context)
+    {
+        var musiqueId = Guid.Parse(request.MusiqueId);
+        _repository.DeleteMusique(musiqueId);
+        _repository.SaveChanges();
+
         var actionResponse = new ActionResponse
         {
             Success = true,
-            Message = "Musique ajoutée avec succès !"
+            Message = "Musique supprimée avec succès !"
         };
 
-
-
-        return Task.FromResult(actionResponse) ;
-    }
-    
-
-
-    public override Task<ActionResponse> DeleteMusique(DeleteMusiqueResquest request, ServerCallContext context)
+        try
         {
-            // implémentation : _repository.Delete(request.MusiqueId), SaveChanges, return ActionResponse
+            var musiqueDeletedDto = new MusiqueDeletedDto
+            {
+                MusicId = musiqueId,
+                Event = "Musique_Deleted_To_Album"
+            };
 
+            _messageBusClient.PublishMusiqueDeleted(musiqueDeletedDto);
+            Console.WriteLine("--> Musique supprimée publiée sur RabbitMQ depuis GRPC !");
+        }
 
-             _repository.DeleteMusique(Guid.Parse(request.MusiqueId)) ; 
+        catch (Exception ex)
+        {
+            Console.WriteLine($"--> Impossible d'envoyer le message RabbitMQ : {ex.Message}");
+        }
 
-             _repository.SaveChanges()  ;
-               var actionResponse = new ActionResponse
-                {
-                    Success = true,
-                    Message = "Musique supprimée avec succès !"
-                };
-
-                return Task.FromResult(actionResponse) ;  
-            }
-
-
-
-
-
-
-
+        return await Task.FromResult(actionResponse);
     }
 
 
+    }
 
 }

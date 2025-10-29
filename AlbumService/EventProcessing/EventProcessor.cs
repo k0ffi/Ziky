@@ -27,7 +27,10 @@ private readonly IMapper _mapper;
 
         switch (eventType)
         {
-            case EventType.AlbumPublished:
+            case EventType.Musique_Deleted_To_Album:
+                RemoveMusicAsync(message);
+                break;
+            case EventType.Musique_Created_To_Album:
                 AddAlbumAsync(message);
                 break;
             default:
@@ -37,21 +40,27 @@ private readonly IMapper _mapper;
     }
 
     private EventType DetermineEvent(string notifcationMessage)
+{
+    Console.WriteLine("--> Determining Event");
+
+    var eventType = JsonSerializer.Deserialize<MusiquePublishedDto>(notifcationMessage);
+
+    switch (eventType.Event)
     {
-        Console.WriteLine("--> Determining Event");
+        case "Musique_Created_To_Album":
+            Console.WriteLine("--> Musique_Created_To_Album Event Detected");
+            return EventType.Musique_Created_To_Album;
 
-        var eventType = JsonSerializer.Deserialize<MusiquePublishedDto>(notifcationMessage);
+        case "Musique_Deleted_To_Album":
+            Console.WriteLine("--> Musique_Deleted_To_Album Event Detected");
+            return EventType.Musique_Deleted_To_Album;
 
-        switch (eventType.Event)
-        {
-            case "Album_Published":
-                Console.WriteLine("--> Album Published Event Detected");
-                return EventType.AlbumPublished;
-            default:
-                Console.WriteLine("--> Could not determine the event type");
-                return EventType.Undetermined;
-        }
+        default:
+            Console.WriteLine("--> Could not determine the event type");
+            return EventType.Undetermined;
     }
+}
+
 
     public async Task AddAlbumAsync(string albumPublishedMessage)
         {
@@ -130,100 +139,69 @@ private readonly IMapper _mapper;
                 Console.WriteLine($" Nouvel album créé : [{newAlbum.Titre}]");
             }
         }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-    private void AddAlbum(string AlbumPublishedMessage)
-    {
-        using (var scope = _scopeFactory.CreateScope())
+        
+    public async Task RemoveMusicAsync(string message)
         {
-            var repo = scope.ServiceProvider.GetRequiredService<IAlbumRepo>();
+            Console.WriteLine("--> RemoveMusicAsync ");
+            using var scope = _scopeFactory.CreateScope();
+            var albumService = scope.ServiceProvider.GetRequiredService<AlbumsService>();
 
-            var musiquePublishedDto = JsonSerializer.Deserialize<MusiquePublishedDto>(AlbumPublishedMessage);
-
+            MusiqueDeletedDto musiqueDeletedDto;
             try
             {
-               Console.WriteLine(" ---> Ajout de de la musique dans l'album ...") ; 
-               AddMusicToAlbum(musiquePublishedDto,repo) ;
-               Console.WriteLine(" ---> Musique  ajouté  !!! ") ;  
+                musiqueDeletedDto = JsonSerializer.Deserialize<MusiqueDeletedDto>(message);
+
+                if (musiqueDeletedDto == null)
+                {
+                    Console.WriteLine("--> Message reçu invalide (null).");
+                    return;
+                }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"--> Could not add Album to DB {ex.Message}");
+                Console.WriteLine($"--> Erreur de désérialisation du message : {ex.Message}");
+                return;
+            }
+
+            try
+            {
+                var albums = await albumService.GetAsync();
+
+                foreach (var album in albums)
+                {
+                    if (album.MusiqueIds != null && album.MusiqueIds.Contains(musiqueDeletedDto.MusicId))
+                    {
+                        album.MusiqueIds.Remove(musiqueDeletedDto.MusicId);
+                        Console.WriteLine($" Musique supprimée de l’album [{album.Titre}]");
+
+                        if (album.MusiqueIds.Count == 0)
+                        {
+                            // On supprime l’album s’il est vide
+                            await albumService.RemoveAsync(album.Id);
+                            Console.WriteLine($" Album supprimé car vide : [{album.Titre}]");
+                        }
+                        else
+                        {
+                            await albumService.UpdateAsync(album.Id, album);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Erreur lors de la suppression de la musique dans les albums : {ex.Message}");
             }
         }
+
     }
-
-    public void AddMusicToAlbum(MusiquePublishedDto musiqueDto, IAlbumRepo repository)
-    {
-    if (musiqueDto == null)
-        throw new ArgumentNullException(nameof(musiqueDto));
-
-    //  Vérifie si l’album existe déjà via AlbumId
-    var existingAlbum = repository.GetAlbumById(musiqueDto.AlbumId);
-
-    if (existingAlbum != null)
-    {
-        //  L’album existe  on ajoute juste l’id de la musique s’il n’existe pas déjà
-        if (existingAlbum.MusiqueIds == null)
-            existingAlbum.MusiqueIds = new List<Guid>();
-
-        if (!existingAlbum.MusiqueIds.Contains(musiqueDto.MusicId))
-        {
-            existingAlbum.MusiqueIds.Add(musiqueDto.MusicId);
-            repository.UpdateAlbum(existingAlbum);
-            Console.WriteLine($" Musique ajoutée à l'album existant : {existingAlbum.Titre}");
-        }
-        else
-        {
-            Console.WriteLine($" La musique existe déjà dans l'album : {existingAlbum.Titre}");
-        }
-    }
-    else
-    {
-        //  L’album n’existe pas  on le crée à partir des infos de la musique
-        var newAlbum = new AlbumModel
-        {
-            Id = musiqueDto.AlbumId,
-            Titre = musiqueDto.Album,
-            Artiste = musiqueDto.Artiste,
-            Genre = musiqueDto.Genre,
-            DateSortie = musiqueDto.DateSortie,
-            MusiqueIds = new List<Guid> { musiqueDto.MusicId }
-        };
-
-        repository.CreateAlbum(newAlbum);
-        Console.WriteLine($" Nouvel album créé : {newAlbum.Titre}");
-    }
-
-    repository.SaveChanges();
-}
-*/
-
-
 
 enum EventType
 {
-    AlbumPublished,
+    Musique_Created_To_Album,
+    Musique_Deleted_To_Album,
     Undetermined
 }
+
 
 
 }

@@ -97,7 +97,7 @@ namespace MusiqueService.EventProcessing
                 try
             {
                
-                musiquePublishedDto.Event = "Album_Published";
+                musiquePublishedDto.Event = "Musique_Published_To_Album";
                 _messageBusClient.PublishNewMusique(musiquePublishedDto);
             }
             catch (Exception ex)
@@ -107,7 +107,6 @@ namespace MusiqueService.EventProcessing
                 
             }
 
-
         enum EventType
         {
             MusiquePublished,
@@ -115,5 +114,5 @@ namespace MusiqueService.EventProcessing
         }
 
 
-        }
+    }
 }
