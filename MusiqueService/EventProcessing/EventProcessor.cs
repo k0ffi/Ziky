@@ -37,6 +37,9 @@ namespace MusiqueService.EventProcessing
                     case EventType.MusiquePublished:
                         AddMusique(message);
                         break;
+                    case EventType.Album_Deleted_To_Musique:
+                        RemoveMusiquesFromAlbum(message);
+                        break;
                     default:
                         break;
                 }
@@ -53,6 +56,10 @@ namespace MusiqueService.EventProcessing
                     case "Musique_Published":
                         Console.WriteLine("--> Musique Published Event Detected");
                         return EventType.MusiquePublished;
+                    case "Album_Deleted_To_Musique":
+                        Console.WriteLine("--> Album Deleted To Musique Event Detected");
+                        return EventType.Album_Deleted_To_Musique ;
+
                     default:
                         Console.WriteLine("--> Could not determine the event type");
                         return EventType.Undetermined;
@@ -90,26 +97,61 @@ namespace MusiqueService.EventProcessing
                     }
                 }
             }
-            
 
-            public  void SendToAlbumService( MusiquePublishedDto musiquePublishedDto)
+    public void RemoveMusiquesFromAlbum(string message)
+        {
+            Console.WriteLine("--> Processing Album_Deleted event in MusiqueService...");
+
+            using var scope = _scopeFactory.CreateScope();
+            var musiqueRepo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+
+            AlbumDeletedDto albumDeletedDto;
+            try
             {
-                try
-            {
-               
-                musiquePublishedDto.Event = "Musique_Published_To_Album";
-                _messageBusClient.PublishNewMusique(musiquePublishedDto);
+                albumDeletedDto = JsonSerializer.Deserialize<AlbumDeletedDto>(message);
+                if (albumDeletedDto == null) return;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
-            } 
-                
+                Console.WriteLine($"--> Erreur de désérialisation : {ex.Message}");
+                return;
             }
+
+            foreach (var musiqueId in albumDeletedDto.MusiqueIds)
+            {
+                var musique = musiqueRepo.GetMusiqueById(musiqueId);
+                if (musique != null)
+                {
+                    musiqueRepo.DeleteMusique(musiqueId);
+                    Console.WriteLine($" Musique supprimée suite à la suppression de l’album [{albumDeletedDto.AlbumId}]");
+                }
+            }
+
+            musiqueRepo.SaveChanges();
+        }
+
+                
+
+    public  void SendToAlbumService( MusiquePublishedDto musiquePublishedDto)
+    {
+        try
+    {
+        
+        musiquePublishedDto.Event = "Musique_Published_To_Album";
+        _messageBusClient.PublishNewMusique(musiquePublishedDto);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
+    } 
+        
+    }
 
         enum EventType
         {
             MusiquePublished,
+            AlbumDeleted,
+            Album_Deleted_To_Musique, 
             Undetermined
         }
 

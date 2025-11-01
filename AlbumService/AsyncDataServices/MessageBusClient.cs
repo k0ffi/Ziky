@@ -62,6 +62,23 @@ namespace AlbumService.AsyncDataServices
 
         }
 
+
+        public void PublishAlbumDeleted(AlbumDeletedDto albumDeletedDto)
+        { 
+            var message = JsonSerializer.Serialize(albumDeletedDto);
+
+            if (_connection.IsOpen)
+            {
+                Console.WriteLine("--> Envoi du message 'Album_Deleted' vers RabbitMQ");
+                SendMessage(message);
+            }
+            else
+            {
+                Console.WriteLine("--> ❌ Connexion RabbitMQ fermée, impossible d’envoyer le message !");
+            }
+        }
+
+
         private void SendMessage(string message)
         {
             var body = Encoding.UTF8.GetBytes(message);
@@ -73,6 +90,7 @@ namespace AlbumService.AsyncDataServices
             Console.WriteLine($"--> We have sent {message}");
 
         }
+
         public void Dispose()
         {
             Console.WriteLine("MessageBus Disposed");

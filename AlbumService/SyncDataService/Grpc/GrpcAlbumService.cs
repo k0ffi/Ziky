@@ -3,6 +3,8 @@ using Grpc.Core;
 using AutoMapper;
 using AlbumService.Models;
 using AlbumService.Services ; 
+using AlbumService.Dtos ; 
+using AlbumService.AsyncDataServices ;
  
 
 namespace AlbumService.SyncDataServices.Grpc{
@@ -10,14 +12,17 @@ namespace AlbumService.SyncDataServices.Grpc{
  public class GrpcAlbumService : GrpcAlbum.GrpcAlbumBase
 
  {
+    private readonly IMessageBusClient _messageBusClient;
     private readonly AlbumsService _albumsService ; 
     private readonly IMapper _mapper ; 
 
-    public GrpcAlbumService(AlbumsService albumsService ,IMapper mapper  ) 
+    public GrpcAlbumService(AlbumsService albumsService, IMapper mapper, IMessageBusClient messageBusClient)
     {
-        _albumsService  = albumsService ; 
-        _mapper = mapper  ; 
+        _albumsService = albumsService;
+        _mapper = mapper;
+        _messageBusClient = messageBusClient;
     }
+
 
 
 
@@ -69,16 +74,43 @@ namespace AlbumService.SyncDataServices.Grpc{
             if (!Guid.TryParse(request.AlbumId, out var albumGuid))
                 throw new RpcException(new Status(StatusCode.InvalidArgument, "ID invalide"));
 
+            // Récupérer l’album avant suppression 
+            var albumToDelete = await _albumsService.GetAsync(albumGuid);
+            if (albumToDelete == null)
+                throw new RpcException(new Status(StatusCode.NotFound, "Album non trouvé"));
+
             await _albumsService.RemoveAsync(albumGuid);
 
+           
+            // Construire le message à envoyer à RabbitMQ
+            try
+            {
+                var albumDeletedDto = new AlbumDeletedDto
+                {
+                    AlbumId = albumGuid,
+                    MusiqueIds = albumToDelete.MusiqueIds ?? new List<Guid>(),
+                    Event = "Album_Deleted_To_Musique"
+                };
+
+                _messageBusClient.PublishAlbumDeleted(albumDeletedDto);
+                Console.WriteLine("--> Événement 'Album_Deleted' envoyé sur RabbitMQ !");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Impossible d'envoyer le message RabbitMQ : {ex.Message}");
+            }
+              
             return new ActionResponse
             {
                 Success = true,
                 Message = "Album supprimé avec succès"
             };
+
         }
- }
+ 
 
 
+
+}
 
 }
