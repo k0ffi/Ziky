@@ -20,7 +20,7 @@ const mockTracks: Track[] = [
         artist: 'Ambient Collective',
         duration: '3:45',
         cover: 'http://localhost:9000/cover/8bb56d1f-a23b-4651-96be-1bfd49b0d35a',
-        src: 'http://localhost:8080/audio/7c6b854d-31c4-4818-8516-5eac8d5de329',
+        src: 'http://localhost:8092/audio/7c6b854d-31c4-4818-8516-5eac8d5de329',
     },
     {
         id: '2',

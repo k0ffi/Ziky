@@ -62,6 +62,6 @@ func main() {
 		Handler: http.HandlerFunc(handler),
 	}
 
-	log.Println("🚀 Serveur gRPC + gRPC-Web lancé sur http://localhost:8080")
+	log.Println("🚀 Serveur gRPC + gRPC-Web lancé sur http://localhost:8092")
 	log.Fatal(httpServer.ListenAndServe())
 }

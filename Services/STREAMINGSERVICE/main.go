@@ -83,6 +83,6 @@ func main() {
 	//go listenRabbitMQ(uuidChan)
 
 	http.HandleFunc("/audio/", audioHandler)
-	log.Println("🚀 Streaming-service sur :8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Println("🚀 Streaming-service sur :8092")
+	log.Fatal(http.ListenAndServe(":8092", nil))
 }
