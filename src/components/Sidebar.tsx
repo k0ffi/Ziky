@@ -6,11 +6,9 @@ import {
     ListItemIcon,
     ListItemText,
     Typography,
-    Divider,
-    IconButton,
     Tooltip,
 } from "@mui/material";
-import { Music, Download, Library, ChevronLeft, ChevronRight } from "lucide-react";
+import { Music, Download, Library } from "lucide-react";
 import { useState } from "react";
 
 interface SidebarProps {
@@ -34,26 +32,23 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 height: "100vh",
                 display: "flex",
                 flexDirection: "column",
-                bgcolor: "background.paper",
-                borderRight: 1,
-                borderColor: "divider",
-                backdropFilter: "blur(16px)",
-                boxShadow: (theme) =>
-                    theme.palette.mode === "dark"
-                        ? "4px 0 20px rgba(187,134,252,0.25)"
-                        : "4px 0 12px rgba(98,0,238,0.1)",
                 transition: "width 0.3s ease",
                 overflow: "hidden",
+
+                /** ✅ Transparence totale, pas de ligne, pas d'ombre */
+                backgroundColor: "transparent !important",
+                background: "transparent !important",
+                border: "none !important",
+                boxShadow: "none !important",
+                backdropFilter: "none !important",
+                WebkitBackdropFilter: "none !important",
             }}
         >
             {/* Header */}
             <Box
                 sx={{
                     p: 3,
-                    borderBottom: 1,
-                    borderColor: "divider",
                     textAlign: collapsed ? "center" : "left",
-                    position: "relative",
                 }}
             >
                 {!collapsed ? (
@@ -72,37 +67,10 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 ) : (
                     <Music size={24} color="#bb86fc" />
                 )}
-
-                {/* Collapse / Expand Button */}
-                <IconButton
-                    size="small"
-                    onClick={() => setCollapsed(!collapsed)}
-                    sx={{
-                        position: "absolute",
-                        top: "99%", // 🔽 descend le bouton
-                        right: collapsed ? "8px" : "-12px",
-                        transform: "translateY(-50%)",
-                        bgcolor: "background.paper",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        boxShadow: "0 0 10px rgba(187,134,252,0.3)",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                            bgcolor: "action.hover",
-                            transform: "translateY(-50%) scale(1.05)",
-                        },
-                    }}
-
-                >
-                    {collapsed ? (
-                        <ChevronRight size={18} />
-                    ) : (
-                        <ChevronLeft size={18} />
-                    )}
-                </IconButton>
             </Box>
 
             {/* Navigation */}
-            <List sx={{ flex: 1, p: 2 }}>
+            <List sx={{ flex: 1, p: collapsed ? 1 : 2 }}>
                 {tabs.map((tab) => {
                     const Icon = tab.icon;
                     const isActive = activeTab === tab.id;
@@ -112,9 +80,10 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                             onClick={() => onTabChange(tab.id)}
                             selected={isActive}
                             sx={{
-                                borderRadius: 2,
                                 transition: "all 0.25s ease",
                                 justifyContent: collapsed ? "center" : "flex-start",
+                                borderRadius: 2,
+
                                 "&.Mui-selected": {
                                     color: "primary.contrastText",
                                     background:
@@ -125,6 +94,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                                             "linear-gradient(90deg, rgba(187,134,252,0.3) 0%, rgba(0,212,255,0.2) 100%)",
                                     },
                                 },
+
                                 "&:hover": {
                                     background:
                                         "linear-gradient(90deg, rgba(187,134,252,0.15) 0%, rgba(0,212,255,0.1) 100%)",
@@ -136,7 +106,6 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                                 sx={{
                                     minWidth: collapsed ? "auto" : 40,
                                     color: isActive ? "primary.main" : "text.secondary",
-                                    transition: "color 0.2s",
                                     display: "flex",
                                     justifyContent: "center",
                                 }}
@@ -168,23 +137,6 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                     );
                 })}
             </List>
-
-            <Divider sx={{ opacity: 0.1 }} />
-
-            {/* Footer */}
-            {!collapsed && (
-                <Box
-                    sx={{
-                        p: 2,
-                        textAlign: "center",
-                        color: "text.secondary",
-                        fontSize: 12,
-                        letterSpacing: 0.5,
-                    }}
-                >
-                    v1.0 • Glass Neon
-                </Box>
-            )}
         </Box>
     );
 }

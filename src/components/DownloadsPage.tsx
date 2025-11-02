@@ -25,41 +25,35 @@ export function DownloadsPage({
                                   onRemoveDownload,
                                   onConfirmDownloads,
                               }: DownloadsPageProps) {
-    const [url, setUrl] = useState('');
-    const [searchQuery, setSearchQuery] = useState('');
+    const [input, setInput] = useState('');
     const [results, setResults] = useState<
         { videoId: string; title: string; artist: string; thumbnail: string }[]
     >([]);
     const [loading, setLoading] = useState(false);
 
-    // ➕ Ajout manuel d'une URL
-    const handleAddToList = () => {
-        const cleanUrl = url.trim();
-        if (!cleanUrl) return;
-        onAddDownload(cleanUrl);
-        setUrl('');
-    };
+    const handleUnifiedInput = async () => {
+        const clean = input.trim();
+        if (!clean) return;
 
-    // 🔍 Recherche YouTube
-    const handleSearch = async () => {
-        const cleanQuery = searchQuery.trim();
-        if (!cleanQuery) return;
+        // Si c'est un lien -> ajout direct
+        if (clean.startsWith('http')) {
+            onAddDownload(clean);
+            setInput('');
+            return;
+        }
 
-        // reset UI avant chaque nouvelle recherche
+        // Sinon -> recherche YouTube
         setResults([]);
         setLoading(true);
-
         try {
-            const data = await searchYouTube(cleanQuery);
+            const data = await searchYouTube(clean);
             setResults(data);
-        } catch (err) {
-            console.error('❌ Search error:', err);
         } finally {
             setLoading(false);
         }
     };
 
-    const pendingDownloads = downloads.filter((item) => item.status === 'pending');
+    const pending = downloads.filter((d) => d.status === 'pending');
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -67,120 +61,85 @@ export function DownloadsPage({
                 Downloads
             </Typography>
 
-            {/* 🔍 Barre de recherche YouTube */}
-            <Paper sx={{ p: 3 }}>
-                <Box sx={{ display: 'flex', gap: 1.5 }}>
-                    <TextField
-                        placeholder="Search YouTube…"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter' && !loading) handleSearch();
-                        }}
-                        fullWidth
-                    />
-                    <Button
-                        onClick={handleSearch}
-                        variant="contained"
-                        startIcon={<Search size={16} />}
-                        disabled={loading || !searchQuery.trim()}
-                    >
-                        {loading ? 'Searching…' : 'Search'}
-                    </Button>
-                </Box>
+            {/* ✅ Barre universelle */}
+            <Paper
+                sx={{
+                    p: 3,
+                    display: "flex",
+                    gap: 1.5,
+                    background: "rgba(0,0,0,0.25)",
+                    backdropFilter: "blur(6px)",
+                    borderRadius: 2,
+                    border: "1px solid rgba(255,255,255,0.1)"
+                }}
+            >
+                <TextField
+                    placeholder="Paste link or search YouTube…"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !loading) handleUnifiedInput();
+                    }}
+                    fullWidth
+                />
 
-                {loading && (
-                    <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
-                        <CircularProgress size={24} />
-                    </Box>
-                )}
-
-                {results.length > 0 && (
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 1.5,
-                            mt: 2,
-                            maxHeight: 400,
-                            overflowY: 'auto',
-                            pr: 1, // espace pour éviter que la barre masque le contenu
-                            '&::-webkit-scrollbar': {
-                                width: '6px',
-                            },
-                            '&::-webkit-scrollbar-thumb': {
-                                backgroundColor: 'rgba(187,134,252,0.4)',
-                                borderRadius: '4px',
-                            },
-                            '&::-webkit-scrollbar-thumb:hover': {
-                                backgroundColor: 'rgba(187,134,252,0.6)',
-                            },
-                            '&::-webkit-scrollbar-track': {
-                                background: 'transparent',
-                            },
-                        }}
-                    >
-                        {results.map((video) => (
-                            <MiniSearchCard
-                                key={video.videoId}
-                                title={video.title}
-                                artist={video.artist}
-                                thumbnail={video.thumbnail}
-                                onClick={() =>
-                                    onAddDownload(`https://www.youtube.com/watch?v=${video.videoId}`)
-                                }
-                            />
-                        ))}
-                    </Box>
-                )}
-
+                <Button
+                    onClick={handleUnifiedInput}
+                    variant="contained"
+                    startIcon={
+                        input.startsWith('http') ? <Plus size={16} /> : <Search size={16} />
+                    }
+                    disabled={loading || !input.trim()}
+                >
+                    {input.startsWith('http')
+                        ? 'Add'
+                        : loading ? 'Searching…' : 'Search'}
+                </Button>
             </Paper>
 
-            {/* 🖇️ Ajout manuel */}
-            <Paper sx={{ p: 3 }}>
-                <Box sx={{ display: 'flex', gap: 1.5, mb: pendingDownloads.length > 0 ? 2 : 0 }}>
-                    <TextField
-                        type="url"
-                        placeholder="Enter audio/video URL..."
-                        value={url}
-                        onChange={(e) => setUrl(e.target.value)}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleAddToList();
-                        }}
-                        fullWidth
-                        variant="outlined"
-                    />
-                    <Button
-                        onClick={handleAddToList}
-                        disabled={!url.trim()}
-                        variant="contained"
-                        startIcon={<Plus size={16} />}
-                        sx={{ whiteSpace: 'nowrap' }}
-                    >
-                        Add to list
-                    </Button>
+            {/* ✅ Résultats recherche */}
+            {loading && (
+                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <CircularProgress size={26} />
                 </Box>
+            )}
 
-                {pendingDownloads.length > 0 && (
-                    <Button
-                        onClick={onConfirmDownloads}
-                        fullWidth
-                        variant="contained"
-                        startIcon={<Download size={16} />}
-                    >
-                        Confirm download ({pendingDownloads.length} items)
-                    </Button>
-                )}
-            </Paper>
+            {results.length > 0 && (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                    {results.map((v) => (
+                        <MiniSearchCard
+                            key={v.videoId}
+                            title={v.title}
+                            artist={v.artist}
+                            thumbnail={v.thumbnail}
+                            onClick={() => {
+                                onAddDownload(`https://www.youtube.com/watch?v=${v.videoId}`);
+                                setInput('');
+                            }}
+                        />
+                    ))}
+                </Box>
+            )}
 
-            {/* 📥 Liste des téléchargements */}
+            {/* ✅ Liste des téléchargements */}
             <Box>
                 <Typography variant="h3" sx={{ mb: 2 }}>
                     Download List
                 </Typography>
                 <DownloadList items={downloads} onRemove={onRemoveDownload} />
             </Box>
+
+            {/* ✅ Bouton final */}
+            {pending.length > 0 && (
+                <Button
+                    onClick={onConfirmDownloads}
+                    fullWidth
+                    variant="contained"
+                    startIcon={<Download size={16} />}
+                >
+                    Confirm download ({pending.length})
+                </Button>
+            )}
         </Box>
     );
 }
-

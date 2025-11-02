@@ -96,7 +96,7 @@ export function Cover({ image, title, artist }: CoverProps) {
             {/* 🎵 Infos titre/artiste */}
             <Box sx={{ textAlign: 'center' }}>
                 <Typography
-                    variant="h4"
+                    variant="h6"
                     color="text.primary"
                     gutterBottom
                     sx={{

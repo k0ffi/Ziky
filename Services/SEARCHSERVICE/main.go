@@ -136,8 +136,8 @@ func main() {
 
 	handler := c.Handler(mux)
 
-	log.Println("🚀 YouTube Search API running at http://localhost:8080")
-	if err := http.ListenAndServe(":8080", handler); err != nil {
+	log.Println("🚀 YouTube Search API running at http://localhost:8090")
+	if err := http.ListenAndServe(":8090", handler); err != nil {
 		log.Fatal(err)
 	}
 }

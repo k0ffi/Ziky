@@ -29,7 +29,7 @@ export function Controls({
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: 2,
-                mt: 2,
+                mt: -2,
                 color: '#fff',
             }}
         >

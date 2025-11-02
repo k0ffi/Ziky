@@ -116,7 +116,7 @@ export default function App() {
         setCurrentTime(time);
     };
 
-    // 📦 Téléchargement
+    // Téléchargement
     const handleAddDownload = (url: string) => {
         const newDownload: DownloadItem = {
             id: Date.now().toString(),
@@ -203,6 +203,53 @@ export default function App() {
         <ThemeProvider theme={theme}>
             <CssBaseline />
 
+            {/* ✅ Fond vidéo responsive */}
+            <Box
+                sx={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    zIndex: -1,
+                    overflow: 'hidden',
+                    pointerEvents: 'none',
+                }}
+            >
+                {/* Desktop */}
+                <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: window.innerWidth >= 900 ? 'block' : 'none',
+                    }}
+                >
+                    <source src="/videos/Background3.mp4" type="video/mp4" />
+                </video>
+
+                {/* Mobile */}
+                <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: window.innerWidth < 900 ? 'block' : 'none',
+                    }}
+                >
+                    <source src="/videos/Background3.mp4" type="video/mp4" />
+                </video>
+            </Box>
+
+
             {/* 🔊 élément audio global */}
             <audio
                 ref={audioRef}
@@ -211,7 +258,7 @@ export default function App() {
                 preload="metadata"
             />
 
-            <Box sx={{ height: '100vh', display: 'flex', bgcolor: 'background.default' }}>
+            <Box sx={{ height: '100vh', display: 'flex' }}>
                 {/* Sidebar */}
                 <Box sx={{ display: { xs: 'none', md: 'block' }, flexShrink: 0 }}>
                     <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
@@ -226,12 +273,19 @@ export default function App() {
                         left: 0,
                         right: 0,
                         zIndex: 1100,
-                        bgcolor: 'background.paper',
-                        borderBottom: 1,
-                        borderColor: 'divider',
+
+                        /* ✅ Full transparent pour mobile */
+                        bgcolor: 'transparent !important',
+                        background: 'transparent !important',
+                        border: 'none !important',
+                        boxShadow: 'none !important',
+
+                        /* ✅ supprimer ligne MUI résiduelle */
+                        borderBottom: 'none !important',
                     }}
                 >
-                    <Tabs
+
+                <Tabs
                         value={activeTab}
                         onChange={(_, val) => setActiveTab(val)}
                         variant="fullWidth"
@@ -258,11 +312,32 @@ export default function App() {
                 </IconButton>
 
                 {/* Main */}
+                {/* ✅ Conteneur principal avec voile sombre + blur */}
                 <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <Box sx={{ flex: 1, p: 3, pt: { xs: 10, md: 3 }, pb: 20, overflowY: 'auto' }}>
+                    <Box
+                        sx={{
+                            flex: 1,
+                            p: 3,
+                            pt: { xs: 10, md: 3 },
+                            pb: 20,
+                            overflowY: 'auto',
+
+                            /* ✅ Plus AUCUN background ni blur */
+                            backgroundColor: 'transparent !important',
+                            backdropFilter: 'none !important',
+                            WebkitBackdropFilter: 'none !important',
+                            border: 'none !important',
+                            boxShadow: 'none !important',
+
+                            /* ✅ Supprime traits fantômes */
+                            outline: 'none !important',
+                        }}
+                    >
                         {renderContent()}
                     </Box>
                 </Box>
+
+
 
                 {/* Barre de progression */}
                 <ProgressBar
@@ -279,6 +354,8 @@ export default function App() {
                     onPlayPause={handlePlayPause}
                     onPrevious={handlePrevious}
                     onNext={handleNext}
+                    duration={duration}
+                    currentTime={currentTime}
                 />
             </Box>
         </ThemeProvider>

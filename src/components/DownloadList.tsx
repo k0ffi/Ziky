@@ -5,7 +5,7 @@ export interface DownloadItem {
     id: string;
     url: string;
     title?: string;
-    status: 'pending' | 'downloading' | 'completed' | 'error';
+    status: 'pending' | 'downloading' | 'completed' | 'error' | 'failed';
     progress?: number;
 }
 

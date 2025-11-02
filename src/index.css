@@ -1658,3 +1658,14 @@ html {
   syntax: "*";
   inherits: false
 }
+
+/* Neutraliser styles sidebar Tailwind */
+:root {
+    --sidebar: transparent;
+    --sidebar-border: transparent;
+}
+.dark {
+    --sidebar: transparent;
+    --sidebar-border: transparent;
+}
+

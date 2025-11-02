@@ -8,6 +8,7 @@ interface MiniPlayerProps {
     onPlayPause: () => void;
     onPrevious: () => void;
     onNext: () => void;
+    duration: number;
 }
 
 export function MiniPlayer({
@@ -16,8 +17,17 @@ export function MiniPlayer({
                                onPlayPause,
                                onPrevious,
                                onNext,
+                               duration,
+                               currentTime
                            }: MiniPlayerProps) {
     if (!currentTrack) return null;
+
+    function formatTime(seconds: number) {
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${minutes}:${secs.toString().padStart(2, '0')}`;
+    }
+
 
     return (
         <Paper
@@ -103,7 +113,10 @@ export function MiniPlayer({
                         >
                             {currentTrack.artist}
                         </Typography>
+
                     </Box>
+                    <text>{formatTime(currentTime)} / {formatTime(duration)}</text>
+
                 </Box>
 
                 {/* 🎛️ Contrôles */}
