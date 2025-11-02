@@ -1,0 +1,6 @@
+@MusiqueService_HostAddress = http://localhost:5250
+
+GET {{MusiqueService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

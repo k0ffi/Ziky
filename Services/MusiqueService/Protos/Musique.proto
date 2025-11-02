@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+option csharp_namespace = "MusiqueService";
+
+// Définition du service gRPC pour les musiques
+service GrpcMusique {
+
+    // Récupère toutes les musiques
+    rpc GetAllMusiques (GetAllMusiquesRequest) returns (MusiqueResponse);
+
+    // Récupère une musique spécifique via son ID
+    rpc GetMusiqueById (GetMusiqueByIdRequest) returns (GrpcMusiqueModel);
+
+    rpc CreateMusique (CreateMusiqueResquest ) returns (ActionResponse ) ;  
+
+    rpc DeleteMusique (DeleteMusiqueResquest) returns (ActionResponse) ;  
+}
+
+// --- Messages ---
+
+// Requête pour toutes les musiques
+message GetAllMusiquesRequest {}
+
+// Requête pour une musique spécifique
+message GetMusiqueByIdRequest {
+    string musicId = 1; 
+}
+
+// Requête pour envoyer une musique 
+message CreateMusiqueResquest {
+    GrpcMusiqueModel Musique = 1  ; 
+}
+
+// Requête pour supprimer une musique 
+
+message DeleteMusiqueResquest {
+    string MusiqueId = 1   ; 
+}
+
+
+// Message de réponse générique pour les actions (create/delete/update)
+message ActionResponse {
+    bool Success = 1;
+    string Message = 2;
+  }
+
+
+// Modèle  de la musique 
+message GrpcMusiqueModel {
+    string MusicId = 1;
+    string Titre = 2;
+    string Artiste = 3;
+    string Album = 4;
+    string AlbumId = 5;
+    string Genre = 6;
+    double Duree = 7;
+    string DateSortie = 8;
+    string AudioId = 9;
+    string CoverId = 10;
+    FileInfoGrpc Audio = 11;
+    FileInfoGrpc Cover = 12;
+}
+
+// Informations sur un fichier audio ou  le covert 
+message FileInfoGrpc {
+    string FileId = 1;
+    string Type = 2;
+    string Path = 3;
+    string Filename = 4;
+}
+
+// Réponse contenant plusieurs musiques
+message MusiqueResponse {
+    repeated GrpcMusiqueModel Musiques = 1;
+}

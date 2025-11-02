@@ -1,0 +1,43 @@
+syntax = "proto3";
+option csharp_namespace = "AlbumService";
+
+service GrpcAlbum {
+    rpc GetAllAlbums (GetAllAlbumsRequest) returns (AlbumResponse);
+    rpc GetAlbumById (GetAlbumByIdRequest) returns (GrpcAlbumModel);
+    rpc CreateAlbum (CreateAlbumRequest) returns (ActionResponse);
+    rpc DeleteAlbum (DeleteAlbumByIdRequest) returns (ActionResponse);
+}
+
+// Messages
+
+message GetAllAlbumsRequest {}
+
+message GetAlbumByIdRequest {
+    string albumId = 1;
+}
+
+message CreateAlbumRequest {
+    GrpcAlbumModel Album = 1;
+}
+
+message DeleteAlbumByIdRequest {
+    string AlbumId = 1;
+}
+
+message GrpcAlbumModel {
+    string Id = 1;
+    string Titre = 2;
+    string Artiste = 3;
+    string Genre = 4;
+    string DateSortie = 5;
+    repeated string MusiqueIds = 6;
+}
+
+message AlbumResponse {
+    repeated GrpcAlbumModel Albums = 1;
+}
+
+message ActionResponse {
+    bool Success = 1;
+    string Message = 2;
+}
