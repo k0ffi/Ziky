@@ -206,14 +206,25 @@ func ytbtomp3(link string, id int) error {
 	// --- Métadonnées ---
 	args := []string{"--print-json", "--skip-download", link}
 	cmdMeta := exec.Command(app, args...)
-	outputMeta, err := cmdMeta.CombinedOutput()
-	if err != nil {
-		return fmt.Errorf("metadata fetch failed: %v\noutput: %s", err, string(outputMeta))
+	outputMeta, _ := cmdMeta.CombinedOutput()
+
+	// Extraire la dernière ligne JSON valide
+	lines := bytes.Split(outputMeta, []byte("\n"))
+	var jsonLine []byte
+	for i := len(lines) - 1; i >= 0; i-- {
+		if bytes.HasPrefix(bytes.TrimSpace(lines[i]), []byte("{")) {
+			jsonLine = lines[i]
+			break
+		}
+	}
+
+	if jsonLine == nil {
+		return fmt.Errorf("yt-dlp did not return JSON metadata:\n%s", string(outputMeta))
 	}
 
 	var meta map[string]interface{}
-	if err := json.Unmarshal(outputMeta, &meta); err != nil {
-		return fmt.Errorf("json parse error: %v", err)
+	if err := json.Unmarshal(jsonLine, &meta); err != nil {
+		return fmt.Errorf("json parse error: %v\nraw: %s", err, string(jsonLine))
 	}
 
 	// --- Extraction infos ---

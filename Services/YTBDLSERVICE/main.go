@@ -48,13 +48,24 @@ func main() {
 	)
 
 	handler := func(resp http.ResponseWriter, req *http.Request) {
+		// CORS
+		resp.Header().Set("Access-Control-Allow-Origin", "*")
+		resp.Header().Set("Access-Control-Allow-Headers", "content-type, x-grpc-web, x-user-agent")
+		resp.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
+
+		if req.Method == "OPTIONS" {
+			resp.WriteHeader(http.StatusOK)
+			return
+		}
+
 		if wrappedGrpc.IsGrpcWebRequest(req) ||
 			wrappedGrpc.IsAcceptableGrpcCorsRequest(req) ||
 			wrappedGrpc.IsGrpcWebSocketRequest(req) {
 			wrappedGrpc.ServeHTTP(resp, req)
-		} else {
-			http.NotFound(resp, req)
+			return
 		}
+
+		http.NotFound(resp, req)
 	}
 
 	httpServer := &http.Server{
@@ -62,6 +73,6 @@ func main() {
 		Handler: http.HandlerFunc(handler),
 	}
 
-	log.Println("🚀 Serveur gRPC + gRPC-Web lancé sur http://localhost:8092")
+	log.Println("🚀 Serveur gRPC + gRPC-Web lancé sur http://localhost:8080")
 	log.Fatal(httpServer.ListenAndServe())
 }

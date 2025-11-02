@@ -7,7 +7,7 @@ export async function sendLink(url: string, id: number): Promise<string> {
     return new Promise((resolve, reject) => {
         const req = new YoutubeRequest();
         req.setUrl(url);
-        req.setId(id);
+        req.setId(id% 2147483647);
 
         client.sendLink(req, {}, (err, resp: any) => {
             if (err) {

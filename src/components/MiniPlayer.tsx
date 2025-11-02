@@ -115,7 +115,7 @@ export function MiniPlayer({
                         </Typography>
 
                     </Box>
-                    <text>{formatTime(currentTime)} / {formatTime(duration)}</text>
+                    <Typography>{formatTime(currentTime)} / {formatTime(duration)}</Typography>
 
                 </Box>
 
