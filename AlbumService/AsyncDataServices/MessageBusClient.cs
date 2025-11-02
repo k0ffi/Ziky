@@ -69,7 +69,7 @@ namespace AlbumService.AsyncDataServices
 
             if (_connection.IsOpen)
             {
-                Console.WriteLine("--> Envoi du message 'Album_Deleted' vers RabbitMQ");
+                Console.WriteLine("--> Envoi du message 'Album_Deleted_To_Musique' vers RabbitMQ");
                 SendMessage(message);
             }
             else
@@ -83,7 +83,7 @@ namespace AlbumService.AsyncDataServices
         {
             var body = Encoding.UTF8.GetBytes(message);
 
-            _channel.BasicPublish(exchange: "tigger",
+            _channel.BasicPublish(exchange: "trigger",
                                  routingKey: "",
                                  basicProperties: null,
                                  body: body);

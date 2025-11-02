@@ -125,6 +125,10 @@ namespace MusiqueService.EventProcessing
                     musiqueRepo.DeleteMusique(musiqueId);
                     Console.WriteLine($" Musique supprimée suite à la suppression de l’album [{albumDeletedDto.AlbumId}]");
                 }
+                else 
+                {
+                    Console.WriteLine($"La musique {musiqueId} existe pas ou déja supprimée") ; 
+                }
             }
 
             musiqueRepo.SaveChanges();
