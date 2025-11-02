@@ -352,3 +352,5 @@
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/obj/Debug/net8.0/MusiqueService.pdb
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/obj/Debug/net8.0/MusiqueService.genruntimeconfig.cache
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/obj/Debug/net8.0/ref/MusiqueService.dll
+/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/bin/Debug/net8.0/Grpc.AspNetCore.Server.Reflection.dll
+/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/bin/Debug/net8.0/Grpc.Reflection.dll

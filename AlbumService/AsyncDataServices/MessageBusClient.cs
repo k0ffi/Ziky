@@ -74,7 +74,7 @@ namespace AlbumService.AsyncDataServices
             }
             else
             {
-                Console.WriteLine("--> ❌ Connexion RabbitMQ fermée, impossible d’envoyer le message !");
+                Console.WriteLine("--> Connexion RabbitMQ fermée, impossible d’envoyer le message !");
             }
         }
 

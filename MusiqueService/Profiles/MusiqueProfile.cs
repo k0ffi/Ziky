@@ -44,6 +44,33 @@ namespace MusiqueService.Profiles
                      .ForMember(dest => dest.CoverId, opt => opt.MapFrom(src => src.CoverId))
                      .ForMember(dest => dest.Audio, opt => opt.MapFrom(src => src.Audio))
                     .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover));
+
+            CreateMap<GrpcMusiqueModel, MusiqueModel>()
+            .ForMember(dest => dest.MusicId, opt => opt.MapFrom(src => Guid.Parse(src.MusicId)))
+            .ForMember(dest => dest.Titre, opt => opt.MapFrom(src => src.Titre))
+            .ForMember(dest => dest.Artiste, opt => opt.MapFrom(src => src.Artiste))
+            .ForMember(dest => dest.Album, opt => opt.MapFrom(src => src.Album))
+            .ForMember(dest => dest.AlbumId, opt => opt.MapFrom(src => Guid.Parse(src.AlbumId)))
+            .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre))
+            .ForMember(dest => dest.Duree, opt => opt.MapFrom(src => src.Duree))
+            .ForMember(dest => dest.DateSortie, opt => opt.MapFrom(src => DateTime.Parse(src.DateSortie)))
+            .ForMember(dest => dest.AudioId, opt => opt.MapFrom(src => Guid.Parse(src.AudioId)))
+            .ForMember(dest => dest.CoverId, opt => opt.MapFrom(src => Guid.Parse(src.CoverId)))
+            .ForMember(dest => dest.Audio, opt => opt.MapFrom(src => src.Audio))
+            .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover));
+
+
+
+
+    CreateMap<FileInfoGrpc, FileInfoDto>()
+    .ForMember(dest => dest.FileId, opt => opt.MapFrom(src => Guid.Parse(src.FileId)))
+    .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Type))
+    .ForMember(dest => dest.Path, opt => opt.MapFrom(src => src.Path))
+    .ForMember(dest => dest.Filename, opt => opt.MapFrom(src => src.Filename));
+
+
+
+
         }
     }
 

@@ -186,3 +186,5 @@
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/bin/Debug/net8.0/Grpc.AspNetCore.Server.dll
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/bin/Debug/net8.0/Grpc.AspNetCore.Server.ClientFactory.dll
 /Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/bin/Debug/net8.0/Grpc.Net.ClientFactory.dll
+/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/bin/Debug/net8.0/Grpc.AspNetCore.Server.Reflection.dll
+/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/bin/Debug/net8.0/Grpc.Reflection.dll

@@ -115,11 +115,11 @@ private readonly IMapper _mapper;
                 {
                     existingAlbum.MusiqueIds.Add(musiqueDto.MusicId);// on ajoute  le nouvelle id dans l'album
                     await albumService.UpdateAsync(existingAlbum.Id, existingAlbum);
-                    Console.WriteLine($"🎵 Musique ajoutée à l'album existant : [{existingAlbum.Titre}]");
+                    Console.WriteLine($" Musique ajoutée à l'album existant : [{existingAlbum.Titre}]");
                 }
                 else
                 {
-                    Console.WriteLine($"⚠️ La musique existe déjà dans l'album : [{existingAlbum.Titre}]");
+                    Console.WriteLine($" La musique existe déjà dans l'album : [{existingAlbum.Titre}]");
                 }
             }
             else

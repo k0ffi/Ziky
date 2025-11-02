@@ -93,7 +93,7 @@ namespace AlbumService.SyncDataServices.Grpc{
                 };
 
                 _messageBusClient.PublishAlbumDeleted(albumDeletedDto);
-                Console.WriteLine("--> Événement 'Album_Deleted' envoyé sur RabbitMQ !");
+                Console.WriteLine("--> Événement 'Album_Deleted_To_Musique' envoyé sur RabbitMQ !");
             }
             catch (Exception ex)
             {

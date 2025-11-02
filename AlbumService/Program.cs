@@ -7,14 +7,20 @@ using AlbumService.AsyncDataServices;
 using AlbumService.EventProcessing; 
 using AutoMapper;   
 using Grpc.AspNetCore;
+using Grpc.Reflection;
+using Grpc.Reflection.V1Alpha;
+using MongoDB.Bson;
+using MongoDB.Driver;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.Serializers;
 
 Console.WriteLine("--------------------------") ; 
 Console.WriteLine(" ALBUM SERVICE  RUNNING  ") ; 
 Console.WriteLine("--------------------------") ;
+
+// Enregistre un serializer Guid standard pour les Ids 
+BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 var builder = WebApplication.CreateBuilder(args);
-
-
-
 
     //var connectionString = builder.Configuration.GetConnectionString("AlbumConn") ; 
     Console.WriteLine("--> Using Mongo Db");
@@ -32,12 +38,12 @@ builder.Services.AddControllers() // REST
 .AddJsonOptions(
         options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
 builder.Services.AddGrpc() ; // Grpc 
-
+builder.Services.AddGrpcReflection();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHostedService<MessageBusSubscriber>();
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); 
-builder.Services.AddScoped<IMessageBusClient, MessageBusClient>();
+builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
 //builder.Services.AddScoped<IAlbumRepo, AlbumRepo>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<AlbumsService>();
@@ -60,5 +66,6 @@ else
 
 app.MapControllers();
 app.MapGrpcService<GrpcAlbumService>()  ; 
+app.MapGrpcReflectionService();
 app.MapGet("/", ()=> "Service gRPC Album Acif  .... "); 
 app.Run();

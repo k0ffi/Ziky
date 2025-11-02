@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "shTKibuK/Vs=",
+  "dgSpecHash": "Kzd/gEHZ+7k=",
   "success": true,
   "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/MusiqueService.csproj",
   "expectedPackageFiles": [
@@ -12,10 +12,12 @@
     "/Users/mario/.nuget/packages/grpc.aspnetcore/2.71.0/grpc.aspnetcore.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.aspnetcore.server/2.71.0/grpc.aspnetcore.server.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.aspnetcore.server.clientfactory/2.71.0/grpc.aspnetcore.server.clientfactory.2.71.0.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.aspnetcore.server.reflection/2.71.0/grpc.aspnetcore.server.reflection.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.core.api/2.71.0/grpc.core.api.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.net.client/2.71.0/grpc.net.client.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.net.clientfactory/2.71.0/grpc.net.clientfactory.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.net.common/2.71.0/grpc.net.common.2.71.0.nupkg.sha512",
+    "/Users/mario/.nuget/packages/grpc.reflection/2.71.0/grpc.reflection.2.71.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/grpc.tools/2.72.0/grpc.tools.2.72.0.nupkg.sha512",
     "/Users/mario/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/mario/.nuget/packages/microsoft.aspnetcore.openapi/8.0.8/microsoft.aspnetcore.openapi.8.0.8.nupkg.sha512",
