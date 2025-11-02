@@ -38,6 +38,7 @@ type MusicInfo struct {
 
 	Audio FileInfo `json:"audio"`
 	Cover FileInfo `json:"cover"`
+	Event string   `json:"Event"`
 }
 
 // ================= Utils =================
@@ -136,12 +137,17 @@ func publishToRabbit(info MusicInfo) error {
 	}
 	defer ch.Close()
 
-	q, err := ch.QueueDeclare(
-		"Musique_Published",
-		true, false, false, false, nil,
-	)
-	if err != nil {
-		return fmt.Errorf("queue declare error: %v", err)
+	exchangeName := "trigger"
+	if err := ch.ExchangeDeclare(
+		exchangeName,
+		"fanout",
+		false,
+		false,
+		false,
+		false,
+		nil,
+	); err != nil {
+		return fmt.Errorf("exchange declare error: %v", err)
 	}
 
 	body, err := json.Marshal(info)
@@ -153,8 +159,14 @@ func publishToRabbit(info MusicInfo) error {
 	defer cancel()
 
 	err = ch.PublishWithContext(ctx,
-		"", q.Name, false, false,
-		amqp.Publishing{ContentType: "application/json", Body: body},
+		exchangeName, // publish to the exchange
+		"",           // routing key ignored in fanout
+		false,
+		false,
+		amqp.Publishing{
+			ContentType: "application/json",
+			Body:        body,
+		},
 	)
 	if err != nil {
 		return fmt.Errorf("publish error: %v", err)
@@ -234,6 +246,7 @@ func ytbtomp3(link string, id int) error {
 		Artiste: fmt.Sprintf("%v", meta["uploader"]),
 		Album:   fmt.Sprintf("%v", meta["album"]),
 		Genre:   fmt.Sprintf("%v", meta["genre"]),
+		Event:   fmt.Sprintf("%v", meta["event"]),
 	}
 
 	if dur, ok := meta["duration"].(float64); ok {
@@ -281,6 +294,7 @@ func ytbtomp3(link string, id int) error {
 		}
 	}
 
+	info.Event = "Musique_Published"
 	// 🔥 Envoi à RabbitMQ
 	if err := publishToRabbit(info); err != nil {
 		return fmt.Errorf("RabbitMQ publish failed: %v", err)

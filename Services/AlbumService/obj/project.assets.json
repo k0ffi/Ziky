@@ -6119,11 +6119,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/AlbumService.csproj",
+      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj",
       "projectName": "AlbumService",
-      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/AlbumService.csproj",
+      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj",
       "packagesPath": "/Users/mario/.nuget/packages/",
-      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/obj/",
+      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/AlbumService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/mario/.nuget/NuGet/NuGet.Config"

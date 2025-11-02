@@ -5780,11 +5780,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/MusiqueService.csproj",
+      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/MusiqueService.csproj",
       "projectName": "MusiqueService",
-      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/MusiqueService.csproj",
+      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/MusiqueService.csproj",
       "packagesPath": "/Users/mario/.nuget/packages/",
-      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/MusiqueService/obj/",
+      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/mario/.nuget/NuGet/NuGet.Config"

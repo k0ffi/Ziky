@@ -22,6 +22,8 @@ namespace MusiqueService.Profiles
             CreateMap<MusiqueModel, MusiquePublishedDto>();
 
             CreateMap<MusiqueReadDto, MusiquePublishedDto>();
+            CreateMap< MusiquePublishedDto , MusiqueReadDto>();
+            CreateMap<MusiquePublishedDto, MusiqueModel >();
             CreateMap<FileInfoDto, FileInfoDto>();
 
             CreateMap<FileInfoDto, FileInfoGrpc>() 

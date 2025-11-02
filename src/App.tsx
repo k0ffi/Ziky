@@ -27,8 +27,8 @@ const mockTracks: Track[] = [
         title: 'Digital Horizons',
         artist: 'Synth Wave',
         duration: '4:12',
-        cover: 'http://localhost:9000/cover/placeholder2',
-        src: 'http://localhost:8080/audio/placeholder2',
+        cover: 'http://localhost:9000/cover/23ddb6e8-b129-477f-ae4b-87333519beac-23ddb6e8-b129-477f-ae4b-87333519beac.jpg',
+        src: 'http://localhost:8092/audio/7dd39ace-a92d-4bea-a46a-236414988bf2-7dd39ace-a92d-4bea-a46a-236414988bf2.mp3',
     },
     {
         id: '3',

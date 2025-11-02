@@ -18,7 +18,8 @@
       "type": "image/jpeg",
       "path": "storage/cover/8bb56d1f-a23b-4651-96be-1bfd49b0d35a-8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg",
       "filename": "8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg"
-    }
+    },
+    "Event": ""
   },
   {
     "musicId": "99140d70-fe62-494c-8e85-4fa172251226",
@@ -39,6 +40,161 @@
       "type": "image/jpeg",
       "path": "covers/df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg",
       "filename": "df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg"
-    }
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "351cd6a6-ee33-4120-89f3-d8f154ca2543",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0",
+      "type": "audio/mpeg",
+      "path": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0.mp3",
+      "filename": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0.mp3"
+    },
+    "cover": {
+      "fileId": "76e555b7-4b73-4d71-b169-6033c5ed8cf1",
+      "type": "image/jpeg",
+      "path": "storage/cover/76e555b7-4b73-4d71-b169-6033c5ed8cf1-76e555b7-4b73-4d71-b169-6033c5ed8cf1.jpg",
+      "filename": "76e555b7-4b73-4d71-b169-6033c5ed8cf1.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "7c2b3d4d-092e-47b8-b33d-383d0d4bea78",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "69f5b6d5-7c9c-43ac-8ec5-2e48945cb765",
+      "type": "audio/mpeg",
+      "path": "storage/music/69f5b6d5-7c9c-43ac-8ec5-2e48945cb765-69f5b6d5-7c9c-43ac-8ec5-2e48945cb765.mp3",
+      "filename": "69f5b6d5-7c9c-43ac-8ec5-2e48945cb765.mp3"
+    },
+    "cover": {
+      "fileId": "524fdb79-d649-40cc-b330-e24292de2c44",
+      "type": "image/jpeg",
+      "path": "storage/cover/524fdb79-d649-40cc-b330-e24292de2c44-524fdb79-d649-40cc-b330-e24292de2c44.jpg",
+      "filename": "524fdb79-d649-40cc-b330-e24292de2c44.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "cdf1d7bf-8822-469f-be46-887c2fadb799",
+    "titre": "Burna Boy - Common Person [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.7333333333333334,
+    "dateSortie": "2023-01-30T00:00:00Z",
+    "audio": {
+      "fileId": "83258103-ea83-4791-8a1c-31e1ecfd910a",
+      "type": "audio/mpeg",
+      "path": "storage/music/83258103-ea83-4791-8a1c-31e1ecfd910a-83258103-ea83-4791-8a1c-31e1ecfd910a.mp3",
+      "filename": "83258103-ea83-4791-8a1c-31e1ecfd910a.mp3"
+    },
+    "cover": {
+      "fileId": "6f3ce50f-1172-4dfa-b29a-87652ce13a3d",
+      "type": "image/jpeg",
+      "path": "storage/cover/6f3ce50f-1172-4dfa-b29a-87652ce13a3d-6f3ce50f-1172-4dfa-b29a-87652ce13a3d.jpg",
+      "filename": "6f3ce50f-1172-4dfa-b29a-87652ce13a3d.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "308c74a8-0508-4752-92cb-2f9b2d60976f",
+    "titre": "Burna Boy - City Boys [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.566666666666667,
+    "dateSortie": "2023-09-22T00:00:00Z",
+    "audio": {
+      "fileId": "fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e",
+      "type": "audio/mpeg",
+      "path": "storage/music/fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e-fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e.mp3",
+      "filename": "fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e.mp3"
+    },
+    "cover": {
+      "fileId": "7519b663-1c28-4e61-933b-647d2c413535",
+      "type": "image/jpeg",
+      "path": "storage/cover/7519b663-1c28-4e61-933b-647d2c413535-7519b663-1c28-4e61-933b-647d2c413535.jpg",
+      "filename": "7519b663-1c28-4e61-933b-647d2c413535.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "6a4c0638-74ee-443b-90ea-74479210b42f",
+    "titre": "Burna Boy - City Boys [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.566666666666667,
+    "dateSortie": "2023-09-22T00:00:00Z",
+    "audio": {
+      "fileId": "f106255e-53b0-4654-9f9d-95d610bd95a1",
+      "type": "audio/mpeg",
+      "path": "storage/music/f106255e-53b0-4654-9f9d-95d610bd95a1-f106255e-53b0-4654-9f9d-95d610bd95a1.mp3",
+      "filename": "f106255e-53b0-4654-9f9d-95d610bd95a1.mp3"
+    },
+    "cover": {
+      "fileId": "20d28022-a99d-468e-8f58-a290f4a6e4f3",
+      "type": "image/jpeg",
+      "path": "storage/cover/20d28022-a99d-468e-8f58-a290f4a6e4f3-20d28022-a99d-468e-8f58-a290f4a6e4f3.jpg",
+      "filename": "20d28022-a99d-468e-8f58-a290f4a6e4f3.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "b5c3ffdb-5239-4c6c-ac12-f6334d92dc0e",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "17e08465-520f-4548-abc2-d515d43140fa",
+      "type": "audio/mpeg",
+      "path": "storage/music/17e08465-520f-4548-abc2-d515d43140fa-17e08465-520f-4548-abc2-d515d43140fa.mp3",
+      "filename": "17e08465-520f-4548-abc2-d515d43140fa.mp3"
+    },
+    "cover": {
+      "fileId": "6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5",
+      "type": "image/jpeg",
+      "path": "storage/cover/6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5-6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5.jpg",
+      "filename": "6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "1f53b3da-b0d3-4a9b-8a3b-1701d2f08e1a",
+    "titre": "Burna Boy - Common Person [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.7333333333333334,
+    "dateSortie": "2023-01-30T00:00:00Z",
+    "audio": {
+      "fileId": "7dd39ace-a92d-4bea-a46a-236414988bf2",
+      "type": "audio/mpeg",
+      "path": "storage/music/7dd39ace-a92d-4bea-a46a-236414988bf2-7dd39ace-a92d-4bea-a46a-236414988bf2.mp3",
+      "filename": "7dd39ace-a92d-4bea-a46a-236414988bf2.mp3"
+    },
+    "cover": {
+      "fileId": "23ddb6e8-b129-477f-ae4b-87333519beac",
+      "type": "image/jpeg",
+      "path": "storage/cover/23ddb6e8-b129-477f-ae4b-87333519beac-23ddb6e8-b129-477f-ae4b-87333519beac.jpg",
+      "filename": "23ddb6e8-b129-477f-ae4b-87333519beac.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]

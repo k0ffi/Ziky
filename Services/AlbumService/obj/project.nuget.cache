@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "l/94kkKoENs=",
+  "dgSpecHash": "SoTRCDW1POU=",
   "success": true,
-  "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/AlbumService/AlbumService.csproj",
+  "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj",
   "expectedPackageFiles": [
     "/Users/mario/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/Users/mario/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
