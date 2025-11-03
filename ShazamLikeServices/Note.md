@@ -1,6 +1,10 @@
 npm install expo-av
 npm install grpc-web google-protobuf
 npm install @react-navigation/native @react-navigation/native-stack
+npm install react-router-dom@latest
+npm install react-router
+
+import { useLocation } from 'react-router'
 
 ATTENTION
 POUR BUILD 
@@ -78,5 +82,60 @@ docker-compose up
 
 
 distance de levenshtein
+
+
+
+
+
+
+
+Exemple de navigation si dessous, seu dans app.tsx est defini tout la structure
+----
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* redirection automatique depuis la racine */}
+        <Route path="/" element={<RedirectToRecord />} />
+
+        {/* tes vraies pages */}
+        <Route path="/music" element={<MusicProfil />} />
+        <Route path="/record" element={<RecordPage />} />
+      </Routes>
+    </Router>
+  );
+}
+
+
+---
+
+update modules 
+
+It looks like npm-check-updates is the only way to make this happen now.
+
+npm i -g npm-check-updates
+ncu -u
+npm install
+
+Or using npx (so you don't have to install a global package):
+
+npx npm-check-updates -u
+npm install 
+
+
+
+
+
+import objt througt pages : 
+
+
+
+navigate('/confirm', { state: { seats_selected: chosen_seats } });
+
+then in the Confirmation component,
+
+const { state } = useLocation();
+console.log(state.seats_selected);
 
 
