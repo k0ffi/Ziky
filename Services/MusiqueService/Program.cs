@@ -28,21 +28,21 @@ builder.Services.AddSwaggerGen();
 
  
 // Configure DbContext based on environment
-if (builder.Environment.IsProduction())
-{
+//if (builder.Environment.IsProduction())
+//{
     var connectionString = builder.Configuration.GetConnectionString("MusiquesConn") ; 
     Console.WriteLine("--> Using SqlServer Db");
 
     builder.Services.AddDbContext<AppDbContext>(opt =>
         opt.UseSqlServer(connectionString));
-}
-else
-{
-    Console.WriteLine("--> Using InMem Db");
+//}
+//else
+//{
+  //  Console.WriteLine("--> Using InMem Db");
 
-    builder.Services.AddDbContext<AppDbContext>(opt =>
-        opt.UseInMemoryDatabase("InMemDb"));
-}
+   // builder.Services.AddDbContext<AppDbContext>(opt =>
+ //       opt.UseInMemoryDatabase("InMemDb"));
+//}
 
 // Dependency Injection
 builder.Services.AddHostedService<MessageBusSubscriber>();
@@ -53,6 +53,13 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
+builder.Services.AddScoped(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    return new GrpcFront.GrpcFrontClient(
+        GrpcChannel.ForAddress(config["GrpcFront"])
+    );
+});
 
 
 var app = builder.Build();
@@ -60,7 +67,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
-    PrepaData.prepPopulation(app, false);
+    PrepaData.prepPopulation(app, true);
     app.UseSwagger();
     app.UseSwaggerUI();
 }
@@ -70,8 +77,6 @@ else
 }
 
 // app.UseHttpsRedirection(); 
-
-
 
 app.MapControllers();
 app.MapGrpcService<GrpcMusiqueService>()  ; 

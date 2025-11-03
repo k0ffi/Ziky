@@ -36,6 +36,7 @@ namespace MusiqueService.EventProcessing
                 {
                     case EventType.MusiquePublished:
                         AddMusique(message);
+                        NotifieLeFront();
                         break;
                     case EventType.Album_Deleted_To_Musique:
                         RemoveMusiquesFromAlbum(message);
@@ -102,6 +103,34 @@ namespace MusiqueService.EventProcessing
                 }
             }
 
+    private async void NotifieLeFront()
+    {
+        using (var scope = _scopeFactory.CreateScope())
+        {
+            var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+            var mapper = scope.ServiceProvider.GetRequiredService<IMapper>();
+            var grpcClient = scope.ServiceProvider.GetRequiredService<GrpcFront.GrpcFrontClient>();
+            
+            var musiques = repo.GetAllMusique();
+            var response = new MusiqueResponse();
+
+            foreach (var mus in musiques)
+            {
+                response.Musiques.Add(mapper.Map<GrpcMusiqueModel>(mus));
+            }
+
+            try
+            {
+                var grpcResponse = await grpcClient.UpdateMusiqueListAsync(response);
+                Console.WriteLine($" Notification envoyée au front : {grpcResponse.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($" Erreur lors de la notification au front : {ex.Message}");
+            }
+        }
+    }
+
     public void RemoveMusiquesFromAlbum(string message)
         {
             Console.WriteLine("--> Processing Album_Deleted event in MusiqueService...");
@@ -138,8 +167,6 @@ namespace MusiqueService.EventProcessing
             musiqueRepo.SaveChanges();
         }
 
-                
-
     public  void SendToAlbumService( MusiquePublishedDto musiquePublishedDto)
     {
         try
@@ -154,7 +181,6 @@ namespace MusiqueService.EventProcessing
     } 
         
     }
-
         enum EventType
         {
             MusiquePublished,
@@ -162,7 +188,5 @@ namespace MusiqueService.EventProcessing
             Album_Deleted_To_Musique, 
             Undetermined
         }
-
-
     }
 }
