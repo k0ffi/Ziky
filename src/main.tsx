@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import App from "./App";
 import "./index.css";
+import AppRouter from "./router/AppRouter";
 
 // Import minimal pour enregistrer le service worker
 import { registerSW } from "virtual:pwa-register";
@@ -9,7 +9,8 @@ import { registerSW } from "virtual:pwa-register";
 registerSW({ immediate: true });
 
 const rootElement = document.getElementById("root") as HTMLElement;
-createRoot(rootElement).render(<App />);
+createRoot(rootElement).render(<AppRouter />);
+
 
 
 
