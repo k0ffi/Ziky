@@ -6,8 +6,8 @@ using MusiqueService.Dtos;
 using MusiqueService.Models;
 using Microsoft.Extensions.DependencyInjection;
 using MusiqueService.AsyncDataServices ; 
-
-
+using GrpcFront; 
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace MusiqueService.EventProcessing
 {
@@ -16,13 +16,18 @@ namespace MusiqueService.EventProcessing
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly IMapper _mapper;
         private readonly IMessageBusClient _messageBusClient;
+        private readonly ISignalRService _signalRService;
+
 
 
             public EventProcessor(IServiceScopeFactory scopeFactory,
              IMapper mapper,
-             IMessageBusClient messageBusClient
+             IMessageBusClient messageBusClient, 
+             ISignalRService signalRService
              )
             {
+
+                _signalRService = signalRService;
                 _scopeFactory = scopeFactory;
                 _mapper = mapper;
                 _messageBusClient =  messageBusClient ;  
@@ -36,7 +41,7 @@ namespace MusiqueService.EventProcessing
                 {
                     case EventType.MusiquePublished:
                         AddMusique(message);
-                        NotifieLeFront();
+                        _ = NotifyFrontEnd(); 
                         break;
                     case EventType.Album_Deleted_To_Musique:
                         RemoveMusiquesFromAlbum(message);
@@ -103,32 +108,24 @@ namespace MusiqueService.EventProcessing
                 }
             }
 
-    private async void NotifieLeFront()
+    private async Task  NotifyFrontEnd()
     {
-        using (var scope = _scopeFactory.CreateScope())
-        {
-            var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
-            var mapper = scope.ServiceProvider.GetRequiredService<IMapper>();
-            var grpcClient = scope.ServiceProvider.GetRequiredService<GrpcFront.GrpcFrontClient>();
-            
-            var musiques = repo.GetAllMusique();
-            var response = new MusiqueResponse();
+          using var scope = _scopeFactory.CreateScope();
+        var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
 
-            foreach (var mus in musiques)
+        var musiques = repo.GetAllMusique()
+            .Select(mus => new MusiqueFrontDto
             {
-                response.Musiques.Add(mapper.Map<GrpcMusiqueModel>(mus));
-            }
+                Id = mus.MusicId.ToString(),
+                Title = mus.Titre,
+                Artist = mus.Artiste,
+                Duration = $"{(int)mus.Duree}:{(int)((mus.Duree - (int)mus.Duree) * 60):D2}",
+                Cover = $"http://localhost:9000/{mus.Cover?.Path}" ?? "",
+                Src = $"http://localhost:8092/{mus.Audio?.Path}" ?? ""
+            })
+            .ToList();
 
-            try
-            {
-                var grpcResponse = await grpcClient.UpdateMusiqueListAsync(response);
-                Console.WriteLine($" Notification envoyée au front : {grpcResponse.Message}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($" Erreur lors de la notification au front : {ex.Message}");
-            }
-        }
+        await _signalRService.NotifyFrontAsync(musiques);
     }
 
     public void RemoveMusiquesFromAlbum(string message)

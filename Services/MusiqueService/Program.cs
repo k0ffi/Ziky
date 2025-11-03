@@ -8,6 +8,7 @@ using MusiqueService;
 using Grpc.AspNetCore;
 using Grpc.Reflection;
 using Grpc.Reflection.V1Alpha;
+using GrpcFront ;  
 
 
 
@@ -53,13 +54,8 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
-builder.Services.AddScoped(sp =>
-{
-    var config = sp.GetRequiredService<IConfiguration>();
-    return new GrpcFront.GrpcFrontClient(
-        GrpcChannel.ForAddress(config["GrpcFront"])
-    );
-});
+builder.Services.AddSingleton<ISignalRService, SignalRService>();
+
 
 
 var app = builder.Build();

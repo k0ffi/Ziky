@@ -2149,11 +2149,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/UserService/UserService.csproj",
+      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
       "projectName": "UserService",
-      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/UserService/UserService.csproj",
+      "projectPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
       "packagesPath": "/Users/mario/.nuget/packages/",
-      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/UserService/obj/",
+      "outputPath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/mario/.nuget/NuGet/NuGet.Config"

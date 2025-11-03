@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "vwU62tCEDp0=",
+  "dgSpecHash": "EoBmGpTuVx8=",
   "success": true,
-  "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/UserService/UserService.csproj",
+  "projectFilePath": "/Users/mario/Desktop/UL/Semestre 9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
   "expectedPackageFiles": [
     "/Users/mario/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/mario/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/7.0.7/microsoft.aspnetcore.authentication.jwtbearer.7.0.7.nupkg.sha512",

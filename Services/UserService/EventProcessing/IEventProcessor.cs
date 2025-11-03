@@ -1,4 +1,4 @@
-
+/*
 
 namespace UserService.EventProcessing
 {
@@ -6,4 +6,4 @@ namespace UserService.EventProcessing
     {
         void ProcessEvent(string message);
     }
-}
+}*/

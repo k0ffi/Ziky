@@ -1,4 +1,4 @@
-
+/*
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using RabbitMQ.Client;
 using System.Text;
@@ -84,3 +84,4 @@ namespace UserService.AsyncDataServices
         }
     }
 }
+*/

@@ -1,0 +1,2 @@
+obj/Debug/net8.0/Protos/Front.cs \
+obj/Debug/net8.0/Protos/FrontGrpc.cs: Protos/front.proto

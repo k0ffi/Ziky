@@ -1,5 +1,5 @@
 
-using UserService.Dtos;
+using UserService.DTO.Identity;
 namespace UserService.AsyncDataServices
 {
     public interface IMessageBusClient
