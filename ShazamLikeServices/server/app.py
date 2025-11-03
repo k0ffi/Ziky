@@ -54,7 +54,7 @@ def ping():
 
 
 @app.route('/shazam', methods=['POST'])
-def shazam():
+def shazam_post():
     data = request.json
     audio_path = data.get('audio_path')
     audio_content_b64 = data.get('audio_content')  # base64 string
