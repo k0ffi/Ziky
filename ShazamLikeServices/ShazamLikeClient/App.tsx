@@ -66,10 +66,11 @@ export default function App() {
       <RecordAPIButton
         recordSystem={recordSystemRef.current}
         hasPermission={hasPermission}
-        sliceDuration={5}
-        onRecorded={handleNewSlice}
+        sliceDuration={5}          // durée d’un slice en secondes
+        onRecorded={handleNewSlice} 
+        controller={controllerRef.current} 
       />
-
+      
       <PlayButton uri={lastRecording} />
 
       {allSlices.length > 0 && (

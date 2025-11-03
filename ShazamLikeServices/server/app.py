@@ -53,6 +53,31 @@ def ping():
     return jsonify({'success': True, 'reply': msg})
 
 
+@app.route('/shazam', methods=['POST'])
+def shazam():
+    data = request.json
+    audio_path = data.get('audio_path')
+    audio_content_b64 = data.get('audio_content')  # base64 string
+
+    if not audio_path or not audio_content_b64:
+        return jsonify({'success': False, 'message': 'audio_path et audio_content requis'}), 400
+
+    # Décoder Base64 en bytes
+    import base64
+    audio_content = base64.b64decode(audio_content_b64)
+
+    # Envoyer au serveur gRPC
+    with grpc.insecure_channel('localhost:5051') as channel:
+        stub = shazam_pb2_grpc.ShazamServiceStub(channel)
+        request_grpc = shazam_pb2.SendAudioRequest(
+            audio_path=audio_path,
+            audio_content=audio_content
+        )
+        response = stub.SendAudio(request_grpc)
+
+    return jsonify({'success': response.success, 'message': response.message})
+
+
 # -----------------------------
 # gRPC Service
 # -----------------------------
