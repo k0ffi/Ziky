@@ -196,5 +196,115 @@
       "filename": "23ddb6e8-b129-477f-ae4b-87333519beac.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "3e6f1bb1-43ad-4c42-baaf-fe2a65d50023",
+    "titre": "Omah Lay - Holy Ghost [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.2,
+    "dateSortie": "2024-01-10T00:00:00Z",
+    "audio": {
+      "fileId": "5af11c1b-493f-4a74-a3b6-6162ea438660",
+      "type": "audio/mpeg",
+      "path": "storage/music/5af11c1b-493f-4a74-a3b6-6162ea438660-5af11c1b-493f-4a74-a3b6-6162ea438660.mp3",
+      "filename": "5af11c1b-493f-4a74-a3b6-6162ea438660.mp3"
+    },
+    "cover": {
+      "fileId": "ac07d0de-f97e-4140-9290-ad1511b27c99",
+      "type": "image/jpeg",
+      "path": "storage/cover/ac07d0de-f97e-4140-9290-ad1511b27c99-ac07d0de-f97e-4140-9290-ad1511b27c99.jpg",
+      "filename": "ac07d0de-f97e-4140-9290-ad1511b27c99.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "0100de5a-571c-48a7-8afb-845f1aea13c8",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "fec7d876-8265-43e5-be76-97f4bd5e70e7",
+      "type": "audio/mpeg",
+      "path": "storage/music/fec7d876-8265-43e5-be76-97f4bd5e70e7-fec7d876-8265-43e5-be76-97f4bd5e70e7.mp3",
+      "filename": "fec7d876-8265-43e5-be76-97f4bd5e70e7.mp3"
+    },
+    "cover": {
+      "fileId": "91ae4a08-8037-4760-8302-7babc58a985b",
+      "type": "image/jpeg",
+      "path": "storage/cover/91ae4a08-8037-4760-8302-7babc58a985b-91ae4a08-8037-4760-8302-7babc58a985b.jpg",
+      "filename": "91ae4a08-8037-4760-8302-7babc58a985b.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "e44c2219-2a9e-4a88-be68-24c3010b17a7",
+    "titre": "Omah Lay - Understand (Official Music Video)",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.1166666666666667,
+    "dateSortie": "2021-07-29T00:00:00Z",
+    "audio": {
+      "fileId": "39a7093f-1a1f-4bfa-9790-8a28a71d3dfe",
+      "type": "audio/mpeg",
+      "path": "storage/music/39a7093f-1a1f-4bfa-9790-8a28a71d3dfe-39a7093f-1a1f-4bfa-9790-8a28a71d3dfe.mp3",
+      "filename": "39a7093f-1a1f-4bfa-9790-8a28a71d3dfe.mp3"
+    },
+    "cover": {
+      "fileId": "448add4c-2680-4c8c-a627-043caa4ab3f3",
+      "type": "image/jpeg",
+      "path": "storage/cover/448add4c-2680-4c8c-a627-043caa4ab3f3-448add4c-2680-4c8c-a627-043caa4ab3f3.jpg",
+      "filename": "448add4c-2680-4c8c-a627-043caa4ab3f3.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "2f267b98-1d81-4896-9799-d84c4027f511",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "002ac996-3e96-4edc-be05-0b46f0c6d3f4",
+      "type": "audio/mpeg",
+      "path": "storage/music/002ac996-3e96-4edc-be05-0b46f0c6d3f4-002ac996-3e96-4edc-be05-0b46f0c6d3f4.mp3",
+      "filename": "002ac996-3e96-4edc-be05-0b46f0c6d3f4.mp3"
+    },
+    "cover": {
+      "fileId": "74e28a2f-d8af-4848-a45a-91b2fdff1cc5",
+      "type": "image/jpeg",
+      "path": "storage/cover/74e28a2f-d8af-4848-a45a-91b2fdff1cc5-74e28a2f-d8af-4848-a45a-91b2fdff1cc5.jpg",
+      "filename": "74e28a2f-d8af-4848-a45a-91b2fdff1cc5.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "bea0a76c-6f11-4465-9583-e68e32ab190a",
+    "titre": "DJ Arafat - DJESSIMIDJEKA [CLIP OFFICIEL",
+    "artiste": "Dj Arafat",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.216666666666667,
+    "dateSortie": "2023-07-26T00:00:00Z",
+    "audio": {
+      "fileId": "b44d2340-cbe8-4a5c-a26a-3dd3131c15e6",
+      "type": "audio/mpeg",
+      "path": "storage/music/b44d2340-cbe8-4a5c-a26a-3dd3131c15e6-b44d2340-cbe8-4a5c-a26a-3dd3131c15e6.mp3",
+      "filename": "b44d2340-cbe8-4a5c-a26a-3dd3131c15e6.mp3"
+    },
+    "cover": {
+      "fileId": "e7eceaba-c8ab-4d39-818a-8408d22b7ca3",
+      "type": "image/jpeg",
+      "path": "storage/cover/e7eceaba-c8ab-4d39-818a-8408d22b7ca3-e7eceaba-c8ab-4d39-818a-8408d22b7ca3.jpg",
+      "filename": "e7eceaba-c8ab-4d39-818a-8408d22b7ca3.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]

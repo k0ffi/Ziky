@@ -30,8 +30,8 @@ namespace MusiqueService.Data
                 }
             }
 
-            if (!context.Musiques.Any())
-            {
+           // if (!context.Musiques.Any())
+           /* {
                 Console.WriteLine("Ajout des données de test (seed)...");
 
                 context.Musiques.AddRange(
@@ -70,7 +70,7 @@ namespace MusiqueService.Data
             else
             {
                 Console.WriteLine("Données de test (seed) déjà présentes");
-            }
+            }*/
         }
     }
 }

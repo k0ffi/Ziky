@@ -3,7 +3,8 @@ using MusiqueService.Data;
 using MusiqueService.SyncDataServices.Http;
 using MusiqueService.SyncDataServices.Grpc ; 
 using MusiqueService.AsyncDataServices;
-using MusiqueService.EventProcessing; 
+using MusiqueService.EventProcessing;   
+using MusiqueService.Hubs; 
 using MusiqueService;  
 using Grpc.AspNetCore;
 using Grpc.Reflection;
@@ -18,11 +19,23 @@ Console.WriteLine("--------------------------") ;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFront", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
 
+
+builder.Services.AddSignalR();
 // Add services for controllers
 builder.Services.AddControllers();
-builder.Services.AddGrpc(); 
-builder.Services.AddGrpcReflection();
+//builder.Services.AddGrpc(); 
+//builder.Services.AddGrpcReflection();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -54,7 +67,7 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
-builder.Services.AddSingleton<ISignalRService, SignalRService>();
+builder.Services.AddSingleton<SignalRService>();
 
 
 
@@ -75,8 +88,11 @@ else
 // app.UseHttpsRedirection(); 
 
 app.MapControllers();
-app.MapGrpcService<GrpcMusiqueService>()  ; 
-app.MapGrpcReflectionService();
-app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
+//app.MapGrpcService<GrpcMusiqueService>()  ; 
+//app.MapGrpcReflectionService();
+//app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
+app.UseCors("AllowFront");
+
+app.MapHub<MusiqueHub>("/musiqueHub");
 app.Run();
 

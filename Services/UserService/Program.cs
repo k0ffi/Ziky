@@ -75,8 +75,6 @@ namespace UserService
                 });
 
             builder.Services.AddHttpContextAccessor();
-
-
             if (builder.Environment.IsDevelopment())
             {
                 //Comment this out to avoid seed data

@@ -16,14 +16,15 @@ namespace MusiqueService.EventProcessing
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly IMapper _mapper;
         private readonly IMessageBusClient _messageBusClient;
-        private readonly ISignalRService _signalRService;
+        private readonly SignalRService _signalRService;
+     
 
 
 
             public EventProcessor(IServiceScopeFactory scopeFactory,
              IMapper mapper,
-             IMessageBusClient messageBusClient, 
-             ISignalRService signalRService
+             IMessageBusClient messageBusClient,
+             SignalRService signalRService
              )
             {
 
@@ -33,7 +34,7 @@ namespace MusiqueService.EventProcessing
                 _messageBusClient =  messageBusClient ;  
             }
 
-            public void ProcessEvent(string message)
+            public async Task  ProcessEvent(string message)
             {
                 var eventType = DetermineEvent(message);
 
@@ -41,7 +42,7 @@ namespace MusiqueService.EventProcessing
                 {
                     case EventType.MusiquePublished:
                         AddMusique(message);
-                        _ = NotifyFrontEnd(); 
+                        await NotifyFrontEnd(); 
                         break;
                     case EventType.Album_Deleted_To_Musique:
                         RemoveMusiquesFromAlbum(message);
@@ -108,25 +109,27 @@ namespace MusiqueService.EventProcessing
                 }
             }
 
-    private async Task  NotifyFrontEnd()
-    {
-          using var scope = _scopeFactory.CreateScope();
-        var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+  private async Task NotifyFrontEnd()
+{
+    using var scope = _scopeFactory.CreateScope();
+    var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
 
-        var musiques = repo.GetAllMusique()
-            .Select(mus => new MusiqueFrontDto
-            {
-                Id = mus.MusicId.ToString(),
-                Title = mus.Titre,
-                Artist = mus.Artiste,
-                Duration = $"{(int)mus.Duree}:{(int)((mus.Duree - (int)mus.Duree) * 60):D2}",
-                Cover = $"http://localhost:9000/{mus.Cover?.Path}" ?? "",
-                Src = $"http://localhost:8092/{mus.Audio?.Path}" ?? ""
-            })
-            .ToList();
+    var musiques = repo.GetAllMusique()
+        .Select(mus => new MusiqueFrontDto
+        {
+            Id = mus.MusicId.ToString(),
+            Title = mus.Titre,
+            Artist = mus.Artiste,
+            Duration = $"{(int)mus.Duree}:{(int)((mus.Duree - (int)mus.Duree) * 60):D2}",
+            Cover = $"http://localhost:9000/{mus.Cover?.Path}" ?? "",
+            Src = $"http://localhost:8092/{mus.Audio?.Path}" ?? ""
+        })
+        .ToList();
 
-        await _signalRService.NotifyFrontAsync(musiques);
-    }
+    // Ici on appelle la fonction clé
+    await _signalRService.NotifyFrontAsync(musiques);
+}
+
 
     public void RemoveMusiquesFromAlbum(string message)
         {
