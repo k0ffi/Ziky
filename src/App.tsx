@@ -11,50 +11,38 @@ import { ProgressBar } from './components/ProgressBar';
 import type { Track } from './components/Playlist';
 import type { DownloadItem } from './components/DownloadList';
 import { sendLink } from './api/youtubeClient';
+import { startSignalR, stopSignalR } from "./api/signalrClient";
 
-// ✅ Mock data (avec cover et src)
-const mockTracks: Track[] = [
-    {
-        id: '1',
-        title: 'Sunset Dreams',
-        artist: 'Ambient Collective',
-        duration: '3:45',
-        cover: 'http://localhost:9000/cover/8bb56d1f-a23b-4651-96be-1bfd49b0d35a',
-        src: 'http://localhost:8092/audio/7c6b854d-31c4-4818-8516-5eac8d5de329',
-    },
-    {
-        id: '2',
-        title: 'Digital Horizons',
-        artist: 'Synth Wave',
-        duration: '4:12',
-        cover: 'http://localhost:9000/cover/23ddb6e8-b129-477f-ae4b-87333519beac-23ddb6e8-b129-477f-ae4b-87333519beac.jpg',
-        src: 'http://localhost:8092/audio/7dd39ace-a92d-4bea-a46a-236414988bf2-7dd39ace-a92d-4bea-a46a-236414988bf2.mp3',
-    },
-    {
-        id: '3',
-        title: 'Mountain Echo',
-        artist: 'Nature Sounds',
-        duration: '5:23',
-        cover: 'http://localhost:9000/cover/placeholder3',
-        src: 'http://localhost:8080/audio/placeholder3',
-    },
-];
+
+
+
 
 export default function App() {
     const [darkMode, setDarkMode] = useState(true);
     const [activeTab, setActiveTab] = useState('player');
-    const [currentTrack, setCurrentTrack] = useState<Track | null>(mockTracks[0]);
+    const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [shuffleActive, setShuffleActive] = useState(false);
     const [repeatActive, setRepeatActive] = useState(false);
-    const [playlist] = useState<Track[]>(mockTracks);
-    const [library] = useState<Track[]>(mockTracks);
+    const [playlist, setPlaylist] = useState<Track[]>([]);
+    const [library, setLibrary] = useState<Track[]>([]);
     const [downloads, setDownloads] = useState<DownloadItem[]>([]);
 
     // 🎧 Audio
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
+
+    useEffect(() => {
+        startSignalR((tracks: Track[]) => {
+            setPlaylist(tracks);
+            setLibrary(tracks);
+            setCurrentTrack(prev => prev ?? tracks[0] ?? null);
+        });
+
+        return () => stopSignalR();
+    }, []);
+
 
     // 🎨 Theme
     const theme = useMemo(() => createAppTheme(darkMode ? 'dark' : 'light'), [darkMode]);
