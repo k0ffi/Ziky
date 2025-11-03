@@ -54,7 +54,7 @@ export default function LoginPage() {
                     p: 5, // ✅ padding augmenté
                     borderRadius: "28px",
                     textAlign: "center",
-                    background: "rgba(0,0,0,0.55)",
+                    background: "rgba(0,0,0,0.35)",
                     backdropFilter: "blur(20px)",
                     boxShadow: "0 0 45px rgba(120,0,255,0.45)",
                 }}
@@ -119,10 +119,10 @@ export default function LoginPage() {
                         sx={{
                             cursor: "pointer",
                             color: "white",
-                            fontSize: 14,
                             textDecoration: "underline",
                             textUnderlineOffset: "4px"
                         }}
+                        onClick={() => navigate("/forgot")}
                     >
                         Forgot Password?
                     </Typography>
