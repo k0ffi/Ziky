@@ -1,14 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, Alert, StyleSheet } from 'react-native';
-import RecordButton from './composants/RecordButton';
+import { View, Text, Button, Alert, StyleSheet } from 'react-native';
+import RecordAPIButton from './composants/RecordAPIButton';
 import PlayButton from './composants/PlayButton';
 import RecordSystem from './composants/RecordSystem';
+import Controller from './api/Controller';
 
 export default function App() {
   const [hasPermission, setHasPermission] = useState(false);
   const [lastRecording, setLastRecording] = useState(null);
   const [allSlices, setAllSlices] = useState([]);
+  const [pingResult, setPingResult] = useState(''); // <-- résultat du ping
+
   const recordSystemRef = useRef(null);
+  const controllerRef = useRef(new Controller('192.168.1.101', 5000));
 
   // PERMISSION
   useEffect(() => {
@@ -29,10 +33,20 @@ export default function App() {
     init();
   }, []);
 
-  // Callback pour récupérer les slices depuis RecordButton
+  // Callback pour récupérer les slices depuis RecordAPIButton
   const handleNewSlice = (uri) => {
-    setLastRecording(uri); // dernier slice pour lecture
-    setAllSlices((prev) => [...prev, uri]); // ajout dans le tableau de tous les slices
+    setLastRecording(uri);
+    setAllSlices((prev) => [...prev, uri]);
+  };
+
+  // Fonction pour envoyer le ping
+  const handlePing = async () => {
+    try {
+      const result = await controllerRef.current.sendPing();
+      setPingResult(result.success ? result.data.reply : `Erreur : ${result.error}`);
+    } catch (err) {
+      setPingResult(`Erreur ping : ${err.message}`);
+    }
   };
 
   return (
@@ -43,11 +57,17 @@ export default function App() {
           : 'Permission micro non accordée'}
       </Text>
 
-      <RecordButton
+      {/* Bouton pour faire le ping */}
+      <Button title="Ping serveur" onPress={handlePing} />
+
+      {/* Affichage du résultat */}
+      <Text style={styles.pingText}>{pingResult}</Text>
+
+      <RecordAPIButton
         recordSystem={recordSystemRef.current}
         hasPermission={hasPermission}
-        sliceDuration={5}         // <--- durée du slice en secondes
-        onRecorded={handleNewSlice} 
+        sliceDuration={5}
+        onRecorded={handleNewSlice}
       />
 
       <PlayButton uri={lastRecording} />
@@ -72,6 +92,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '600',
-    marginBottom: 30,
+    marginBottom: 20,
+  },
+  pingText: {
+    fontSize: 16,
+    color: 'blue',
+    marginVertical: 10,
   },
 });

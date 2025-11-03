@@ -6,4 +6,4 @@ shazamio
 ffmpeg
 pydub
 ffprobe-python
-tempfile
+#tempfile

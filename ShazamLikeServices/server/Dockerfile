@@ -19,7 +19,9 @@ RUN python -m venv /code/venv
 ENV PATH="/code/venv/bin:$PATH"
 
 # Copier et installer les dépendances Python
+
 COPY requirements.txt .
+RUN pip install --upgrade pip
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Variables d'environnement Flask

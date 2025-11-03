@@ -16,10 +16,10 @@ services:
     container_name: redis
 
 
-  client:
-      build: ./client
-      volumes:
-        - ./client/app.py:/code/app.py
-      restart: always
-      depends_on:
-        - web
+#  client:
+#      build: ./client
+#      volumes:
+#        - ./client/app.py:/code/app.py
+#      restart: always
+#      depends_on:
+#        - web

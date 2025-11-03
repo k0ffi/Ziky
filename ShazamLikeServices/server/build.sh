@@ -18,6 +18,7 @@ if [ ! -d "$VENV_DIR" ]; then
 fi
 
 source "$VENV_DIR/bin/activate"
+pip install --upgrade pip
 pip install -r requirements.txt
 python3 -m grpc_tools.protoc -I./protos --python_out=. --grpc_python_out=. ./protos/shazam.proto
 deactivate "$VENV_DIR"

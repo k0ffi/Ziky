@@ -4,6 +4,7 @@ package shazam;
 
 service ShazamService {
   rpc SendAudio (SendAudioRequest) returns (SendAudioResponse) {}
+  rpc Ping (PingRequest) returns (PingResponse) {}
 }
 
 message SendAudioRequest {
@@ -15,3 +16,12 @@ message SendAudioResponse {
   bool success = 1;
   string message = 2; // objet shazam
 }
+
+message PingRequest {
+string message = 1;
+}
+message PingResponse {
+bool ok = 1;
+string reply = 2;
+}
+

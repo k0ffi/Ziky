@@ -37,6 +37,22 @@ def hello():
     count = get_hit_count()
     return f'Hello World! I have been seen {count} times.\n'
 
+
+# -----------------------------
+# Ping HTTP pour tester le serveur
+# -----------------------------
+@app.route('/ping', methods=['POST', 'GET'])
+def ping():
+    # GET : juste pong
+    if request.method == 'GET':
+        return jsonify({'success': True, 'reply': 'pong'})
+
+    # POST : message custom
+    data = request.json or {}
+    msg = data.get('message', 'hello')
+    return jsonify({'success': True, 'reply': msg})
+
+
 # -----------------------------
 # gRPC Service
 # -----------------------------
@@ -60,7 +76,7 @@ class ShazamServiceServicer(shazam_pb2_grpc.ShazamServiceServicer):
             success=True,
             message=f"Audio recognized: {out}"
         )
-
+        
 def serve_grpc():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     shazam_pb2_grpc.add_ShazamServiceServicer_to_server(ShazamServiceServicer(), server)
