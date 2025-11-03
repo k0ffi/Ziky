@@ -1,6 +1,6 @@
 npm install expo-av
 npm install grpc-web google-protobuf
-
+npm install @react-navigation/native @react-navigation/native-stack
 
 ATTENTION
 POUR BUILD 
