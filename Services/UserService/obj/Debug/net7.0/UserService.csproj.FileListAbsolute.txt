@@ -171,3 +171,11 @@
 /Users/youssef/Documents/Ripostify/Services/UserService/obj/Debug/net7.0/staticwebassets/msbuild.buildMultiTargeting.UserService.props
 /Users/youssef/Documents/Ripostify/Services/UserService/obj/Debug/net7.0/staticwebassets/msbuild.buildTransitive.UserService.props
 /Users/youssef/Documents/Ripostify/Services/UserService/obj/Debug/net7.0/staticwebassets.pack.json
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.csproj.AssemblyReference.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.AssemblyInfoInputs.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.AssemblyInfo.cs
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.csproj.CoreCompileInputs.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.MvcApplicationPartsAssemblyInfo.cs
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.MvcApplicationPartsAssemblyInfo.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net7.0/UserService.sourcelink.json

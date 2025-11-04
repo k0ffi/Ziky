@@ -30,10 +30,10 @@ namespace MusiqueService.Profiles
              .ForMember(dest => dest.FileId, opt => opt.MapFrom(src => src.FileId) ) 
              .ForMember(dest => dest.Type , opt  => opt.MapFrom(src => src.Type))
              .ForMember(dest => dest.Path, opt => opt.MapFrom(src => src.Path))
-             .ForMember(dest => dest.Filename, opt => opt.MapFrom(src => src.Filename)) ; 
+             .ForMember(dest => dest.Filename, opt => opt.MapFrom(src => src.Filename)) ;
 
 
-            CreateMap<MusiqueModel , GrpcMusiqueModel> ()
+            CreateMap<MusiqueModel, GrpcMusiqueModel>()
                      .ForMember(dest => dest.MusicId, opt => opt.MapFrom(src => src.MusicId))
                      .ForMember(dest => dest.Titre, opt => opt.MapFrom(src => src.Titre))
                      .ForMember(dest => dest.Artiste, opt => opt.MapFrom(src => src.Artiste))
@@ -45,7 +45,10 @@ namespace MusiqueService.Profiles
                      .ForMember(dest => dest.AudioId, opt => opt.MapFrom(src => src.AudioId))
                      .ForMember(dest => dest.CoverId, opt => opt.MapFrom(src => src.CoverId))
                      .ForMember(dest => dest.Audio, opt => opt.MapFrom(src => src.Audio))
-                    .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover));
+                     .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover))
+                     .ForMember(dest => dest.UserId, opt => opt.MapFrom ( src => src.UserId))
+                     .ForMember(dest => dest.Username, opt => opt.MapFrom ( src => src.Username))
+                     .ForMember(dest => dest.Role, opt => opt.MapFrom ( src => src.Role)) ;
 
             CreateMap<GrpcMusiqueModel, MusiqueModel>()
             .ForMember(dest => dest.MusicId, opt => opt.MapFrom(src => Guid.Parse(src.MusicId)))
@@ -59,18 +62,18 @@ namespace MusiqueService.Profiles
             .ForMember(dest => dest.AudioId, opt => opt.MapFrom(src => Guid.Parse(src.AudioId)))
             .ForMember(dest => dest.CoverId, opt => opt.MapFrom(src => Guid.Parse(src.CoverId)))
             .ForMember(dest => dest.Audio, opt => opt.MapFrom(src => src.Audio))
-            .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover));
+            .ForMember(dest => dest.Cover, opt => opt.MapFrom(src => src.Cover))
+            .ForMember(dest => dest.UserId, opt => opt.MapFrom ( src => src.UserId))
+            .ForMember(dest => dest.Username, opt => opt.MapFrom ( src => src.Username))
+            .ForMember(dest => dest.Role, opt => opt.MapFrom ( src => src.Role)) ;
 
 
 
-
-    CreateMap<FileInfoGrpc, FileInfoDto>()
-    .ForMember(dest => dest.FileId, opt => opt.MapFrom(src => Guid.Parse(src.FileId)))
-    .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Type))
-    .ForMember(dest => dest.Path, opt => opt.MapFrom(src => src.Path))
-    .ForMember(dest => dest.Filename, opt => opt.MapFrom(src => src.Filename));
-
-
+            CreateMap<FileInfoGrpc, FileInfoDto>()
+            .ForMember(dest => dest.FileId, opt => opt.MapFrom(src => Guid.Parse(src.FileId)))
+            .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Type))
+            .ForMember(dest => dest.Path, opt => opt.MapFrom(src => src.Path))
+            .ForMember(dest => dest.Filename, opt => opt.MapFrom(src => src.Filename));
 
 
         }

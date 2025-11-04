@@ -71,6 +71,18 @@ public void DeleteMusique( Guid musicId)
             return _context.Musiques.Any(m => m.MusicId == musicId);
         }
 
+        // Met à jour les détails de l'utilisateur pour toutes les musiques associées
+        public void UpdateUserDetails(string Id, string role)
+        {
+            var musiques = _context.Musiques.Where(m => m.UserId == Id).ToList();
+
+            foreach (var musique in musiques)
+                    musique.Role = role;
+            
+
+            _context.SaveChanges();
+        }   
+
         // Sauvegarde les changements dans le contexte
         public bool SaveChanges()
         {

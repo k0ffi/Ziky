@@ -46,6 +46,9 @@ namespace MusiqueService.EventProcessing
                         break;
                     case EventType.Album_Deleted_To_Musique:
                         RemoveMusiquesFromAlbum(message);
+                    break;
+                    case EventType.UserRolePublished:
+                         AddUserDetails(message) ;
                         break;
                     default:
                         break;
@@ -66,6 +69,9 @@ namespace MusiqueService.EventProcessing
                     case "Album_Deleted_To_Musique":
                         Console.WriteLine("--> Album Deleted To Musique Event Detected");
                         return EventType.Album_Deleted_To_Musique ;
+                    case "User_Role_Published":
+                        Console.WriteLine("--> User Published Event Detected");
+                        return EventType.UserRolePublished ;
 
                     default:
                         Console.WriteLine("--> Could not determine the event type");
@@ -73,42 +79,67 @@ namespace MusiqueService.EventProcessing
                 }
             }
 
-            private void AddMusique(string musiquePublishedMessage)
+        private void AddMusique(string musiquePublishedMessage)
+        {
+            using (var scope = _scopeFactory.CreateScope())
             {
-                using (var scope = _scopeFactory.CreateScope())
+                var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+                var options = new JsonSerializerOptions
                 {
-                    var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
-                    var options = new JsonSerializerOptions
-                        {
-                            PropertyNameCaseInsensitive = true
-                        };
+                    PropertyNameCaseInsensitive = true
+                };
 
-                    var musiquePublishedDto = JsonSerializer.Deserialize<MusiquePublishedDto>(musiquePublishedMessage, options);
+                var musiquePublishedDto = JsonSerializer.Deserialize<MusiquePublishedDto>(musiquePublishedMessage, options);
+                
 
-                    try
+                try
+                {
+                    var musique = _mapper.Map<MusiqueModel>(musiquePublishedDto);
+                    if (!repo.ExternalMusiqueExists(musique.MusicId))
                     {
-                        var musique = _mapper.Map<MusiqueModel>(musiquePublishedDto);
-                        if (!repo.ExternalMusiqueExists(musique.MusicId))
-                        {
-                            repo.CreateMusique(musique);
-                            repo.SaveChanges();
-                            Console.WriteLine("--> Musique added!");
+                        repo.CreateMusique(musique);
+                        repo.SaveChanges();
+                        Console.WriteLine("--> Musique added!");
 
-                            SendToAlbumService(musiquePublishedDto) ; 
+                        SendToAlbumService(musiquePublishedDto);
 
-                     }
-                     else
-                     {
-                            Console.WriteLine("--> Musique already exists...");
-                     }
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        Console.WriteLine($"--> Could not add Musique to DB {ex.Message}");
+                        Console.WriteLine("--> Musique already exists...");
                     }
                 }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"--> Could not add Musique to DB {ex.Message}");
+                }
             }
+        }
 
+        private void AddUserDetails(string userPublishedMessage)
+        {
+            using (var scope = _scopeFactory.CreateScope())
+            {
+                var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
+                var options = new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                };
+
+                var userPublishedDto = JsonSerializer.Deserialize<UserPublishedDto>(userPublishedMessage, options);
+
+                try
+                {
+                    repo.UpdateUserDetails(userPublishedDto.Id,userPublishedDto.Role);
+                    repo.SaveChanges();
+                    Console.WriteLine("--> User details updated in MusiqueService!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"--> Could not update User details in MusiqueService DB {ex.Message}");
+                }
+            }
+        }
   private async Task NotifyFrontEnd()
 {
     using var scope = _scopeFactory.CreateScope();
@@ -192,7 +223,8 @@ namespace MusiqueService.EventProcessing
         {
             MusiquePublished,
             AlbumDeleted,
-            Album_Deleted_To_Musique, 
+            Album_Deleted_To_Musique,
+            UserRolePublished,
             Undetermined
         }
     }

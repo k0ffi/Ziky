@@ -1,30 +1,30 @@
 {
   "format": 1,
   "restore": {
-    "/Users/youssef/Documents/Ripostify/Services/UserService/UserService.csproj": {}
+    "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj": {}
   },
   "projects": {
-    "/Users/youssef/Documents/Ripostify/Services/UserService/UserService.csproj": {
+    "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/youssef/Documents/Ripostify/Services/UserService/UserService.csproj",
+        "projectUniqueName": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
         "projectName": "UserService",
-        "projectPath": "/Users/youssef/Documents/Ripostify/Services/UserService/UserService.csproj",
-        "packagesPath": "/Users/youssef/.nuget/packages/",
-        "outputPath": "/Users/youssef/Documents/Ripostify/Services/UserService/obj/",
+        "projectPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
+        "packagesPath": "/Users/mario/.nuget/packages/",
+        "outputPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/youssef/.nuget/NuGet/NuGet.Config"
+          "/Users/mario/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
-          "net7.0"
+          "net8.0"
         ],
         "sources": {
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net7.0": {
-            "targetAlias": "net7.0",
+          "net8.0": {
+            "targetAlias": "net8.0",
             "projectReferences": {}
           }
         },
@@ -40,9 +40,13 @@
         }
       },
       "frameworks": {
-        "net7.0": {
-          "targetAlias": "net7.0",
+        "net8.0": {
+          "targetAlias": "net8.0",
           "dependencies": {
+            "AutoMapper": {
+              "target": "Package",
+              "version": "[15.1.0, )"
+            },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
               "version": "[7.0.7, )"
@@ -79,6 +83,10 @@
               "target": "Package",
               "version": "[7.0.4, )"
             },
+            "RabbitMQ.Client": {
+              "target": "Package",
+              "version": "[7.1.2, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.4.0, )"
@@ -95,20 +103,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[7.0.20, 7.0.20]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.osx-arm64",
-              "version": "[7.0.20, 7.0.20]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[7.0.20, 7.0.20]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -117,7 +111,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.415/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.415/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -24,6 +24,9 @@ namespace MusiqueService.Dtos
         public FileInfoDto Audio { get; set; }    // sous-objet "audio"
 
         public FileInfoDto Cover { get; set; }    // sous-objet "cover"
+        public string UserId { get; set; }  
+        public string Username { get; set; } 
+        public string Role { get; set; } = "User" ;
     }
 
  

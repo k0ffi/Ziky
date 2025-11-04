@@ -1,4 +1,4 @@
-/*using System;
+using System;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,8 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-
-
+using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace UserService.AsyncDataServices{
 
@@ -86,5 +85,4 @@ namespace UserService.AsyncDataServices{
             base.Dispose(); 
         }
     }
-
-}*/
+}

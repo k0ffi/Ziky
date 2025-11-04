@@ -28,6 +28,13 @@ namespace MusiqueService.Models
         
         public Guid AudioId { get; set; }
         public Guid CoverId { get; set; }
+
+        [Required]
+        public string UserId { get; set; }  // vient du token JWT
+
+        public string? Username { get; set; } // juste pour affichage dans les listes
+
+        public string? Role { get; set; } // Role de l'utilisateur
  
 
         // Fichier audio associé

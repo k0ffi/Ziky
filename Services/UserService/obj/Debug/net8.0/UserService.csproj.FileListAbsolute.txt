@@ -1,0 +1,8 @@
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.csproj.AssemblyReference.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.AssemblyInfoInputs.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.AssemblyInfo.cs
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.csproj.CoreCompileInputs.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.MvcApplicationPartsAssemblyInfo.cs
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.MvcApplicationPartsAssemblyInfo.cache
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/Debug/net8.0/UserService.sourcelink.json

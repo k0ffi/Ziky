@@ -30,6 +30,10 @@ namespace MusiqueService.Dtos
 
         [Required]
         public FileInfoDto Cover { get; set; }  // sous-objet "cover"
+        [Required]
+        public string UserId { get; set; }  
+        public string Username { get; set; } 
+        public string Role { get; set; } = "User" ;
     }
 
  

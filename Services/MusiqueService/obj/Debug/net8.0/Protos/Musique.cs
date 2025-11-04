@@ -29,22 +29,23 @@ namespace MusiqueService {
             "OwoVQ3JlYXRlTXVzaXF1ZVJlc3F1ZXN0EiIKB011c2lxdWUYASABKAsyES5H",
             "cnBjTXVzaXF1ZU1vZGVsIioKFURlbGV0ZU11c2lxdWVSZXNxdWVzdBIRCglN",
             "dXNpcXVlSWQYASABKAkiMgoOQWN0aW9uUmVzcG9uc2USDwoHU3VjY2VzcxgB",
-            "IAEoCBIPCgdNZXNzYWdlGAIgASgJIvMBChBHcnBjTXVzaXF1ZU1vZGVsEg8K",
+            "IAEoCBIPCgdNZXNzYWdlGAIgASgJIqMCChBHcnBjTXVzaXF1ZU1vZGVsEg8K",
             "B011c2ljSWQYASABKAkSDQoFVGl0cmUYAiABKAkSDwoHQXJ0aXN0ZRgDIAEo",
             "CRINCgVBbGJ1bRgEIAEoCRIPCgdBbGJ1bUlkGAUgASgJEg0KBUdlbnJlGAYg",
             "ASgJEg0KBUR1cmVlGAcgASgBEhIKCkRhdGVTb3J0aWUYCCABKAkSDwoHQXVk",
             "aW9JZBgJIAEoCRIPCgdDb3ZlcklkGAogASgJEhwKBUF1ZGlvGAsgASgLMg0u",
-            "RmlsZUluZm9HcnBjEhwKBUNvdmVyGAwgASgLMg0uRmlsZUluZm9HcnBjIkwK",
-            "DEZpbGVJbmZvR3JwYxIOCgZGaWxlSWQYASABKAkSDAoEVHlwZRgCIAEoCRIM",
-            "CgRQYXRoGAMgASgJEhAKCEZpbGVuYW1lGAQgASgJIjYKD011c2lxdWVSZXNw",
-            "b25zZRIjCghNdXNpcXVlcxgBIAMoCzIRLkdycGNNdXNpcXVlTW9kZWwy+gEK",
-            "C0dycGNNdXNpcXVlEjoKDkdldEFsbE11c2lxdWVzEhYuR2V0QWxsTXVzaXF1",
-            "ZXNSZXF1ZXN0GhAuTXVzaXF1ZVJlc3BvbnNlEjsKDkdldE11c2lxdWVCeUlk",
-            "EhYuR2V0TXVzaXF1ZUJ5SWRSZXF1ZXN0GhEuR3JwY011c2lxdWVNb2RlbBI4",
-            "Cg1DcmVhdGVNdXNpcXVlEhYuQ3JlYXRlTXVzaXF1ZVJlc3F1ZXN0Gg8uQWN0",
-            "aW9uUmVzcG9uc2USOAoNRGVsZXRlTXVzaXF1ZRIWLkRlbGV0ZU11c2lxdWVS",
-            "ZXNxdWVzdBoPLkFjdGlvblJlc3BvbnNlQhGqAg5NdXNpcXVlU2VydmljZWIG",
-            "cHJvdG8z"));
+            "RmlsZUluZm9HcnBjEhwKBUNvdmVyGAwgASgLMg0uRmlsZUluZm9HcnBjEg4K",
+            "BlVzZXJJZBgNIAEoCRIQCghVc2VybmFtZRgOIAEoCRIMCgRSb2xlGA8gASgJ",
+            "IkwKDEZpbGVJbmZvR3JwYxIOCgZGaWxlSWQYASABKAkSDAoEVHlwZRgCIAEo",
+            "CRIMCgRQYXRoGAMgASgJEhAKCEZpbGVuYW1lGAQgASgJIjYKD011c2lxdWVS",
+            "ZXNwb25zZRIjCghNdXNpcXVlcxgBIAMoCzIRLkdycGNNdXNpcXVlTW9kZWwy",
+            "+gEKC0dycGNNdXNpcXVlEjoKDkdldEFsbE11c2lxdWVzEhYuR2V0QWxsTXVz",
+            "aXF1ZXNSZXF1ZXN0GhAuTXVzaXF1ZVJlc3BvbnNlEjsKDkdldE11c2lxdWVC",
+            "eUlkEhYuR2V0TXVzaXF1ZUJ5SWRSZXF1ZXN0GhEuR3JwY011c2lxdWVNb2Rl",
+            "bBI4Cg1DcmVhdGVNdXNpcXVlEhYuQ3JlYXRlTXVzaXF1ZVJlc3F1ZXN0Gg8u",
+            "QWN0aW9uUmVzcG9uc2USOAoNRGVsZXRlTXVzaXF1ZRIWLkRlbGV0ZU11c2lx",
+            "dWVSZXNxdWVzdBoPLkFjdGlvblJlc3BvbnNlQhGqAg5NdXNpcXVlU2Vydmlj",
+            "ZWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -53,7 +54,7 @@ namespace MusiqueService {
             new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.CreateMusiqueResquest), global::MusiqueService.CreateMusiqueResquest.Parser, new[]{ "Musique" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.DeleteMusiqueResquest), global::MusiqueService.DeleteMusiqueResquest.Parser, new[]{ "MusiqueId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.ActionResponse), global::MusiqueService.ActionResponse.Parser, new[]{ "Success", "Message" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.GrpcMusiqueModel), global::MusiqueService.GrpcMusiqueModel.Parser, new[]{ "MusicId", "Titre", "Artiste", "Album", "AlbumId", "Genre", "Duree", "DateSortie", "AudioId", "CoverId", "Audio", "Cover" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.GrpcMusiqueModel), global::MusiqueService.GrpcMusiqueModel.Parser, new[]{ "MusicId", "Titre", "Artiste", "Album", "AlbumId", "Genre", "Duree", "DateSortie", "AudioId", "CoverId", "Audio", "Cover", "UserId", "Username", "Role" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.FileInfoGrpc), global::MusiqueService.FileInfoGrpc.Parser, new[]{ "FileId", "Type", "Path", "Filename" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::MusiqueService.MusiqueResponse), global::MusiqueService.MusiqueResponse.Parser, new[]{ "Musiques" }, null, null, null, null)
           }));
@@ -1123,6 +1124,9 @@ namespace MusiqueService {
       coverId_ = other.coverId_;
       audio_ = other.audio_ != null ? other.audio_.Clone() : null;
       cover_ = other.cover_ != null ? other.cover_.Clone() : null;
+      userId_ = other.userId_;
+      username_ = other.username_;
+      role_ = other.role_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1276,6 +1280,42 @@ namespace MusiqueService {
       }
     }
 
+    /// <summary>Field number for the "UserId" field.</summary>
+    public const int UserIdFieldNumber = 13;
+    private string userId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string UserId {
+      get { return userId_; }
+      set {
+        userId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Username" field.</summary>
+    public const int UsernameFieldNumber = 14;
+    private string username_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Username {
+      get { return username_; }
+      set {
+        username_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Role" field.</summary>
+    public const int RoleFieldNumber = 15;
+    private string role_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Role {
+      get { return role_; }
+      set {
+        role_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1303,6 +1343,9 @@ namespace MusiqueService {
       if (CoverId != other.CoverId) return false;
       if (!object.Equals(Audio, other.Audio)) return false;
       if (!object.Equals(Cover, other.Cover)) return false;
+      if (UserId != other.UserId) return false;
+      if (Username != other.Username) return false;
+      if (Role != other.Role) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1322,6 +1365,9 @@ namespace MusiqueService {
       if (CoverId.Length != 0) hash ^= CoverId.GetHashCode();
       if (audio_ != null) hash ^= Audio.GetHashCode();
       if (cover_ != null) hash ^= Cover.GetHashCode();
+      if (UserId.Length != 0) hash ^= UserId.GetHashCode();
+      if (Username.Length != 0) hash ^= Username.GetHashCode();
+      if (Role.Length != 0) hash ^= Role.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1388,6 +1434,18 @@ namespace MusiqueService {
         output.WriteRawTag(98);
         output.WriteMessage(Cover);
       }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(106);
+        output.WriteString(UserId);
+      }
+      if (Username.Length != 0) {
+        output.WriteRawTag(114);
+        output.WriteString(Username);
+      }
+      if (Role.Length != 0) {
+        output.WriteRawTag(122);
+        output.WriteString(Role);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1446,6 +1504,18 @@ namespace MusiqueService {
         output.WriteRawTag(98);
         output.WriteMessage(Cover);
       }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(106);
+        output.WriteString(UserId);
+      }
+      if (Username.Length != 0) {
+        output.WriteRawTag(114);
+        output.WriteString(Username);
+      }
+      if (Role.Length != 0) {
+        output.WriteRawTag(122);
+        output.WriteString(Role);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1491,6 +1561,15 @@ namespace MusiqueService {
       }
       if (cover_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Cover);
+      }
+      if (UserId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(UserId);
+      }
+      if (Username.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Username);
+      }
+      if (Role.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Role);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1545,6 +1624,15 @@ namespace MusiqueService {
           Cover = new global::MusiqueService.FileInfoGrpc();
         }
         Cover.MergeFrom(other.Cover);
+      }
+      if (other.UserId.Length != 0) {
+        UserId = other.UserId;
+      }
+      if (other.Username.Length != 0) {
+        Username = other.Username;
+      }
+      if (other.Role.Length != 0) {
+        Role = other.Role;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1619,6 +1707,18 @@ namespace MusiqueService {
             input.ReadMessage(Cover);
             break;
           }
+          case 106: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 114: {
+            Username = input.ReadString();
+            break;
+          }
+          case 122: {
+            Role = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -1690,6 +1790,18 @@ namespace MusiqueService {
               Cover = new global::MusiqueService.FileInfoGrpc();
             }
             input.ReadMessage(Cover);
+            break;
+          }
+          case 106: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 114: {
+            Username = input.ReadString();
+            break;
+          }
+          case 122: {
+            Role = input.ReadString();
             break;
           }
         }

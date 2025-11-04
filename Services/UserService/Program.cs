@@ -11,7 +11,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-
+using UserService.AsyncDataServices;
+using UserService.EventProcessing; 
 namespace UserService
 {
     public class Program
@@ -109,6 +110,11 @@ namespace UserService
                     });
                 });
             }
+
+            builder.Services.AddHostedService<MessageBusSubscriber>();
+            builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); 
+            builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
+            
 
             
 

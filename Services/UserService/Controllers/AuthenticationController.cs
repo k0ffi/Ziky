@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UserService.Context;
 using UserService.DTO.Identity;
+using UserService.DTO.RabbitMQ; 
 using UserService.Extensions;
 using UserService.Models.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -23,9 +24,13 @@ namespace UserService.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IConfiguration _configuration;
         private readonly IOptionsMonitor<JwtBearerOptions> _jwtOptions;
+        
+        private readonly IMessageBusClient  _messageBusClient ;
 
-        public AuthenticationController(UserManager<ApplicationUser> signInManager, IConfiguration configuration, RoleManager<ApplicationRole> roleManager, IOptionsMonitor<JwtBearerOptions> jwtOptions)
+        public AuthenticationController(UserManager<ApplicationUser> signInManager, IConfiguration configuration, RoleManager<ApplicationRole> roleManager, IOptionsMonitor<JwtBearerOptions> jwtOptions, IMessageBusClient messageBusClient)
         {
+            
+            _messageBusClient = messageBusClient ;
             _userManager = signInManager;
             _configuration = configuration;
             _roleManager = roleManager;
@@ -71,6 +76,22 @@ namespace UserService.Controllers
             {
                 return BadRequest(e.Message);
             }
+
+            // envois vers le server rabbitMq pour les services Musique et Album 
+                //   Publication dans RabbitMQ
+                 UserPublishedDto  userPublishedDto = new UserPublishedDto
+                {
+                    Id = user.Id,
+                    Username = user.UserName!,
+                    Email = user.Email!,
+                    Event = "User_Published"
+                };
+
+                _messageBusClient.PublishNewUser(userPublishedDto);
+
+                return Ok("User created successfully and published to RabbitMQ!");
+
+
             
         }
 
@@ -109,6 +130,27 @@ namespace UserService.Controllers
             user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(refreshTokenExpirationDays);
 
             await _userManager.UpdateAsync(user);
+            // envois vers le server rabbitMq pour les services Musique et Album 
+
+
+
+            //   Publication dans RabbitMQ
+
+            LoginResultDTO loginResultDTO = new LoginResultDTO
+            {
+                Id = user.Id,
+                Username = user.UserName!,
+                Email = user.Email!,
+                Token = new JwtSecurityTokenHandler().WriteToken(token),
+                RefreshToken = refreshToken,
+                TokenExpiration = token.ValidTo,
+                CreateDate = user.CreateDate,
+            };
+            
+
+            _messageBusClient.PublishNewUserLogin( loginResultDTO ) ;
+
+
 
 
             return Ok(new

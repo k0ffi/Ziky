@@ -8,7 +8,7 @@ namespace  MusiqueService.Data
         IEnumerable<MusiqueModel> GetAllMusique();
         MusiqueModel GetMusiqueById(Guid id);
         void CreateMusique(MusiqueModel musique);
-        bool ExternalMusiqueExists(Guid musicId) ; 
-        void DeleteMusique( Guid musicId) ; 
-    }
+        bool ExternalMusiqueExists(Guid musicId) ;
+        void DeleteMusique(Guid musicId); 
+        void UpdateUserDetails(string userId, string role);    }
 }

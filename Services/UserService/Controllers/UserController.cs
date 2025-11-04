@@ -70,6 +70,17 @@ namespace UserService.Controllers
             await _context.UserRoles.AddAsync(userRole);
             await _context.SaveChangesAsync();
 
+                       // envois vers le server rabbitMq pour les services Musique et Album 
+                //   Publication dans RabbitMQ
+                 UserPublishedDto  userPublishedDto = new UserPublishedDto
+                 {
+                     Id = user.Id,
+                     Role = roleExists.Id,
+                     Event = "User_Role_Published"
+                 };
+
+                _messageBusClient.PublishNewUser(userPublishedDto);
+
             return Ok($"Role {role.Name} was added to {user.UserName}");
         }
 

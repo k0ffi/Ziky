@@ -1,0 +1,32 @@
+﻿<Properties StartupConfiguration="{C3E09C6B-C7FE-499C-A4A0-BAC161BCA089}|https">
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.ItemProperties.UserService PreferredExecutionTarget="/Applications/Google Chrome.app" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="AsyncDataServices/MessageBusClient.cs">
+    <Files>
+      <File FileName="Controllers/AuthenticationController.cs" />
+      <File FileName="DTO/RabbitMQ/UserPublishedDto.cs" />
+      <File FileName="AsyncDataServices/MessageBusClient.cs" Line="16" Column="26" />
+      <File FileName="AsyncDataServices/IMessageBusClient.cs" />
+      <File FileName="AsyncDataServices/MessageBusSubscriber.cs" />
+      <File FileName="Program.cs" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="UserService">
+            <Node name="UserService" selected="True">
+              <Node name="AsyncDataServices" expanded="True" />
+              <Node name="Controllers" expanded="True" />
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <Debugger.DebugSourceFolders />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+</Properties>

@@ -59,6 +59,9 @@ message GrpcMusiqueModel {
     string CoverId = 10;
     FileInfoGrpc Audio = 11;
     FileInfoGrpc Cover = 12;
+    string UserId = 13;
+    string Username = 14;
+    string Role = 15;
 }
 
 // Informations sur un fichier audio ou  le covert 

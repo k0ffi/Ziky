@@ -1,9 +1,10 @@
 
-using UserService.DTO.Identity;
+using UserService.DTO.RabbitMQ;
 namespace UserService.AsyncDataServices
 {
     public interface IMessageBusClient
     {
-        void PublishNewUsers(UserDTO userDto);
+        void PublishNewUsers(UserPublishedDto userDto);
+       // void PublishNewUserLogin( LoginResultDTO loginResultDto ) ;
     }
 }

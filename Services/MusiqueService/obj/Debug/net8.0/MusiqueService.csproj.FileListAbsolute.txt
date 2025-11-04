@@ -169,9 +169,6 @@
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.MvcApplicationPartsAssemblyInfo.cs
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.MvcApplicationPartsAssemblyInfo.cache
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.sourcelink.json
-/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.dll
-/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/refint/MusiqueService.dll
-/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.pdb
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/bin/Debug/net8.0/appsettings.Development.json
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/bin/Debug/net8.0/appsettings.json
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/bin/Debug/net8.0/appsettings.Production.json
@@ -322,5 +319,8 @@
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/staticwebassets.pack.json
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/scopedcss/bundle/MusiqueService.styles.css
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueS.E00CED66.Up2Date
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.dll
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/refint/MusiqueService.dll
+/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.pdb
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/MusiqueService.genruntimeconfig.cache
 /Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/Debug/net8.0/ref/MusiqueService.dll
