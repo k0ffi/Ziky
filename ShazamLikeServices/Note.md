@@ -3,7 +3,8 @@ npm install grpc-web google-protobuf
 npm install @react-navigation/native @react-navigation/native-stack
 npm install react-router-dom@latest
 npm install react-router
-
+npm install react-native log-android
+npm install react-native log-ios
 import { useLocation } from 'react-router'
 
 ATTENTION

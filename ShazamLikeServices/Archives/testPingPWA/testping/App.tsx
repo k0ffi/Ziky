@@ -4,7 +4,7 @@ import * as FileSystem from 'expo-file-system';
 import { Asset } from 'expo-asset';
 
 export default function App() {
-  const [server, setServer] = useState('http://192.168.1.101:5000'); // IP de ton host
+  const [server, setServer] = useState('http://192.168.37.129:5000'); // IP de ton host
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
 

@@ -12,6 +12,21 @@ const RecordButton = ({ hasPermission, onRecorded, sliceDuration = -1, minDurati
 
   const startRecording = async () => {
     recordingStartRef.current = Date.now();
+// --- Composant pour afficher la réponse ---
+const ResponseDisplay = ({ response }) => (
+  <View style={styles.result}>
+    <Text style={styles.subtitle}>Response:</Text>
+    {response ? (
+      response.error ? (
+        <Text style={styles.error}>{response.error}</Text>
+      ) : (
+        <Text selectable>{JSON.stringify(response, null, 2)}</Text>
+      )
+    ) : (
+      <Text style={{ opacity: 0.6 }}>Aucune réponse pour l'instant.</Text>
+    )}
+  </View>
+);
 
     // --- MOBILE ---
     if (Platform.OS !== 'web') {
@@ -38,17 +53,13 @@ const RecordButton = ({ hasPermission, onRecorded, sliceDuration = -1, minDurati
       // slice automatique
       if (sliceDuration > 0) {
         clearInterval(sliceTimerRef.current);
-        sliceTimerRef.current = setInterval(async () => {
-          if (recorderRef.current) {
-            const status = await recorderRef.current.getStatusAsync();
-            if (status.isRecording) {
-              await stopRecording(false);
-              startRecording();
-            }
+        sliceTimerRef.current = setInterval(() => {
+          if (recorderRef.current && recorderRef.current.state === 'recording') {
+            recorderRef.current.stop();
+            setTimeout(() => startRecording(), 300);
           }
         }, sliceDuration * 1000);
       }
-
       return;
     }
 
