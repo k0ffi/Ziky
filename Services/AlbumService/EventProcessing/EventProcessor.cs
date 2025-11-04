@@ -30,7 +30,7 @@ private readonly IMapper _mapper;
             case EventType.Musique_Deleted_To_Album:
                 RemoveMusicAsync(message);
                 break;
-            case EventType.Musique_Created_To_Album:
+            case EventType.Musique_Published_To_Album:
                 AddAlbumAsync(message);
                 break;
             default:
@@ -47,9 +47,9 @@ private readonly IMapper _mapper;
 
     switch (eventType.Event)
     {
-        case "Musique_Created_To_Album":
+        case "Musique_Published_To_Album":
             Console.WriteLine("--> Musique_Created_To_Album Event Detected");
-            return EventType.Musique_Created_To_Album;
+            return EventType.Musique_Published_To_Album;
 
         case "Musique_Deleted_To_Album":
             Console.WriteLine("--> Musique_Deleted_To_Album Event Detected");
@@ -197,7 +197,7 @@ private readonly IMapper _mapper;
 
 enum EventType
 {
-    Musique_Created_To_Album,
+    Musique_Published_To_Album,
     Musique_Deleted_To_Album,
     Undetermined
 }
