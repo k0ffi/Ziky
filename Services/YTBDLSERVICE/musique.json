@@ -396,112 +396,24 @@
     "Event": "Musique_Published"
   },
   {
-    "musicId": "0b6e89bc-c48e-4f75-93d0-b2382ea93e25",
-    "titre": "Asake \u0026 Tiakola - BADMAN GANGSTA",
-    "artiste": "ASAKE",
+    "musicId": "f3e6ef4b-53d7-4719-bad3-1c96a2eaaae6",
+    "titre": "Kaaris - Zoo",
+    "artiste": "Kaaris",
     "album": "\u003cnil\u003e",
     "genre": "\u003cnil\u003e",
-    "duree": 2.3833333333333333,
-    "dateSortie": "2025-07-24T00:00:00Z",
+    "duree": 5.45,
+    "dateSortie": "2013-01-25T00:00:00Z",
     "audio": {
-      "fileId": "f9e594b2-71fe-4f30-a66b-9b07e4e0f892",
+      "fileId": "1d95fbc0-003d-4261-b53f-05bd7516f32b",
       "type": "audio/mpeg",
-      "path": "storage/music/f9e594b2-71fe-4f30-a66b-9b07e4e0f892-f9e594b2-71fe-4f30-a66b-9b07e4e0f892.mp3",
-      "filename": "f9e594b2-71fe-4f30-a66b-9b07e4e0f892.mp3"
+      "path": "storage/music/1d95fbc0-003d-4261-b53f-05bd7516f32b-1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3",
+      "filename": "1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3"
     },
     "cover": {
-      "fileId": "d877336f-ca1f-4637-a99f-1f0d1111e844",
+      "fileId": "0468dc9a-63f9-4d27-8065-b084484433d5",
       "type": "image/jpeg",
-      "path": "storage/cover/d877336f-ca1f-4637-a99f-1f0d1111e844-d877336f-ca1f-4637-a99f-1f0d1111e844.jpg",
-      "filename": "d877336f-ca1f-4637-a99f-1f0d1111e844.jpg"
-    },
-    "Event": "Musique_Published"
-  },
-  {
-    "musicId": "1088c413-a8b7-48e8-bc2b-ecdffa7f1e9c",
-    "titre": "Omah Lay - Lo Lo (Official Video)",
-    "artiste": "Omah Lay",
-    "album": "\u003cnil\u003e",
-    "genre": "\u003cnil\u003e",
-    "duree": 2.8666666666666667,
-    "dateSortie": "2020-07-07T00:00:00Z",
-    "audio": {
-      "fileId": "2018f8ed-8805-4023-91fe-f58cf697d4c8",
-      "type": "audio/mpeg",
-      "path": "storage/music/2018f8ed-8805-4023-91fe-f58cf697d4c8-2018f8ed-8805-4023-91fe-f58cf697d4c8.mp3",
-      "filename": "2018f8ed-8805-4023-91fe-f58cf697d4c8.mp3"
-    },
-    "cover": {
-      "fileId": "db028273-b943-4245-8fcb-599ee6b96eb0",
-      "type": "image/jpeg",
-      "path": "storage/cover/db028273-b943-4245-8fcb-599ee6b96eb0-db028273-b943-4245-8fcb-599ee6b96eb0.jpg",
-      "filename": "db028273-b943-4245-8fcb-599ee6b96eb0.jpg"
-    },
-    "Event": "Musique_Published"
-  },
-  {
-    "musicId": "dda7212b-ae3d-44cc-b8b8-898daec9ae0d",
-    "titre": "La Fouine \u0026 Himra – Légendes (Clip Officiel)",
-    "artiste": "La Fouine",
-    "album": "\u003cnil\u003e",
-    "genre": "\u003cnil\u003e",
-    "duree": 3.15,
-    "dateSortie": "2025-09-25T00:00:00Z",
-    "audio": {
-      "fileId": "3ec3aa0f-5e1e-4919-b42b-ab3792a6f263",
-      "type": "audio/mpeg",
-      "path": "storage/music/3ec3aa0f-5e1e-4919-b42b-ab3792a6f263-3ec3aa0f-5e1e-4919-b42b-ab3792a6f263.mp3",
-      "filename": "3ec3aa0f-5e1e-4919-b42b-ab3792a6f263.mp3"
-    },
-    "cover": {
-      "fileId": "da12f1de-4296-4ce8-b264-8cb60db732a6",
-      "type": "image/jpeg",
-      "path": "storage/cover/da12f1de-4296-4ce8-b264-8cb60db732a6-da12f1de-4296-4ce8-b264-8cb60db732a6.jpg",
-      "filename": "da12f1de-4296-4ce8-b264-8cb60db732a6.jpg"
-    },
-    "Event": "Musique_Published"
-  },
-  {
-    "musicId": "9795e13d-cecc-4dea-8989-0be671f3183e",
-    "titre": "Burna Boy - City Boys [Official Music Video]",
-    "artiste": "Burna Boy",
-    "album": "\u003cnil\u003e",
-    "genre": "\u003cnil\u003e",
-    "duree": 2.566666666666667,
-    "dateSortie": "2023-09-22T00:00:00Z",
-    "audio": {
-      "fileId": "21b27d0c-1fae-4111-af20-76186e0c36e1",
-      "type": "audio/mpeg",
-      "path": "storage/music/21b27d0c-1fae-4111-af20-76186e0c36e1-21b27d0c-1fae-4111-af20-76186e0c36e1.mp3",
-      "filename": "21b27d0c-1fae-4111-af20-76186e0c36e1.mp3"
-    },
-    "cover": {
-      "fileId": "646c57c2-9889-41d1-aed8-046304f3f205",
-      "type": "image/jpeg",
-      "path": "storage/cover/646c57c2-9889-41d1-aed8-046304f3f205-646c57c2-9889-41d1-aed8-046304f3f205.jpg",
-      "filename": "646c57c2-9889-41d1-aed8-046304f3f205.jpg"
-    },
-    "Event": "Musique_Published"
-  },
-  {
-    "musicId": "9c40256e-b8fd-4551-9b34-5dc090673102",
-    "titre": "Tiakola - Meuda (Clip officiel)",
-    "artiste": "TIAKOLA",
-    "album": "\u003cnil\u003e",
-    "genre": "\u003cnil\u003e",
-    "duree": 2.5833333333333335,
-    "dateSortie": "2023-05-22T00:00:00Z",
-    "audio": {
-      "fileId": "003afad2-1b87-463e-abff-45ee674233de",
-      "type": "audio/mpeg",
-      "path": "storage/music/003afad2-1b87-463e-abff-45ee674233de-003afad2-1b87-463e-abff-45ee674233de.mp3",
-      "filename": "003afad2-1b87-463e-abff-45ee674233de.mp3"
-    },
-    "cover": {
-      "fileId": "d705d71c-d766-49ce-b009-e2d64cf8975a",
-      "type": "image/jpeg",
-      "path": "storage/cover/d705d71c-d766-49ce-b009-e2d64cf8975a-d705d71c-d766-49ce-b009-e2d64cf8975a.jpg",
-      "filename": "d705d71c-d766-49ce-b009-e2d64cf8975a.jpg"
+      "path": "storage/cover/0468dc9a-63f9-4d27-8065-b084484433d5-0468dc9a-63f9-4d27-8065-b084484433d5.jpg",
+      "filename": "0468dc9a-63f9-4d27-8065-b084484433d5.jpg"
     },
     "Event": "Musique_Published"
   }
