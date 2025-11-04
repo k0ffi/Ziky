@@ -121,11 +121,18 @@ namespace MusiqueService.EventProcessing
             Title = mus.Titre,
             Artist = mus.Artiste,
             Duration = $"{(int)mus.Duree}:{(int)((mus.Duree - (int)mus.Duree) * 60):D2}",
-            Cover = $"http://localhost:9000/{mus.Cover?.Path}" ?? "",
-            Src = $"http://localhost:8092/{mus.Audio?.Path}" ?? ""
+            Cover = $"http://localhost:9000/cover/{mus.Cover?.FileId}" ?? "",
+            Src = $"http://localhost:8092/audio/{mus.Audio?.FileId}" ?? ""
         })
-        .ToList();
+        .ToList() ;
 
+        Console.WriteLine("----> Musiques envoyées au front-end :");
+        foreach (var m in musiques)
+        {
+            Console.WriteLine($"- {m.Title} | {m.Artist} | {m.Duration}");
+            Console.WriteLine($"  Cover: {m.Cover}");
+            Console.WriteLine($"  Src:   {m.Src}");
+        }
     // Ici on appelle la fonction clé
     await _signalRService.NotifyFrontAsync(musiques);
 }

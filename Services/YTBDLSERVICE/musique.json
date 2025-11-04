@@ -306,5 +306,93 @@
       "filename": "e7eceaba-c8ab-4d39-818a-8408d22b7ca3.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "6d991a88-f688-48db-87d5-98c41570cecc",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "645dffef-de20-412f-8527-ac0694dc57ad",
+      "type": "audio/mpeg",
+      "path": "storage/music/645dffef-de20-412f-8527-ac0694dc57ad-645dffef-de20-412f-8527-ac0694dc57ad.mp3",
+      "filename": "645dffef-de20-412f-8527-ac0694dc57ad.mp3"
+    },
+    "cover": {
+      "fileId": "900db87c-84d2-4c49-b0a2-e0193b11fe7a",
+      "type": "image/jpeg",
+      "path": "storage/cover/900db87c-84d2-4c49-b0a2-e0193b11fe7a-900db87c-84d2-4c49-b0a2-e0193b11fe7a.jpg",
+      "filename": "900db87c-84d2-4c49-b0a2-e0193b11fe7a.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "e91e6a00-0a10-444e-bd9b-43c32d40f08e",
+    "titre": "Omah Lay - Understand (Official Music Video)",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.1166666666666667,
+    "dateSortie": "2021-07-29T00:00:00Z",
+    "audio": {
+      "fileId": "d32df551-9d05-49a8-ad43-50f52f767c39",
+      "type": "audio/mpeg",
+      "path": "storage/music/d32df551-9d05-49a8-ad43-50f52f767c39-d32df551-9d05-49a8-ad43-50f52f767c39.mp3",
+      "filename": "d32df551-9d05-49a8-ad43-50f52f767c39.mp3"
+    },
+    "cover": {
+      "fileId": "5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf",
+      "type": "image/jpeg",
+      "path": "storage/cover/5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf-5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf.jpg",
+      "filename": "5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "1893c4d0-5ef1-4743-b317-3d2f1461cda3",
+    "titre": "Davido - With You (Official Video) ft. Omah Lay",
+    "artiste": "Davido",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.3333333333333335,
+    "dateSortie": "2025-06-16T00:00:00Z",
+    "audio": {
+      "fileId": "3fc575f5-8b60-4499-b42d-05d8e94cd1fa",
+      "type": "audio/mpeg",
+      "path": "storage/music/3fc575f5-8b60-4499-b42d-05d8e94cd1fa-3fc575f5-8b60-4499-b42d-05d8e94cd1fa.mp3",
+      "filename": "3fc575f5-8b60-4499-b42d-05d8e94cd1fa.mp3"
+    },
+    "cover": {
+      "fileId": "8194dd27-369b-4484-bbcc-0d8d6697ed1a",
+      "type": "image/jpeg",
+      "path": "storage/cover/8194dd27-369b-4484-bbcc-0d8d6697ed1a-8194dd27-369b-4484-bbcc-0d8d6697ed1a.jpg",
+      "filename": "8194dd27-369b-4484-bbcc-0d8d6697ed1a.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "ff7d0482-5264-47a0-93b6-1f6d19b12251",
+    "titre": "Davido - With You (Official Video) ft. Omah Lay",
+    "artiste": "Davido",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.3333333333333335,
+    "dateSortie": "2025-06-16T00:00:00Z",
+    "audio": {
+      "fileId": "9a5ea422-c3ea-48d0-a07d-7088196c8cf1",
+      "type": "audio/mpeg",
+      "path": "storage/music/9a5ea422-c3ea-48d0-a07d-7088196c8cf1-9a5ea422-c3ea-48d0-a07d-7088196c8cf1.mp3",
+      "filename": "9a5ea422-c3ea-48d0-a07d-7088196c8cf1.mp3"
+    },
+    "cover": {
+      "fileId": "e25d1f1a-7a07-4ed5-b499-9d95269deceb",
+      "type": "image/jpeg",
+      "path": "storage/cover/e25d1f1a-7a07-4ed5-b499-9d95269deceb-e25d1f1a-7a07-4ed5-b499-9d95269deceb.jpg",
+      "filename": "e25d1f1a-7a07-4ed5-b499-9d95269deceb.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]
