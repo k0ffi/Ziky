@@ -12,16 +12,27 @@ export function startSignalR(onTracksReceived: (tracks: Track[]) => void) {
         .build();
 
     connection.start()
-        .then(() => {
+        .then(async () => {
             console.log("SignalR connecté");
 
+            // 1. Ecoute des mises à jour live
             connection!.on("UpdateMusiqueList", (tracks: Track[]) => {
-                console.log("Playlist reçue via SignalR:", tracks);
+                console.log("🎵 Update via SignalR:", tracks);
                 onTracksReceived(tracks);
             });
+
+            // 2. Appel de la méthode backend pour tout récupérer au départ
+            try {
+                const initialTracks = await connection!.invoke<Track[]>("GetAllMusiquesSignalR");
+                console.log("Playlist initiale via SignalR:", initialTracks);
+                onTracksReceived(initialTracks);
+            } catch (err) {
+                console.error("Erreur GetAllMusiquesSignalR:", err);
+            }
         })
-        .catch(err => console.error(" Erreur SignalR:", err));
+        .catch(err => console.error("Erreur SignalR:", err));
 }
+
 
 export function stopSignalR() {
     if (connection) {
