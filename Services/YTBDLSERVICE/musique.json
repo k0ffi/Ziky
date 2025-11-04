@@ -394,5 +394,27 @@
       "filename": "e25d1f1a-7a07-4ed5-b499-9d95269deceb.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "f3e6ef4b-53d7-4719-bad3-1c96a2eaaae6",
+    "titre": "Kaaris - Zoo",
+    "artiste": "Kaaris",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.45,
+    "dateSortie": "2013-01-25T00:00:00Z",
+    "audio": {
+      "fileId": "1d95fbc0-003d-4261-b53f-05bd7516f32b",
+      "type": "audio/mpeg",
+      "path": "storage/music/1d95fbc0-003d-4261-b53f-05bd7516f32b-1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3",
+      "filename": "1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3"
+    },
+    "cover": {
+      "fileId": "0468dc9a-63f9-4d27-8065-b084484433d5",
+      "type": "image/jpeg",
+      "path": "storage/cover/0468dc9a-63f9-4d27-8065-b084484433d5-0468dc9a-63f9-4d27-8065-b084484433d5.jpg",
+      "filename": "0468dc9a-63f9-4d27-8065-b084484433d5.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]
