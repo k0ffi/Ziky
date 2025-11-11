@@ -19,6 +19,7 @@ Console.WriteLine("--------------------------") ;
 
 var builder = WebApplication.CreateBuilder(args);
 
+/*
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFront", policy =>
@@ -29,13 +30,14 @@ builder.Services.AddCors(options =>
               .AllowCredentials();
     });
 });
+*/
 
 
-builder.Services.AddSignalR();
+//builder.Services.AddSignalR();
 // Add services for controllers
 builder.Services.AddControllers();
-//builder.Services.AddGrpc(); 
-//builder.Services.AddGrpcReflection();
+builder.Services.AddGrpc(); 
+builder.Services.AddGrpcReflection();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -67,7 +69,7 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); // EventProcessor OK
 builder.Services.AddHttpClient<IAlbumDataClient, HttpAlbumDataClient>();
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
-builder.Services.AddSingleton<SignalRService>();
+//builder.Services.AddSingleton<SignalRService>();
 
 
 
@@ -88,11 +90,11 @@ else
 // app.UseHttpsRedirection(); 
 
 app.MapControllers();
-//app.MapGrpcService<GrpcMusiqueService>()  ; 
-//app.MapGrpcReflectionService();
-//app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
-app.UseCors("AllowFront");
+app.MapGrpcService<GrpcMusiqueService>()  ; 
+app.MapGrpcReflectionService();
+app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
+//app.UseCors("AllowFront");
 
-app.MapHub<MusiqueHub>("/musiqueHub");
+//app.MapHub<MusiqueHub>("/musiqueHub");
 app.Run();
 

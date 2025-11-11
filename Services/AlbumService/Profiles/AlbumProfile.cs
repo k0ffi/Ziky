@@ -20,6 +20,7 @@ namespace AlbumService.Profiles
 
              CreateMap<AlbumModel, GrpcAlbumModel>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id.ToString()))
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserId ?? string.Empty))
                 .ForMember(dest => dest.Titre, opt => opt.MapFrom(src => src.Titre))
                 .ForMember(dest => dest.Artiste, opt => opt.MapFrom(src => src.Artiste))
                 .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre))
@@ -28,6 +29,7 @@ namespace AlbumService.Profiles
 
             CreateMap<GrpcAlbumModel, AlbumModel>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.Parse(src.Id)))
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserId))
                 .ForMember(dest => dest.Titre, opt => opt.MapFrom(src => src.Titre))
                 .ForMember(dest => dest.Artiste, opt => opt.MapFrom(src => src.Artiste))
                 .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre))

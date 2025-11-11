@@ -27,11 +27,26 @@ namespace AlbumService.SyncDataServices.Grpc{
 
 
 
-            //Récupérer tous les albums 
-        public override async Task< AlbumResponse> GetAllAlbums(GetAllAlbumsRequest request, ServerCallContext context)
+        //Récupérer tous les albums 
+        public override async Task<AlbumResponse> GetAllAlbums(GetAllAlbumsRequest request, ServerCallContext context)
         {
             var response = new AlbumResponse();
             var albums = await _albumsService.GetAsync();
+
+            foreach (var album in albums)
+            {
+                response.Albums.Add(_mapper.Map<GrpcAlbumModel>(album));
+            }
+
+            return response;
+        }
+        
+        // Récupérer tous les albums par UserId
+
+        public override async Task<AlbumResponse> GetAllAlbumsByUserId(GetAllAlbumsByUserIdRequest request, ServerCallContext context)
+        {
+            var response = new AlbumResponse();
+            var albums = await _albumsService.GetAlbumsByUserIdAsync(request.UserId);
 
             foreach (var album in albums)
             {

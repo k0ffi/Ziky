@@ -77,18 +77,6 @@ namespace UserService.Controllers
                 return BadRequest(e.Message);
             }
 
-            // envois vers le server rabbitMq pour les services Musique et Album 
-                //   Publication dans RabbitMQ
-                 UserPublishedDto  userPublishedDto = new UserPublishedDto
-                {
-                    Id = user.Id,
-                    Username = user.UserName!,
-                    Email = user.Email!,
-                    Event = "User_Published"
-                };
-
-                _messageBusClient.PublishNewUser(userPublishedDto);
-
                 return Ok("User created successfully and published to RabbitMQ!");
 
 

@@ -31,6 +31,7 @@ namespace AlbumService.Data
                     new AlbumModel
                     {
                         Titre = "Album1",
+                        UserId = "user123",
                         Artiste = "Artiste1",
                         DateSortie = DateTime.Now,
                         Genre = "Genre1",
@@ -43,6 +44,7 @@ namespace AlbumService.Data
                     new AlbumModel
                     {
                         Titre = "Album2",
+                        UserId = "user456",
                         Artiste = "Artiste2",
                         DateSortie = DateTime.Now,
                         Genre = "Genre2",

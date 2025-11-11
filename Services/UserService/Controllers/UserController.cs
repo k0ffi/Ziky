@@ -70,7 +70,7 @@ namespace UserService.Controllers
             await _context.UserRoles.AddAsync(userRole);
             await _context.SaveChangesAsync();
 
-                       // envois vers le server rabbitMq pour les services Musique et Album 
+                // envois vers le server rabbitMq pour les services Musique et Album 
                 //   Publication dans RabbitMQ
                  UserPublishedDto  userPublishedDto = new UserPublishedDto
                  {

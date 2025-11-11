@@ -16,19 +16,19 @@ namespace MusiqueService.EventProcessing
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly IMapper _mapper;
         private readonly IMessageBusClient _messageBusClient;
-        private readonly SignalRService _signalRService;
+        //private readonly SignalRService _signalRService;
      
 
 
 
             public EventProcessor(IServiceScopeFactory scopeFactory,
              IMapper mapper,
-             IMessageBusClient messageBusClient,
-             SignalRService signalRService
+             IMessageBusClient messageBusClient//,
+             //SignalRService signalRService
              )
             {
 
-                _signalRService = signalRService;
+                //_signalRService = signalRService;
                 _scopeFactory = scopeFactory;
                 _mapper = mapper;
                 _messageBusClient =  messageBusClient ;  
@@ -42,7 +42,7 @@ namespace MusiqueService.EventProcessing
                 {
                     case EventType.MusiquePublished:
                         AddMusique(message);
-                        await NotifyFrontEnd(); 
+                       // await NotifyFrontEnd(); 
                         break;
                     case EventType.Album_Deleted_To_Musique:
                         RemoveMusiquesFromAlbum(message);
@@ -140,7 +140,7 @@ namespace MusiqueService.EventProcessing
                 }
             }
         }
-  private async Task NotifyFrontEnd()
+ /* private async Task NotifyFrontEnd()
 {
     using var scope = _scopeFactory.CreateScope();
     var repo = scope.ServiceProvider.GetRequiredService<IMusiqueRepo>();
@@ -148,7 +148,7 @@ namespace MusiqueService.EventProcessing
     var musiques = repo.GetAllMusique()
         .Select(mus => new MusiqueFrontDto
         {
-            Id = mus.MusicId.ToString(),
+            UserId = mus.MusicId.ToString(),
             Title = mus.Titre,
             Artist = mus.Artiste,
             Duration = $"{(int)mus.Duree}:{(int)((mus.Duree - (int)mus.Duree) * 60):D2}",
@@ -167,7 +167,7 @@ namespace MusiqueService.EventProcessing
     // Ici on appelle la fonction clé
     await _signalRService.NotifyFrontAsync(musiques);
 }
-
+*/
 
     public void RemoveMusiquesFromAlbum(string message)
         {
@@ -208,16 +208,16 @@ namespace MusiqueService.EventProcessing
     public  void SendToAlbumService( MusiquePublishedDto musiquePublishedDto)
     {
         try
-    {
-        
-        musiquePublishedDto.Event = "Musique_Published_To_Album";
-        _messageBusClient.PublishNewMusique(musiquePublishedDto);
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
-    } 
-        
+            {
+                
+                musiquePublishedDto.Event = "Musique_Published_To_Album";
+                _messageBusClient.PublishNewMusique(musiquePublishedDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
+            } 
+                
     }
         enum EventType
         {

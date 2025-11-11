@@ -62,6 +62,10 @@ namespace MusiqueService {
     static readonly grpc::Marshaller<global::MusiqueService.ActionResponse> __Marshaller_ActionResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::MusiqueService.ActionResponse.Parser));
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::MusiqueService.DeleteMusiqueResquest> __Marshaller_DeleteMusiqueResquest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::MusiqueService.DeleteMusiqueResquest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::MusiqueService.GetAllMusiquesByUserIdRequest> __Marshaller_GetAllMusiquesByUserIdRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::MusiqueService.GetAllMusiquesByUserIdRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::MusiqueService.DeleteAllMusiquesByUserIdRequest> __Marshaller_DeleteAllMusiquesByUserIdRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::MusiqueService.DeleteAllMusiquesByUserIdRequest.Parser));
 
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Method<global::MusiqueService.GetAllMusiquesRequest, global::MusiqueService.MusiqueResponse> __Method_GetAllMusiques = new grpc::Method<global::MusiqueService.GetAllMusiquesRequest, global::MusiqueService.MusiqueResponse>(
@@ -93,6 +97,22 @@ namespace MusiqueService {
         __ServiceName,
         "DeleteMusique",
         __Marshaller_DeleteMusiqueResquest,
+        __Marshaller_ActionResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::MusiqueService.GetAllMusiquesByUserIdRequest, global::MusiqueService.MusiqueResponse> __Method_GetAllMusiquesByUserId = new grpc::Method<global::MusiqueService.GetAllMusiquesByUserIdRequest, global::MusiqueService.MusiqueResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "GetAllMusiquesByUserId",
+        __Marshaller_GetAllMusiquesByUserIdRequest,
+        __Marshaller_MusiqueResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::MusiqueService.DeleteAllMusiquesByUserIdRequest, global::MusiqueService.ActionResponse> __Method_DeleteAllMusiquesByUserId = new grpc::Method<global::MusiqueService.DeleteAllMusiquesByUserIdRequest, global::MusiqueService.ActionResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "DeleteAllMusiquesByUserId",
+        __Marshaller_DeleteAllMusiquesByUserIdRequest,
         __Marshaller_ActionResponse);
 
     /// <summary>Service descriptor</summary>
@@ -141,6 +161,18 @@ namespace MusiqueService {
         throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
       }
 
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::MusiqueService.MusiqueResponse> GetAllMusiquesByUserId(global::MusiqueService.GetAllMusiquesByUserIdRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::MusiqueService.ActionResponse> DeleteAllMusiquesByUserId(global::MusiqueService.DeleteAllMusiquesByUserIdRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
     }
 
     /// <summary>Creates service definition that can be registered with a server</summary>
@@ -152,7 +184,9 @@ namespace MusiqueService {
           .AddMethod(__Method_GetAllMusiques, serviceImpl.GetAllMusiques)
           .AddMethod(__Method_GetMusiqueById, serviceImpl.GetMusiqueById)
           .AddMethod(__Method_CreateMusique, serviceImpl.CreateMusique)
-          .AddMethod(__Method_DeleteMusique, serviceImpl.DeleteMusique).Build();
+          .AddMethod(__Method_DeleteMusique, serviceImpl.DeleteMusique)
+          .AddMethod(__Method_GetAllMusiquesByUserId, serviceImpl.GetAllMusiquesByUserId)
+          .AddMethod(__Method_DeleteAllMusiquesByUserId, serviceImpl.DeleteAllMusiquesByUserId).Build();
     }
 
     /// <summary>Register service method with a service binder with or without implementation. Useful when customizing the service binding logic.
@@ -166,6 +200,8 @@ namespace MusiqueService {
       serviceBinder.AddMethod(__Method_GetMusiqueById, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MusiqueService.GetMusiqueByIdRequest, global::MusiqueService.GrpcMusiqueModel>(serviceImpl.GetMusiqueById));
       serviceBinder.AddMethod(__Method_CreateMusique, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MusiqueService.CreateMusiqueResquest, global::MusiqueService.ActionResponse>(serviceImpl.CreateMusique));
       serviceBinder.AddMethod(__Method_DeleteMusique, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MusiqueService.DeleteMusiqueResquest, global::MusiqueService.ActionResponse>(serviceImpl.DeleteMusique));
+      serviceBinder.AddMethod(__Method_GetAllMusiquesByUserId, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MusiqueService.GetAllMusiquesByUserIdRequest, global::MusiqueService.MusiqueResponse>(serviceImpl.GetAllMusiquesByUserId));
+      serviceBinder.AddMethod(__Method_DeleteAllMusiquesByUserId, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MusiqueService.DeleteAllMusiquesByUserIdRequest, global::MusiqueService.ActionResponse>(serviceImpl.DeleteAllMusiquesByUserId));
     }
 
   }

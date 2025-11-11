@@ -5,6 +5,7 @@ using MusiqueService.Hubs;
 namespace MusiqueService.AsyncDataServices
 {
 
+/*
     public class SignalRService
     {
         private readonly IHubContext<MusiqueHub> _hubContext;
@@ -19,7 +20,7 @@ namespace MusiqueService.AsyncDataServices
         {
             // Envoie à tous les clients connectés
             await _hubContext.Clients.All.SendAsync("UpdateMusiqueList", musiques);
-            Console.WriteLine("-------> [Front Notifié] Liste des musiques envoyées") ;  
+            Console.WriteLine("-------> [Front Notifié] Liste des musiques envoyées");
         }
-    }
+    }*/
 }

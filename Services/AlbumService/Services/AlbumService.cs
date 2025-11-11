@@ -25,9 +25,11 @@ namespace AlbumService.Services
     public async Task<List<AlbumModel>> GetAsync() =>
         await _AlbumsCollection.Find(_ => true).ToListAsync();
 
-    public async Task<AlbumModel?> GetAsync(Guid id) =>
-        await _AlbumsCollection.Find(x => x.Id == id).FirstOrDefaultAsync();
+        public async Task<AlbumModel?> GetAsync(Guid id) =>
+            await _AlbumsCollection.Find(x => x.Id == id).FirstOrDefaultAsync();
 
+    public async Task<List<AlbumModel>> GetAlbumsByUserIdAsync(string userId) =>
+        await _AlbumsCollection.Find(x => x.UserId == userId).ToListAsync();
     public async Task CreateAsync(AlbumModel newAlbum) =>
         await _AlbumsCollection.InsertOneAsync(newAlbum);
 

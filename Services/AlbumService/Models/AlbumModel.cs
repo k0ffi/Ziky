@@ -8,8 +8,10 @@ namespace AlbumService.Models
     {
         [BsonId]
         [BsonRepresentation(BsonType.String)] 
-    public Guid Id { get; set; } = Guid.NewGuid() ; 
+    public Guid Id { get; set; } = Guid.NewGuid() ;
         [Required]  
+    public string UserId { get; set; }  
+        [Required]
     public string Titre { get; set; }
         [Required]
     public string Artiste { get; set; }

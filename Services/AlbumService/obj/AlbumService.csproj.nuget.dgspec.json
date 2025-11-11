@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj": {}
+    "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj": {}
   },
   "projects": {
-    "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj": {
+    "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj",
+        "projectUniqueName": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj",
         "projectName": "AlbumService",
-        "projectPath": "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj",
-        "packagesPath": "/Users/youssef/.nuget/packages/",
-        "outputPath": "/Users/youssef/Documents/Ripostify/Services/AlbumService/obj/",
+        "projectPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/AlbumService/AlbumService.csproj",
+        "packagesPath": "/Users/mario/.nuget/packages/",
+        "outputPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/AlbumService/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/youssef/.nuget/NuGet/NuGet.Config"
+          "/Users/mario/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

@@ -13,7 +13,11 @@ service GrpcMusique {
 
     rpc CreateMusique (CreateMusiqueResquest ) returns (ActionResponse ) ;  
 
-    rpc DeleteMusique (DeleteMusiqueResquest) returns (ActionResponse) ;  
+    rpc DeleteMusique (DeleteMusiqueResquest) returns (ActionResponse) ; 
+    
+    rpc GetAllMusiquesByUserId (GetAllMusiquesByUserIdRequest) returns (MusiqueResponse);
+
+    rpc DeleteAllMusiquesByUserId (DeleteAllMusiquesByUserIdRequest) returns (ActionResponse) ;
 }
 
 // --- Messages ---
@@ -21,6 +25,10 @@ service GrpcMusique {
 // Requête pour toutes les musiques
 message GetAllMusiquesRequest {}
 
+// Request pour une musique spécifique via son ID
+message GetAllMusiquesByUserIdRequest {
+    string UserId = 1; 
+}
 // Requête pour une musique spécifique
 message GetMusiqueByIdRequest {
     string musicId = 1; 
@@ -34,10 +42,14 @@ message CreateMusiqueResquest {
 // Requête pour supprimer une musique 
 
 message DeleteMusiqueResquest {
-    string MusiqueId = 1   ; 
+    string MusicId = 1   ; 
 }
 
-
+// Requête pour supprimer les musiques d'un utilisateur
+message DeleteAllMusiquesByUserIdRequest {
+    string UserId = 1; 
+    string musicId = 2;
+}
 // Message de réponse générique pour les actions (create/delete/update)
 message ActionResponse {
     bool Success = 1;

@@ -3,6 +3,7 @@ option csharp_namespace = "AlbumService";
 
 service GrpcAlbum {
     rpc GetAllAlbums (GetAllAlbumsRequest) returns (AlbumResponse);
+    rpc GetAllAlbumsByUserId (GetAllAlbumsByUserIdRequest) returns (AlbumResponse);
     rpc GetAlbumById (GetAlbumByIdRequest) returns (GrpcAlbumModel);
     rpc CreateAlbum (CreateAlbumRequest) returns (ActionResponse);
     rpc DeleteAlbum (DeleteAlbumByIdRequest) returns (ActionResponse);
@@ -11,6 +12,10 @@ service GrpcAlbum {
 // Messages
 
 message GetAllAlbumsRequest {}
+
+message GetAllAlbumsByUserIdRequest{
+    string UserId = 1;
+}
 
 message GetAlbumByIdRequest {
     string albumId = 1;
@@ -26,6 +31,7 @@ message DeleteAlbumByIdRequest {
 
 message GrpcAlbumModel {
     string Id = 1;
+    string UserId = 7;
     string Titre = 2;
     string Artiste = 3;
     string Genre = 4;

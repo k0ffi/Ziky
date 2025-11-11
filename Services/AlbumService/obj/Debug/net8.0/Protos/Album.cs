@@ -24,29 +24,33 @@ namespace AlbumService {
     static AlbumReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChJQcm90b3MvQWxidW0ucHJvdG8iFQoTR2V0QWxsQWxidW1zUmVxdWVzdCIm",
-            "ChNHZXRBbGJ1bUJ5SWRSZXF1ZXN0Eg8KB2FsYnVtSWQYASABKAkiNAoSQ3Jl",
-            "YXRlQWxidW1SZXF1ZXN0Eh4KBUFsYnVtGAEgASgLMg8uR3JwY0FsYnVtTW9k",
-            "ZWwiKQoWRGVsZXRlQWxidW1CeUlkUmVxdWVzdBIPCgdBbGJ1bUlkGAEgASgJ",
-            "InMKDkdycGNBbGJ1bU1vZGVsEgoKAklkGAEgASgJEg0KBVRpdHJlGAIgASgJ",
-            "Eg8KB0FydGlzdGUYAyABKAkSDQoFR2VucmUYBCABKAkSEgoKRGF0ZVNvcnRp",
-            "ZRgFIAEoCRISCgpNdXNpcXVlSWRzGAYgAygJIjAKDUFsYnVtUmVzcG9uc2US",
-            "HwoGQWxidW1zGAEgAygLMg8uR3JwY0FsYnVtTW9kZWwiMgoOQWN0aW9uUmVz",
-            "cG9uc2USDwoHU3VjY2VzcxgBIAEoCBIPCgdNZXNzYWdlGAIgASgJMuYBCglH",
-            "cnBjQWxidW0SNAoMR2V0QWxsQWxidW1zEhQuR2V0QWxsQWxidW1zUmVxdWVz",
-            "dBoOLkFsYnVtUmVzcG9uc2USNQoMR2V0QWxidW1CeUlkEhQuR2V0QWxidW1C",
-            "eUlkUmVxdWVzdBoPLkdycGNBbGJ1bU1vZGVsEjMKC0NyZWF0ZUFsYnVtEhMu",
-            "Q3JlYXRlQWxidW1SZXF1ZXN0Gg8uQWN0aW9uUmVzcG9uc2USNwoLRGVsZXRl",
-            "QWxidW0SFy5EZWxldGVBbGJ1bUJ5SWRSZXF1ZXN0Gg8uQWN0aW9uUmVzcG9u",
-            "c2VCD6oCDEFsYnVtU2VydmljZWIGcHJvdG8z"));
+            "ChJQcm90b3MvQWxidW0ucHJvdG8iFQoTR2V0QWxsQWxidW1zUmVxdWVzdCIt",
+            "ChtHZXRBbGxBbGJ1bXNCeVVzZXJJZFJlcXVlc3QSDgoGVXNlcklkGAEgASgJ",
+            "IiYKE0dldEFsYnVtQnlJZFJlcXVlc3QSDwoHYWxidW1JZBgBIAEoCSI0ChJD",
+            "cmVhdGVBbGJ1bVJlcXVlc3QSHgoFQWxidW0YASABKAsyDy5HcnBjQWxidW1N",
+            "b2RlbCIpChZEZWxldGVBbGJ1bUJ5SWRSZXF1ZXN0Eg8KB0FsYnVtSWQYASAB",
+            "KAkigwEKDkdycGNBbGJ1bU1vZGVsEgoKAklkGAEgASgJEg4KBlVzZXJJZBgH",
+            "IAEoCRINCgVUaXRyZRgCIAEoCRIPCgdBcnRpc3RlGAMgASgJEg0KBUdlbnJl",
+            "GAQgASgJEhIKCkRhdGVTb3J0aWUYBSABKAkSEgoKTXVzaXF1ZUlkcxgGIAMo",
+            "CSIwCg1BbGJ1bVJlc3BvbnNlEh8KBkFsYnVtcxgBIAMoCzIPLkdycGNBbGJ1",
+            "bU1vZGVsIjIKDkFjdGlvblJlc3BvbnNlEg8KB1N1Y2Nlc3MYASABKAgSDwoH",
+            "TWVzc2FnZRgCIAEoCTKsAgoJR3JwY0FsYnVtEjQKDEdldEFsbEFsYnVtcxIU",
+            "LkdldEFsbEFsYnVtc1JlcXVlc3QaDi5BbGJ1bVJlc3BvbnNlEkQKFEdldEFs",
+            "bEFsYnVtc0J5VXNlcklkEhwuR2V0QWxsQWxidW1zQnlVc2VySWRSZXF1ZXN0",
+            "Gg4uQWxidW1SZXNwb25zZRI1CgxHZXRBbGJ1bUJ5SWQSFC5HZXRBbGJ1bUJ5",
+            "SWRSZXF1ZXN0Gg8uR3JwY0FsYnVtTW9kZWwSMwoLQ3JlYXRlQWxidW0SEy5D",
+            "cmVhdGVBbGJ1bVJlcXVlc3QaDy5BY3Rpb25SZXNwb25zZRI3CgtEZWxldGVB",
+            "bGJ1bRIXLkRlbGV0ZUFsYnVtQnlJZFJlcXVlc3QaDy5BY3Rpb25SZXNwb25z",
+            "ZUIPqgIMQWxidW1TZXJ2aWNlYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.GetAllAlbumsRequest), global::AlbumService.GetAllAlbumsRequest.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.GetAllAlbumsByUserIdRequest), global::AlbumService.GetAllAlbumsByUserIdRequest.Parser, new[]{ "UserId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.GetAlbumByIdRequest), global::AlbumService.GetAlbumByIdRequest.Parser, new[]{ "AlbumId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.CreateAlbumRequest), global::AlbumService.CreateAlbumRequest.Parser, new[]{ "Album" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.DeleteAlbumByIdRequest), global::AlbumService.DeleteAlbumByIdRequest.Parser, new[]{ "AlbumId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.GrpcAlbumModel), global::AlbumService.GrpcAlbumModel.Parser, new[]{ "Id", "Titre", "Artiste", "Genre", "DateSortie", "MusiqueIds" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.GrpcAlbumModel), global::AlbumService.GrpcAlbumModel.Parser, new[]{ "Id", "UserId", "Titre", "Artiste", "Genre", "DateSortie", "MusiqueIds" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.AlbumResponse), global::AlbumService.AlbumResponse.Parser, new[]{ "Albums" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::AlbumService.ActionResponse), global::AlbumService.ActionResponse.Parser, new[]{ "Success", "Message" }, null, null, null, null)
           }));
@@ -217,6 +221,204 @@ namespace AlbumService {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class GetAllAlbumsByUserIdRequest : pb::IMessage<GetAllAlbumsByUserIdRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<GetAllAlbumsByUserIdRequest> _parser = new pb::MessageParser<GetAllAlbumsByUserIdRequest>(() => new GetAllAlbumsByUserIdRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<GetAllAlbumsByUserIdRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public GetAllAlbumsByUserIdRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public GetAllAlbumsByUserIdRequest(GetAllAlbumsByUserIdRequest other) : this() {
+      userId_ = other.userId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public GetAllAlbumsByUserIdRequest Clone() {
+      return new GetAllAlbumsByUserIdRequest(this);
+    }
+
+    /// <summary>Field number for the "UserId" field.</summary>
+    public const int UserIdFieldNumber = 1;
+    private string userId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string UserId {
+      get { return userId_; }
+      set {
+        userId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as GetAllAlbumsByUserIdRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(GetAllAlbumsByUserIdRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (UserId != other.UserId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (UserId.Length != 0) hash ^= UserId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (UserId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(UserId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (UserId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(UserId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (UserId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(UserId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(GetAllAlbumsByUserIdRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.UserId.Length != 0) {
+        UserId = other.UserId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            UserId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            UserId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GetAlbumByIdRequest : pb::IMessage<GetAlbumByIdRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -231,7 +433,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[1]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -429,7 +631,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[2]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -636,7 +838,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[3]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -834,7 +1036,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[4]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[5]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -855,6 +1057,7 @@ namespace AlbumService {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public GrpcAlbumModel(GrpcAlbumModel other) : this() {
       id_ = other.id_;
+      userId_ = other.userId_;
       titre_ = other.titre_;
       artiste_ = other.artiste_;
       genre_ = other.genre_;
@@ -878,6 +1081,18 @@ namespace AlbumService {
       get { return id_; }
       set {
         id_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "UserId" field.</summary>
+    public const int UserIdFieldNumber = 7;
+    private string userId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string UserId {
+      get { return userId_; }
+      set {
+        userId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
@@ -956,6 +1171,7 @@ namespace AlbumService {
         return true;
       }
       if (Id != other.Id) return false;
+      if (UserId != other.UserId) return false;
       if (Titre != other.Titre) return false;
       if (Artiste != other.Artiste) return false;
       if (Genre != other.Genre) return false;
@@ -969,6 +1185,7 @@ namespace AlbumService {
     public override int GetHashCode() {
       int hash = 1;
       if (Id.Length != 0) hash ^= Id.GetHashCode();
+      if (UserId.Length != 0) hash ^= UserId.GetHashCode();
       if (Titre.Length != 0) hash ^= Titre.GetHashCode();
       if (Artiste.Length != 0) hash ^= Artiste.GetHashCode();
       if (Genre.Length != 0) hash ^= Genre.GetHashCode();
@@ -1013,6 +1230,10 @@ namespace AlbumService {
         output.WriteString(DateSortie);
       }
       musiqueIds_.WriteTo(output, _repeated_musiqueIds_codec);
+      if (UserId.Length != 0) {
+        output.WriteRawTag(58);
+        output.WriteString(UserId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1044,6 +1265,10 @@ namespace AlbumService {
         output.WriteString(DateSortie);
       }
       musiqueIds_.WriteTo(ref output, _repeated_musiqueIds_codec);
+      if (UserId.Length != 0) {
+        output.WriteRawTag(58);
+        output.WriteString(UserId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1056,6 +1281,9 @@ namespace AlbumService {
       int size = 0;
       if (Id.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Id);
+      }
+      if (UserId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(UserId);
       }
       if (Titre.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Titre);
@@ -1084,6 +1312,9 @@ namespace AlbumService {
       }
       if (other.Id.Length != 0) {
         Id = other.Id;
+      }
+      if (other.UserId.Length != 0) {
+        UserId = other.UserId;
       }
       if (other.Titre.Length != 0) {
         Titre = other.Titre;
@@ -1141,6 +1372,10 @@ namespace AlbumService {
             musiqueIds_.AddEntriesFrom(input, _repeated_musiqueIds_codec);
             break;
           }
+          case 58: {
+            UserId = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -1184,6 +1419,10 @@ namespace AlbumService {
             musiqueIds_.AddEntriesFrom(ref input, _repeated_musiqueIds_codec);
             break;
           }
+          case 58: {
+            UserId = input.ReadString();
+            break;
+          }
         }
       }
     }
@@ -1206,7 +1445,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[5]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1393,7 +1632,7 @@ namespace AlbumService {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[6]; }
+      get { return global::AlbumService.AlbumReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

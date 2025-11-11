@@ -1,9 +1,9 @@
+/*
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using RabbitMQ.Client;
-using RabbitMQ.Client.Events;
 using System.Text;
 using System.Text.Json;
-using UserService.DTO.RabbitMQ;
+using UserService.Dtos;
 
 
 namespace UserService.AsyncDataServices
@@ -46,7 +46,7 @@ namespace UserService.AsyncDataServices
             Console.WriteLine("--> RabbitMQ Connection Shutdown");
         }
 
-        public void PublishNewUsers(UserPublishedDto userDto)
+        public void PublishNewUsers(UserDTO userDto)
         {
             var message = JsonSerializer.Serialize(userDto);
 
@@ -60,20 +60,6 @@ namespace UserService.AsyncDataServices
                 Console.WriteLine("--> RabbitMQ Connection Closed, not sending");
             }
 
-        }
-        void PublishNewUserLogin( LoginResultDTO loginResultDto )
-        {
-            var message = JsonSerializer.Serialize(loginResultDto);
-
-            if (_connection.IsOpen)
-            {
-                Console.WriteLine("--> RabbitMQ Connection Open, sending message...");
-                SendMessage(message);
-            }
-            else
-            {
-                Console.WriteLine("--> RabbitMQ Connection Closed, not sending");
-            }
         }
 
         private void SendMessage(string message)
@@ -98,3 +84,4 @@ namespace UserService.AsyncDataServices
         }
     }
 }
+*/

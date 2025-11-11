@@ -50,6 +50,8 @@ namespace AlbumService {
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::AlbumService.AlbumResponse> __Marshaller_AlbumResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::AlbumService.AlbumResponse.Parser));
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::AlbumService.GetAllAlbumsByUserIdRequest> __Marshaller_GetAllAlbumsByUserIdRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::AlbumService.GetAllAlbumsByUserIdRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::AlbumService.GetAlbumByIdRequest> __Marshaller_GetAlbumByIdRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::AlbumService.GetAlbumByIdRequest.Parser));
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::AlbumService.GrpcAlbumModel> __Marshaller_GrpcAlbumModel = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::AlbumService.GrpcAlbumModel.Parser));
@@ -66,6 +68,14 @@ namespace AlbumService {
         __ServiceName,
         "GetAllAlbums",
         __Marshaller_GetAllAlbumsRequest,
+        __Marshaller_AlbumResponse);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::AlbumService.GetAllAlbumsByUserIdRequest, global::AlbumService.AlbumResponse> __Method_GetAllAlbumsByUserId = new grpc::Method<global::AlbumService.GetAllAlbumsByUserIdRequest, global::AlbumService.AlbumResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "GetAllAlbumsByUserId",
+        __Marshaller_GetAllAlbumsByUserIdRequest,
         __Marshaller_AlbumResponse);
 
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
@@ -109,6 +119,12 @@ namespace AlbumService {
       }
 
       [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::AlbumService.AlbumResponse> GetAllAlbumsByUserId(global::AlbumService.GetAllAlbumsByUserIdRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
       public virtual global::System.Threading.Tasks.Task<global::AlbumService.GrpcAlbumModel> GetAlbumById(global::AlbumService.GetAlbumByIdRequest request, grpc::ServerCallContext context)
       {
         throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
@@ -135,6 +151,7 @@ namespace AlbumService {
     {
       return grpc::ServerServiceDefinition.CreateBuilder()
           .AddMethod(__Method_GetAllAlbums, serviceImpl.GetAllAlbums)
+          .AddMethod(__Method_GetAllAlbumsByUserId, serviceImpl.GetAllAlbumsByUserId)
           .AddMethod(__Method_GetAlbumById, serviceImpl.GetAlbumById)
           .AddMethod(__Method_CreateAlbum, serviceImpl.CreateAlbum)
           .AddMethod(__Method_DeleteAlbum, serviceImpl.DeleteAlbum).Build();
@@ -148,6 +165,7 @@ namespace AlbumService {
     public static void BindService(grpc::ServiceBinderBase serviceBinder, GrpcAlbumBase serviceImpl)
     {
       serviceBinder.AddMethod(__Method_GetAllAlbums, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::AlbumService.GetAllAlbumsRequest, global::AlbumService.AlbumResponse>(serviceImpl.GetAllAlbums));
+      serviceBinder.AddMethod(__Method_GetAllAlbumsByUserId, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::AlbumService.GetAllAlbumsByUserIdRequest, global::AlbumService.AlbumResponse>(serviceImpl.GetAllAlbumsByUserId));
       serviceBinder.AddMethod(__Method_GetAlbumById, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::AlbumService.GetAlbumByIdRequest, global::AlbumService.GrpcAlbumModel>(serviceImpl.GetAlbumById));
       serviceBinder.AddMethod(__Method_CreateAlbum, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::AlbumService.CreateAlbumRequest, global::AlbumService.ActionResponse>(serviceImpl.CreateAlbum));
       serviceBinder.AddMethod(__Method_DeleteAlbum, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::AlbumService.DeleteAlbumByIdRequest, global::AlbumService.ActionResponse>(serviceImpl.DeleteAlbum));
