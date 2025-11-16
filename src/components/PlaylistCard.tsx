@@ -1,9 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import type { Track } from "./Playlist";
 
-const MOCK_COVER =
-    "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400";
-
 export function PlaylistCard({
                                  name,
                                  tracks,
@@ -13,16 +10,25 @@ export function PlaylistCard({
     tracks: Track[];
     onClick: () => void;
 }) {
-    let covers = tracks.slice(0, 4);
+    const covers = tracks.slice(0, 4);
+    const count = covers.length;
 
-    while (covers.length < 4) {
-        covers.push({
-            id: "mock-" + covers.length,
-            title: "Unknown",
-            artist: "Unknown",
-            duration: "0:00",
-            coverUrl: MOCK_COVER,
-        });
+    // Intelligent layout
+    let cols = 1;
+    let rows = 1;
+
+    if (count === 1) {
+        cols = 1;
+        rows = 1;
+    } else if (count === 2) {
+        cols = 2;
+        rows = 1;
+    } else if (count === 3) {
+        cols = 3;
+        rows = 1;
+    } else if (count >= 4) {
+        cols = 2;
+        rows = 2;
     }
 
     return (
@@ -39,31 +45,36 @@ export function PlaylistCard({
                 "&:hover": { transform: "scale(1.04)" }
             }}
         >
+            {/* COVER GRID */}
             <Box
                 sx={{
                     display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gridTemplateRows: "1fr 1fr",
-                    gap: 0.3,
-                    overflow: "hidden",
+                    gridTemplateColumns: `repeat(${cols}, 1fr)`,
+                    gridTemplateRows: `repeat(${rows}, 1fr)`,
+                    gap: 0.4,
                     borderRadius: 2,
-                    mb: 1
+                    overflow: "hidden",
+                    mb: 1,
+
+                    // 🎯 FIX : carré parfait dynamique
+                    aspectRatio: "1 / 1",
                 }}
             >
                 {covers.map((c, i) => (
                     <Box
                         key={i}
                         component="img"
-                        src={c.coverUrl || MOCK_COVER}
+                        src={(c as any).coverUrl || c.cover}
                         sx={{
                             width: "100%",
-                            height: 60,
+                            height: "100%",
                             objectFit: "cover",
                         }}
                     />
                 ))}
             </Box>
 
+            {/* NAME */}
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 {name || "Unnamed Playlist"}
             </Typography>

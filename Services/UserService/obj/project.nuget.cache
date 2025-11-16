@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ERrv+ONLnsU=",
+  "dgSpecHash": "jAJbi5tF6rs=",
   "success": true,
-  "projectFilePath": "/Users/youssef/Documents/Ripostify/Services/UserService/UserService.csproj",
+  "projectFilePath": "/Users/youssef/Github/Ripostify/Services/UserService/UserService.csproj",
   "expectedPackageFiles": [
     "/Users/youssef/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/youssef/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/7.0.7/microsoft.aspnetcore.authentication.jwtbearer.7.0.7.nupkg.sha512",

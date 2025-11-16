@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0/SJbfLHHYc=",
+  "dgSpecHash": "7JcRAhBHTIY=",
   "success": true,
-  "projectFilePath": "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj",
+  "projectFilePath": "/Users/youssef/Github/Ripostify/Services/AlbumService/AlbumService.csproj",
   "expectedPackageFiles": [
     "/Users/youssef/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/Users/youssef/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

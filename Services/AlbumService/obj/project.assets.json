@@ -6119,11 +6119,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj",
+      "projectUniqueName": "/Users/youssef/Github/Ripostify/Services/AlbumService/AlbumService.csproj",
       "projectName": "AlbumService",
-      "projectPath": "/Users/youssef/Documents/Ripostify/Services/AlbumService/AlbumService.csproj",
+      "projectPath": "/Users/youssef/Github/Ripostify/Services/AlbumService/AlbumService.csproj",
       "packagesPath": "/Users/youssef/.nuget/packages/",
-      "outputPath": "/Users/youssef/Documents/Ripostify/Services/AlbumService/obj/",
+      "outputPath": "/Users/youssef/Github/Ripostify/Services/AlbumService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/youssef/.nuget/NuGet/NuGet.Config"

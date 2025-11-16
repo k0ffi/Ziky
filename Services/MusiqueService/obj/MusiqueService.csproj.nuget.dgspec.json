@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/youssef/Documents/Ripostify/Services/MusiqueService/MusiqueService.csproj": {}
+    "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj": {}
   },
   "projects": {
-    "/Users/youssef/Documents/Ripostify/Services/MusiqueService/MusiqueService.csproj": {
+    "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/youssef/Documents/Ripostify/Services/MusiqueService/MusiqueService.csproj",
+        "projectUniqueName": "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj",
         "projectName": "MusiqueService",
-        "projectPath": "/Users/youssef/Documents/Ripostify/Services/MusiqueService/MusiqueService.csproj",
+        "projectPath": "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj",
         "packagesPath": "/Users/youssef/.nuget/packages/",
-        "outputPath": "/Users/youssef/Documents/Ripostify/Services/MusiqueService/obj/",
+        "outputPath": "/Users/youssef/Github/Ripostify/Services/MusiqueService/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/youssef/.nuget/NuGet/NuGet.Config"

@@ -416,5 +416,49 @@
       "filename": "0468dc9a-63f9-4d27-8065-b084484433d5.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "ca2fbf0c-d213-497f-ae4a-835caa20eb4d",
+    "titre": "SUICIDAL-IDOL - ecstacy (Official Music Video)",
+    "artiste": "SUICIDAL-IDOL",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2,
+    "dateSortie": "2025-07-18T00:00:00Z",
+    "audio": {
+      "fileId": "c8d3828e-6e72-4a81-a860-65e7436b1e5c",
+      "type": "audio/mpeg",
+      "path": "storage/music/c8d3828e-6e72-4a81-a860-65e7436b1e5c-c8d3828e-6e72-4a81-a860-65e7436b1e5c.mp3",
+      "filename": "c8d3828e-6e72-4a81-a860-65e7436b1e5c.mp3"
+    },
+    "cover": {
+      "fileId": "60f84991-fc7d-437a-a16d-c052bc39eb07",
+      "type": "image/jpeg",
+      "path": "storage/cover/60f84991-fc7d-437a-a16d-c052bc39eb07-60f84991-fc7d-437a-a16d-c052bc39eb07.jpg",
+      "filename": "60f84991-fc7d-437a-a16d-c052bc39eb07.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "8c885513-6049-455c-9efc-57be687e3a28",
+    "titre": "Lady Gaga - Poker Face (Official Music Video)",
+    "artiste": "Lady Gaga",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.566666666666667,
+    "dateSortie": "2009-12-20T00:00:00Z",
+    "audio": {
+      "fileId": "5e0c260f-8167-4942-8fe4-0c1bf9add750",
+      "type": "audio/mpeg",
+      "path": "storage/music/5e0c260f-8167-4942-8fe4-0c1bf9add750-5e0c260f-8167-4942-8fe4-0c1bf9add750.mp3",
+      "filename": "5e0c260f-8167-4942-8fe4-0c1bf9add750.mp3"
+    },
+    "cover": {
+      "fileId": "30a15f94-0d6d-4b80-a1cd-b7715d954a99",
+      "type": "image/jpeg",
+      "path": "storage/cover/30a15f94-0d6d-4b80-a1cd-b7715d954a99-30a15f94-0d6d-4b80-a1cd-b7715d954a99.jpg",
+      "filename": "30a15f94-0d6d-4b80-a1cd-b7715d954a99.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]
