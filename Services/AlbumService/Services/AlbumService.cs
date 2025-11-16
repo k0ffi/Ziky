@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using AlbumService.Models   ; 
+using MusiqueService.Models   ; 
 
-namespace AlbumService.Services
+namespace MusiqueService.Services
 {
 
 

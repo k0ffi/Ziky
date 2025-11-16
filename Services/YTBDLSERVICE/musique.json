@@ -460,5 +460,27 @@
       "filename": "30a15f94-0d6d-4b80-a1cd-b7715d954a99.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "672be100-fec2-4ffe-b0bd-1140827a90d5",
+    "titre": "Didi B - Plus Jamais Pareil (Official Music Video)",
+    "artiste": "Didi B",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.316666666666667,
+    "dateSortie": "2025-11-14T00:00:00Z",
+    "audio": {
+      "fileId": "c70245db-c57e-4127-aff0-57edcd6d42f2",
+      "type": "audio/mpeg",
+      "path": "storage/music/c70245db-c57e-4127-aff0-57edcd6d42f2-c70245db-c57e-4127-aff0-57edcd6d42f2.mp3",
+      "filename": "c70245db-c57e-4127-aff0-57edcd6d42f2.mp3"
+    },
+    "cover": {
+      "fileId": "ffcc9d47-099c-48cf-8646-2cdb8f9dab7e",
+      "type": "image/jpeg",
+      "path": "storage/cover/ffcc9d47-099c-48cf-8646-2cdb8f9dab7e-ffcc9d47-099c-48cf-8646-2cdb8f9dab7e.jpg",
+      "filename": "ffcc9d47-099c-48cf-8646-2cdb8f9dab7e.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]

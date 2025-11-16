@@ -1,13 +1,13 @@
 
 using Grpc.Core;
 using AutoMapper;
-using AlbumService.Models;
-using AlbumService.Services ; 
-using AlbumService.Dtos ; 
-using AlbumService.AsyncDataServices ;
+using MusiqueService.Models;
+using MusiqueService.Services ; 
+using MusiqueService.Dtos ; 
+using MusiqueService.AsyncDataServices ;
  
 
-namespace AlbumService.SyncDataServices.Grpc{
+namespace MusiqueService.SyncDataServices.Grpc{
 
  public class GrpcAlbumService : GrpcAlbum.GrpcAlbumBase
 

@@ -2,7 +2,7 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-namespace AlbumService.Models
+namespace MusiqueService.Models
 {
     public class AlbumModel
     {
