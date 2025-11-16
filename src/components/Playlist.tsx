@@ -15,6 +15,7 @@ export interface Track {
     artist: string;
     duration: string;
     cover?: string;
+    coverUrl?: string;
     src?: string;
 }
 
