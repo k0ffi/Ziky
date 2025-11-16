@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ytb-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: youtubeservice
+  template:
+    metadata:
+      labels:
+        app: youtubeservice
+    spec:
+      containers:
+        - name: youtubeservice
+          image: k0ffi/youtubeservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: youtubeservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: youtubeservice
+  ports:
+  - name: youtubeservice
+    protocol: TCP  
+    port: 80
+    targetPort: 8080
+        
