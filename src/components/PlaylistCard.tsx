@@ -37,10 +37,15 @@ export function PlaylistCard({
             sx={{
                 width: 180,
                 cursor: "pointer",
+
+                /* 🔥 ZERO background block → invisible container */
+                background: "transparent",
+                border: "none",
+                boxShadow: "none",
+                backdropFilter: "none",
+
                 p: 1,
                 borderRadius: 3,
-                backdropFilter: "blur(10px)",
-                bgcolor: "rgba(255,255,255,0.05)",
                 transition: "0.2s",
                 "&:hover": { transform: "scale(1.04)" }
             }}
@@ -56,8 +61,13 @@ export function PlaylistCard({
                     overflow: "hidden",
                     mb: 1,
 
-                    // 🎯 FIX : carré parfait dynamique
+                    /* carré parfait dynamique */
                     aspectRatio: "1 / 1",
+
+                    /* Pas de bord, pas de fond */
+                    background: "transparent",
+                    border: "none",
+                    boxShadow: "none",
                 }}
             >
                 {covers.map((c, i) => (
@@ -74,7 +84,6 @@ export function PlaylistCard({
                 ))}
             </Box>
 
-            {/* NAME */}
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 {name || "Unnamed Playlist"}
             </Typography>

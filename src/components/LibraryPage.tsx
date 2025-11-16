@@ -39,11 +39,69 @@ export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPage
         .slice(0, 5)
         .map(([artist, img]) => ({ name: artist, img }));
 
+
+    const panelStyle = {
+        position: "relative",
+        borderRadius: "20px",
+        overflow: "hidden",
+
+        p: 3,
+        display: "flex",
+        gap: 3,
+        overflowX: "auto",
+
+        /* Glass */
+        background: "rgba(120, 60, 255, 0.06)",
+        backdropFilter: "blur(18px)",
+        WebkitBackdropFilter: "blur(18px)",
+
+        border: "none",
+
+        boxShadow: `
+            inset 0 0 20px rgba(255,255,255,0.12),
+            inset 0 0 6px rgba(255,255,255,0.18),
+            0 4px 12px rgba(0, 0, 0, 0.25)
+        `,
+
+        "&:before": {
+            content: '""',
+            position: "absolute",
+            inset: 0,
+            borderRadius: "inherit",
+            background:
+                "linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0))",
+            pointerEvents: "none",
+            zIndex: 1,
+        },
+
+        "&:after": {
+            content: '""',
+            position: "absolute",
+            inset: 0,
+            borderRadius: "inherit",
+            pointerEvents: "none",
+            zIndex: 1,
+
+            background: `
+                linear-gradient(
+                    to right,
+                    rgba(255,255,255,0.10) 0%,
+                    rgba(255,255,255,0) 10%,
+                    rgba(255,255,255,0) 90%,
+                    rgba(255,255,255,0.10) 100%
+                )
+            `,
+        },
+    } as const;
+
+
     return (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 6 }}>
+
+            {/* SONGS */}
             <Box>
                 <Typography variant="h4" sx={{ mb: 2 }}>Songs</Typography>
-                <Box sx={{ display: "flex", gap: 3, overflowX: "auto", pb: 1 }}>
+                <Box sx={panelStyle}>
                     {randomSongs.map((track) => (
                         <SongCard
                             key={track.id}
@@ -54,9 +112,10 @@ export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPage
                 </Box>
             </Box>
 
+            {/* PLAYLISTS */}
             <Box>
                 <Typography variant="h4" sx={{ mb: 2 }}>Playlists</Typography>
-                <Box sx={{ display: "flex", gap: 3, overflowX: "auto", pb: 1 }}>
+                <Box sx={panelStyle}>
                     {playlists.map((pl, i) => (
                         <PlaylistCard
                             key={i}
@@ -68,14 +127,16 @@ export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPage
                 </Box>
             </Box>
 
+            {/* ARTISTS */}
             <Box>
                 <Typography variant="h4" sx={{ mb: 2 }}>Artists</Typography>
-                <Box sx={{ display: "flex", gap: 3, overflowX: "auto", pb: 1 }}>
+                <Box sx={panelStyle}>
                     {uniqueArtists.map((a, i) => (
                         <ArtistCard key={i} name={a.name} img={a.img} />
                     ))}
                 </Box>
             </Box>
+
         </Box>
     );
 }
