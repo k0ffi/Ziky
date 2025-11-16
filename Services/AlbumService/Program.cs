@@ -5,6 +5,7 @@ using AlbumService.SyncDataServices.Grpc;
 using Microsoft.EntityFrameworkCore;
 using AlbumService.AsyncDataServices;  
 using AlbumService.EventProcessing; 
+using  AlbumService.Hubs ;
 using AutoMapper;   
 using Grpc.AspNetCore;
 using Grpc.Reflection;
@@ -37,13 +38,15 @@ builder.Configuration.GetSection("MongoDbSettings"));
 builder.Services.AddControllers() // REST 
 .AddJsonOptions(
         options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
-builder.Services.AddGrpc() ; // Grpc 
-builder.Services.AddGrpcReflection();
+//builder.Services.AddGrpc() ; // Grpc 
+//builder.Services.AddGrpcReflection();
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHostedService<MessageBusSubscriber>();
 builder.Services.AddSingleton<IEventProcessor, EventProcessor>(); 
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
+builder.Services.AddSingleton<SignalRService>();
 //builder.Services.AddScoped<IAlbumRepo, AlbumRepo>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddSingleton<AlbumsService>();
@@ -65,7 +68,9 @@ else
 }
 
 app.MapControllers();
-app.MapGrpcService<GrpcAlbumService>()  ; 
-app.MapGrpcReflectionService();
-app.MapGet("/", ()=> "Service gRPC Album Acif  .... "); 
+app.UseCors("AllowFront");
+//app.MapGrpcService<GrpcAlbumService>()  ; 
+//app.MapGrpcReflectionService();
+//app.MapGet("/", ()=> "Service gRPC Album Acif  .... "); 
+app.MapHub<AlbumHub>("/albumHub");
 app.Run();

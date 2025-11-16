@@ -1,4 +1,4 @@
-namespace MusiqueService.Dtos
+namespace AlbumService.Dtos
 {
     public class MusiqueFrontDto
     {

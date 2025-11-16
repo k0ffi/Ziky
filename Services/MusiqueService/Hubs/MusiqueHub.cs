@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.SignalR;
-using MusiqueService.Dtos;
-using MusiqueService.Data ; 
+using AlbumService.Dtos;
+using AlbumService.Data ; 
 using AutoMapper;
 
 
-namespace MusiqueService.Hubs
+namespace AlbumService.Hubs
 {
     public class MusiqueHub : Hub
     {
