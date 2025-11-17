@@ -39,16 +39,30 @@ namespace AlbumService.Hubs
 
     // create  album signalR method
 
-        public async void  CreateAlbumSignalR(string albumName, List<Guid> musiquesID )
+        public async void  CreateAlbumSignalR(string albumName )
         {
             var newAlbum = new AlbumModel
             {
                 Titre = albumName,
-                MusiqueIds = musiquesID
             };
 
             await _albumsService.CreateAsync(newAlbum);// Album crée 
         
+        }
+
+        // ajouter musique à l'album signalR method
+        public async Task AddMusicToAlbumSignalR(MusiquePublishedDto musiquePublishedDto)
+        {
+          await _albumsService.AddMusicToAlbumAsync(musiquePublishedDto.AlbumId, musiquePublishedDto.MusicId);
+        }
+
+        // ajouter un liste de musique à l'album signalR method
+        public async Task AddListMusicToAlbumSignalR(Guid albumId, List<Guid> musicIds)
+        {
+            foreach (var musicId in musicIds)
+            {
+                await _albumsService.AddMusicToAlbumAsync(albumId, musicId);            
+            }
         }
 
 }   

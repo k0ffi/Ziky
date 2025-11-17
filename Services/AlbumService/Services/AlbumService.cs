@@ -31,6 +31,36 @@ public class AlbumsService {
     public async Task CreateAsync(AlbumModel newAlbum) =>
         await _AlbumsCollection.InsertOneAsync(newAlbum);
 
+    public async Task  AddMusicToAlbumAsync (Guid albumId, Guid musicId)
+    {
+        var album = await GetAsync(albumId);
+        if (album != null)
+        {
+            if (album.MusiqueIds == null)
+            {
+                album.MusiqueIds = new List<Guid>();
+                album.MusiqueIds.Add(musicId);
+                await UpdateAsync(albumId, album);
+            }
+
+            if (!album.MusiqueIds.Contains(musicId))
+            {
+                album.MusiqueIds.Add(musicId);
+                await UpdateAsync(albumId, album);
+                var message = $" Musique ajoutée à l'album existant : [{album.Titre}]" ;
+                Console.WriteLine(message) ;
+             
+            }
+            else
+            {
+                var message = $" La musique existe déjà dans l'album : [{album.Titre}]" ; 
+                Console.WriteLine(message) ;
+               
+            }
+           
+        }
+    }   
+
     public async Task UpdateAsync(Guid id, AlbumModel updatedAlbum) =>
         await _AlbumsCollection.ReplaceOneAsync(x => x.Id == id, updatedAlbum);
 
