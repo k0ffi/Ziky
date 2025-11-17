@@ -1,5 +1,4 @@
 using System;
-using AlbumService.Models ; 
 namespace AlbumService.Dtos
 {
     public class MusiquePublishedDto

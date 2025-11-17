@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.SignalR;
-using MusiqueService.Dtos;
-using MusiqueService.Hubs;
+using AlbumService.Dtos;
+using AlbumService.Hubs ;
 
-namespace MusiqueService.AsyncDataServices
+namespace AlbumService.AsyncDataServices
 {
         public class SignalRService
      {

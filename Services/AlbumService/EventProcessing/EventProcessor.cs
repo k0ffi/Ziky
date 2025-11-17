@@ -1,13 +1,13 @@
 using System;
 using System.Text.Json;
 using AutoMapper;
-using MusiqueService.Data;
-using MusiqueService.Dtos;
-using MusiqueService.Models;
+using AlbumService.Data;
+using AlbumService.Dtos;
+using AlbumService.Models;
 using Microsoft.Extensions.DependencyInjection;
-using MusiqueService.Services ; 
+using AlbumService.Services ; 
 
-namespace MusiqueService.EventProcessing
+namespace AlbumService.EventProcessing
 {
 public class EventProcessor : IEventProcessor
 {

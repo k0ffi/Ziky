@@ -1,12 +1,12 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using MusiqueService.Models   ; 
+using AlbumService.Models   ; 
 
-namespace MusiqueService.Services
+namespace AlbumService.Services
 {
 
 
-            public class AlbumsService {
+public class AlbumsService {
     private readonly IMongoCollection<AlbumModel> _AlbumsCollection;
 
     public AlbumsService(
