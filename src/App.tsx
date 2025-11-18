@@ -246,6 +246,7 @@ export default function App() {
                         currentTrack={currentTrack}
                         onTrackSelect={handleTrackSelect}
                         onOpenPlaylist={(id) => setOpenedPlaylistId(id)}
+                        onAlbumsUpdated={setAlbums}
                     />
                 );
 

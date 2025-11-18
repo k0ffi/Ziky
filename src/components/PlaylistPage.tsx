@@ -7,10 +7,17 @@ import {
     ListItemButton,
     ListItemIcon,
     ListItemText,
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    TextField,
+    Divider,
 } from "@mui/material";
-import { ArrowBack } from "@mui/icons-material";
+import { ArrowBack, Add } from "@mui/icons-material";
 import { Play, Pause } from "lucide-react";
 import type { Playlist, Track } from "./Playlist";
+import { getAlbumConnection } from "../api/albumSignalRClient";
+import { useState } from "react";
 
 interface Props {
     playlistId: string;
@@ -20,6 +27,8 @@ interface Props {
     onTrackSelect: (track: Track) => void;
     currentTrack?: Track | null;
     isPlaying?: boolean;
+    onOpenPlaylist: (id: string) => void;
+    onAlbumsUpdated: (albums: Playlist[]) => void;
 }
 
 export function PlaylistPage({
@@ -30,9 +39,14 @@ export function PlaylistPage({
                                  onTrackSelect,
                                  currentTrack,
                                  isPlaying,
+                                 onOpenPlaylist,
+                                 onAlbumsUpdated,
                              }: Props) {
 
     const playlist = albums.find(a => a.id === playlistId);
+
+    const [searchOpen, setSearchOpen] = useState(false);
+    const [query, setQuery] = useState("");
 
     if (!playlist) {
         return (
@@ -49,16 +63,37 @@ export function PlaylistPage({
 
     const musics = tracks.filter(t => playlist.musiqueID.includes(t.id));
 
+    const filteredTracks = tracks.filter(t =>
+        t.title.toLowerCase().includes(query.toLowerCase()) ||
+        t.artist.toLowerCase().includes(query.toLowerCase())
+    );
+
+    // ---------------------------------------------------------
+    // 🔥 AJOUT MUSIQUE → backend → refresh setAlbums → rerender
+    // ---------------------------------------------------------
+    const addMusic = async (musicId: string) => {
+        const conn = getAlbumConnection();
+        if (!conn) return console.error("SignalR not ready");
+
+        // 1️⃣ Ajouter la musique dans le backend
+        await conn.invoke("AddMusicToAlbumSignalR", {
+            albumId: playlistId,
+            musicId,
+        });
+
+        // 2️⃣ Récupérer les playlists mises à jour
+        const updated = await conn.invoke<Playlist[]>("GetAllAlbumsSignalR");
+
+        // 3️⃣ Mise à jour App.tsx → rerender instantané
+        onAlbumsUpdated(updated);
+
+        // 4️⃣ Fermer le popup
+        setSearchOpen(false);
+        setQuery("");
+    };
+
     return (
-        <Box
-            sx={{
-                p: 3,
-                display: "flex",
-                flexDirection: "column",
-                gap: 3,
-                overflowY: "auto",
-            }}
-        >
+        <Box sx={{ p: 3, display: "flex", flexDirection: "column", gap: 3 }}>
 
             {/* HEADER */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -67,9 +102,7 @@ export function PlaylistPage({
                     sx={{
                         bgcolor: "rgba(255,255,255,0.1)",
                         backdropFilter: "blur(10px)",
-                        "&:hover": {
-                            bgcolor: "rgba(255,255,255,0.2)"
-                        }
+                        "&:hover": { bgcolor: "rgba(255,255,255,0.2)" }
                     }}
                 >
                     <ArrowBack />
@@ -82,10 +115,23 @@ export function PlaylistPage({
                         background: "linear-gradient(90deg, #bb86fc, #00d4ff)",
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",
+                        flex: 1,
                     }}
                 >
                     {playlist.title}
                 </Typography>
+
+                {/* ➕ ADD MUSIC BUTTON */}
+                <IconButton
+                    onClick={() => setSearchOpen(true)}
+                    sx={{
+                        bgcolor: "rgba(255,255,255,0.1)",
+                        backdropFilter: "blur(10px)",
+                        "&:hover": { bgcolor: "rgba(255,255,255,0.2)" }
+                    }}
+                >
+                    <Add />
+                </IconButton>
             </Box>
 
             {/* MUSIC LIST */}
@@ -128,7 +174,7 @@ export function PlaylistPage({
                                         },
                                     }}
                                 >
-                                    {/* Image / Play / Pause */}
+                                    {/* Cover */}
                                     <ListItemIcon
                                         sx={{
                                             minWidth: "auto",
@@ -141,7 +187,6 @@ export function PlaylistPage({
                                             alignItems: "center",
                                             justifyContent: "center",
                                             bgcolor: "background.default",
-                                            flexShrink: 0,
                                         }}
                                     >
                                         {track.cover ? (
@@ -164,22 +209,6 @@ export function PlaylistPage({
                                     <ListItemText
                                         primary={track.title}
                                         secondary={track.artist}
-                                        primaryTypographyProps={{
-                                            sx: {
-                                                overflow: "hidden",
-                                                textOverflow: "ellipsis",
-                                                whiteSpace: "nowrap",
-                                                fontWeight: isCurrent ? 600 : 400,
-                                            },
-                                        }}
-                                        secondaryTypographyProps={{
-                                            sx: {
-                                                overflow: "hidden",
-                                                textOverflow: "ellipsis",
-                                                whiteSpace: "nowrap",
-                                                opacity: 0.7,
-                                            },
-                                        }}
                                     />
 
                                     <Typography variant="body2" color="text.secondary">
@@ -190,13 +219,69 @@ export function PlaylistPage({
                         );
                     })}
                 </List>
-
-                {musics.length === 0 && (
-                    <Typography sx={{ mt: 2 }} color="text.secondary">
-                        Playlist vide.
-                    </Typography>
-                )}
             </Box>
+
+            {/* ➕ SEARCH MODAL */}
+            <Dialog
+                open={searchOpen}
+                onClose={() => setSearchOpen(false)}
+                maxWidth="sm"
+                fullWidth
+            >
+                <DialogTitle>Ajouter une musique</DialogTitle>
+                <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+
+                    <TextField
+                        autoFocus
+                        fullWidth
+                        label="Rechercher"
+                        value={query}
+                        onChange={e => setQuery(e.target.value)}
+                    />
+
+                    <Divider sx={{ my: 1 }} />
+
+                    <List>
+                        {filteredTracks.map(t => (
+                            <ListItemButton
+                                key={t.id}
+                                onClick={() => addMusic(t.id)}
+                                sx={{
+                                    borderRadius: 1,
+                                    mb: 1,
+                                    display: "flex",
+                                    gap: 2,
+                                }}
+                            >
+                                <Box
+                                    sx={{
+                                        width: 50,
+                                        height: 50,
+                                        borderRadius: 1.5,
+                                        overflow: "hidden",
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    <img
+                                        src={t.cover}
+                                        style={{
+                                            width: "100%",
+                                            height: "100%",
+                                            objectFit: "cover"
+                                        }}
+                                    />
+                                </Box>
+
+                                <ListItemText
+                                    primary={t.title}
+                                    secondary={t.artist}
+                                />
+                            </ListItemButton>
+                        ))}
+                    </List>
+
+                </DialogContent>
+            </Dialog>
 
         </Box>
     );
