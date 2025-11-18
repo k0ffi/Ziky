@@ -60,6 +60,22 @@ public class AlbumsService {
            
         }
     }   
+    public async Task  RemoveMusicFromAlbumAsync (Guid albumId, Guid musicId)
+    {
+        var album = await GetAsync(albumId);
+        if (album != null && album.MusiqueIds != null && album.MusiqueIds.Contains(musicId))
+        {
+            album.MusiqueIds.Remove(musicId);
+            await UpdateAsync(albumId, album);
+            var message = $" Musique supprimée de l'album existant : [{album.Titre}]" ;
+            Console.WriteLine(message) ;
+        }
+        else
+        {
+            var message = $" La musique n'existe pas dans l'album : [{album?.Titre}]" ; 
+            Console.WriteLine(message) ;
+        }
+    }
 
     public async Task UpdateAsync(Guid id, AlbumModel updatedAlbum) =>
         await _AlbumsCollection.ReplaceOneAsync(x => x.Id == id, updatedAlbum);

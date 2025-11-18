@@ -65,5 +65,20 @@ namespace AlbumService.Hubs
             }
         }
 
+        // remove musique de l'album signalR method
+        public async Task RemoveMusicFromAlbumSignalR(Guid IDalbum ,  Guid musicId)
+        {
+          await _albumsService.RemoveMusicFromAlbumAsync(IDalbum, musicId);
+        }
+
+        // remode album signalR method
+        public async Task RemoveAlbumSignalR ( Guid albumId)
+        {
+            await _albumsService.RemoveAsync(albumId);  
+        }
+
+        
+        
+
 }   
 }
