@@ -482,5 +482,181 @@
       "filename": "ffcc9d47-099c-48cf-8646-2cdb8f9dab7e.jpg"
     },
     "Event": "Musique_Published"
+  },
+  {
+    "musicId": "253c52f2-2757-47f2-80fe-eae1e4457aec",
+    "titre": "Twenty One Pilots - “The Line” (from Arcane Season 2) [Official Music Video]",
+    "artiste": "\u003cnil\u003e",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.9166666666666665,
+    "dateSortie": "2024-11-25T00:00:00Z",
+    "audio": {
+      "fileId": "7efb5e25-80ee-4df3-83f5-5f74b0337e3b",
+      "type": "audio/mpeg",
+      "path": "storage/music/7efb5e25-80ee-4df3-83f5-5f74b0337e3b-7efb5e25-80ee-4df3-83f5-5f74b0337e3b.mp3",
+      "filename": "7efb5e25-80ee-4df3-83f5-5f74b0337e3b.mp3"
+    },
+    "cover": {
+      "fileId": "a503a461-26e2-4c55-aeaa-96c669ef75ac",
+      "type": "image/jpeg",
+      "path": "storage/cover/a503a461-26e2-4c55-aeaa-96c669ef75ac-a503a461-26e2-4c55-aeaa-96c669ef75ac.jpg",
+      "filename": "a503a461-26e2-4c55-aeaa-96c669ef75ac.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "9b170888-e7a8-4b12-afff-0a2f5cd0b15e",
+    "titre": "Patrick on a seahorse listening to fly me to the moon",
+    "artiste": "SystemFormat",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.433333333333334,
+    "dateSortie": "2019-01-28T00:00:00Z",
+    "audio": {
+      "fileId": "b642104b-97f7-478c-82e2-7c6a4c45a082",
+      "type": "audio/mpeg",
+      "path": "storage/music/b642104b-97f7-478c-82e2-7c6a4c45a082-b642104b-97f7-478c-82e2-7c6a4c45a082.mp3",
+      "filename": "b642104b-97f7-478c-82e2-7c6a4c45a082.mp3"
+    },
+    "cover": {
+      "fileId": "0d2e2f60-a69d-4a8f-ac92-56ea00941472",
+      "type": "image/jpeg",
+      "path": "storage/cover/0d2e2f60-a69d-4a8f-ac92-56ea00941472-0d2e2f60-a69d-4a8f-ac92-56ea00941472.jpg",
+      "filename": "0d2e2f60-a69d-4a8f-ac92-56ea00941472.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "076b34a4-f1b6-48d5-9ede-d16bc8b91459",
+    "titre": "Lady Gaga - Bad Romance (Official Music Video)",
+    "artiste": "Lady Gaga",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.133333333333334,
+    "dateSortie": "2009-11-24T00:00:00Z",
+    "audio": {
+      "fileId": "ca70b85a-5d34-4c5e-b4da-85250073d4e9",
+      "type": "audio/mpeg",
+      "path": "storage/music/ca70b85a-5d34-4c5e-b4da-85250073d4e9-ca70b85a-5d34-4c5e-b4da-85250073d4e9.mp3",
+      "filename": "ca70b85a-5d34-4c5e-b4da-85250073d4e9.mp3"
+    },
+    "cover": {
+      "fileId": "daea7889-9ced-4e15-870a-ff59a4942768",
+      "type": "image/jpeg",
+      "path": "storage/cover/daea7889-9ced-4e15-870a-ff59a4942768-daea7889-9ced-4e15-870a-ff59a4942768.jpg",
+      "filename": "daea7889-9ced-4e15-870a-ff59a4942768.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "16a019c1-d94b-4b18-9158-aa0cb5650ba9",
+    "titre": "「残酷な天使のテーゼ」MUSIC VIDEO（HDver.）/Zankoku na Tenshi no Te-ze“The Cruel Angel's Thesis”",
+    "artiste": "KING RECORDS",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.066666666666666,
+    "dateSortie": "2018-06-20T00:00:00Z",
+    "audio": {
+      "fileId": "abc106e0-da2f-473b-b9b5-0d27a4b56db7",
+      "type": "audio/mpeg",
+      "path": "storage/music/abc106e0-da2f-473b-b9b5-0d27a4b56db7-abc106e0-da2f-473b-b9b5-0d27a4b56db7.mp3",
+      "filename": "abc106e0-da2f-473b-b9b5-0d27a4b56db7.mp3"
+    },
+    "cover": {
+      "fileId": "2dd8b5f8-531a-4461-aa09-284f9a04c603",
+      "type": "image/jpeg",
+      "path": "storage/cover/2dd8b5f8-531a-4461-aa09-284f9a04c603-2dd8b5f8-531a-4461-aa09-284f9a04c603.jpg",
+      "filename": "2dd8b5f8-531a-4461-aa09-284f9a04c603.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "a56fbc08-bd5a-4a18-b213-cdc2488c6d4e",
+    "titre": "Maroon 5 - Girls Like You ft. Cardi B (Official Music Video)",
+    "artiste": "Maroon 5",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.516666666666667,
+    "dateSortie": "2018-05-31T00:00:00Z",
+    "audio": {
+      "fileId": "f5c1f434-7343-4e07-9f16-49f289f2903c",
+      "type": "audio/mpeg",
+      "path": "storage/music/f5c1f434-7343-4e07-9f16-49f289f2903c-f5c1f434-7343-4e07-9f16-49f289f2903c.mp3",
+      "filename": "f5c1f434-7343-4e07-9f16-49f289f2903c.mp3"
+    },
+    "cover": {
+      "fileId": "69455119-6a14-4e94-be98-33dcbff71286",
+      "type": "image/jpeg",
+      "path": "storage/cover/69455119-6a14-4e94-be98-33dcbff71286-69455119-6a14-4e94-be98-33dcbff71286.jpg",
+      "filename": "69455119-6a14-4e94-be98-33dcbff71286.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "d5074a44-daae-4224-b8b5-2cf792743407",
+    "titre": "Lady Gaga - Just Dance (Audio)",
+    "artiste": "Luiz Domínguez",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.033333333333333,
+    "dateSortie": "2020-04-23T00:00:00Z",
+    "audio": {
+      "fileId": "b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f",
+      "type": "audio/mpeg",
+      "path": "storage/music/b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f-b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f.mp3",
+      "filename": "b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f.mp3"
+    },
+    "cover": {
+      "fileId": "5f5c77ca-de59-43a6-9813-53145e122183",
+      "type": "image/jpeg",
+      "path": "storage/cover/5f5c77ca-de59-43a6-9813-53145e122183-5f5c77ca-de59-43a6-9813-53145e122183.jpg",
+      "filename": "5f5c77ca-de59-43a6-9813-53145e122183.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "a5784802-564b-4fa5-b1c2-7e5d4c325fbb",
+    "titre": "AC/DC - Highway to Hell (Official Video)",
+    "artiste": "AC/DC",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.45,
+    "dateSortie": "2012-11-11T00:00:00Z",
+    "audio": {
+      "fileId": "af7ecde9-865c-4ec4-917b-6e1bf1a07214",
+      "type": "audio/mpeg",
+      "path": "storage/music/af7ecde9-865c-4ec4-917b-6e1bf1a07214-af7ecde9-865c-4ec4-917b-6e1bf1a07214.mp3",
+      "filename": "af7ecde9-865c-4ec4-917b-6e1bf1a07214.mp3"
+    },
+    "cover": {
+      "fileId": "e052c491-c30b-4933-a19d-892596d0174c",
+      "type": "image/jpeg",
+      "path": "storage/cover/e052c491-c30b-4933-a19d-892596d0174c-e052c491-c30b-4933-a19d-892596d0174c.jpg",
+      "filename": "e052c491-c30b-4933-a19d-892596d0174c.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "4683fae2-97b9-4183-826b-0e52535d9435",
+    "titre": "SABATON - Soldier Of Heaven (Official Music Video)",
+    "artiste": "\u003cnil\u003e",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.6333333333333333,
+    "dateSortie": "2022-01-07T00:00:00Z",
+    "audio": {
+      "fileId": "e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a",
+      "type": "audio/mpeg",
+      "path": "storage/music/e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a-e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a.mp3",
+      "filename": "e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a.mp3"
+    },
+    "cover": {
+      "fileId": "373ae049-6aff-4bb9-ab96-46d848a71806",
+      "type": "image/jpeg",
+      "path": "storage/cover/373ae049-6aff-4bb9-ab96-46d848a71806-373ae049-6aff-4bb9-ab96-46d848a71806.jpg",
+      "filename": "373ae049-6aff-4bb9-ab96-46d848a71806.jpg"
+    },
+    "Event": "Musique_Published"
   }
 ]

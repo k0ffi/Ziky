@@ -19,6 +19,15 @@ export interface Track {
     src?: string;
 }
 
+export interface Playlist {
+    id: string;
+    title: string;
+    artist: string;
+    cover: string;
+    musiqueID: string[];
+}
+
+
 interface PlaylistProps {
     tracks: Track[];
     currentTrack: Track | null;

@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { useRef } from "react";
-import type { Track } from "./Playlist";
+import type {Playlist, Track} from "./Playlist";
 
 import { SongCard } from "./SongCard";
 import { PlaylistCard } from "./PlaylistCard";
@@ -8,30 +8,23 @@ import { ArtistCard } from "./ArtistCard";
 
 interface LibraryPageProps {
     tracks: Track[];
+    albums: Playlist[];
     currentTrack: Track | null;
     onTrackSelect: (track: Track) => void;
+    onOpenPlaylist: (id: string) => void;
 }
 
-export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPageProps) {
+export function LibraryPage({ tracks, albums, currentTrack, onTrackSelect,onOpenPlaylist }: LibraryPageProps) {
     const randomSongsRef = useRef<Track[] | null>(null);
 
     if (!randomSongsRef.current) {
         randomSongsRef.current = [...tracks]
             .sort(() => Math.random() - 0.5)
-            .slice(0, 8);
+            .slice(0, 6);
     }
 
     const randomSongs = randomSongsRef.current;
 
-    const playlists: { name: string; tracks: Track[] }[] = [];
-    const chunkSize = 8;
-
-    for (let i = 0; i < tracks.length; i += chunkSize) {
-        playlists.push({
-            name: `Playlist no.${playlists.length + 1}`,
-            tracks: tracks.slice(i, i + chunkSize),
-        });
-    }
 
     const uniqueArtists = Array.from(
         new Map(tracks.map((t) => [t.artist, t.cover])).entries()
@@ -115,17 +108,25 @@ export function LibraryPage({ tracks, currentTrack, onTrackSelect }: LibraryPage
             {/* PLAYLISTS */}
             <Box>
                 <Typography variant="h4" sx={{ mb: 2 }}>Playlists</Typography>
+
                 <Box sx={panelStyle}>
-                    {playlists.map((pl, i) => (
-                        <PlaylistCard
-                            key={i}
-                            name={pl.name}
-                            tracks={pl.tracks}
-                            onClick={() => {}}
-                        />
-                    ))}
+                    {albums.map((album) => {
+                        const playlistTracks = tracks.filter(t =>
+                            album.musiqueID.includes(t.id)
+                        );
+
+                        return (
+                            <PlaylistCard
+                                key={album.id}
+                                name={album.title}
+                                tracks={playlistTracks}
+                                onClick={() => onOpenPlaylist(album.id)}
+                            />
+                        );
+                    })}
                 </Box>
             </Box>
+
 
             {/* ARTISTS */}
             <Box>

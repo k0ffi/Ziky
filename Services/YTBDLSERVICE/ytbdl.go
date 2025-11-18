@@ -54,7 +54,6 @@ func getYtDlpPath() string {
 	}
 }
 
-// Téléchargement cover locale
 func downloadFile(url, filename string) error {
 	resp, err := http.Get(url)
 	if err != nil {
@@ -72,7 +71,6 @@ func downloadFile(url, filename string) error {
 	return err
 }
 
-// Upload vers service stockage
 func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
 	storageURL := "http://localhost:9000/upload"
 
@@ -93,7 +91,6 @@ func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
 		return "", err
 	}
 
-	// métadonnées
 	writer.WriteField("file_id", fileID)
 	writer.WriteField("type", fileType)
 	writer.Close()
@@ -123,7 +120,6 @@ func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
 	return res["path"], nil
 }
 
-// Publier dans RabbitMQ
 func publishToRabbit(info MusicInfo) error {
 	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
 	if err != nil {
@@ -159,8 +155,8 @@ func publishToRabbit(info MusicInfo) error {
 	defer cancel()
 
 	err = ch.PublishWithContext(ctx,
-		exchangeName, // publish to the exchange
-		"",           // routing key ignored in fanout
+		exchangeName,
+		"",
 		false,
 		false,
 		amqp.Publishing{
@@ -176,7 +172,6 @@ func publishToRabbit(info MusicInfo) error {
 	return nil
 }
 
-// Sauvegarde locale dans musique.json
 func saveToJSON(info MusicInfo, filename string) error {
 	var musiques []MusicInfo
 	if _, err := os.Stat(filename); err == nil {
@@ -185,6 +180,7 @@ func saveToJSON(info MusicInfo, filename string) error {
 			_ = json.Unmarshal(data, &musiques)
 		}
 	}
+
 	musiques = append(musiques, info)
 	data, err := json.MarshalIndent(musiques, "", "  ")
 	if err != nil {
@@ -193,34 +189,35 @@ func saveToJSON(info MusicInfo, filename string) error {
 	return os.WriteFile(filename, data, 0644)
 }
 
-// ================= Main Logic =================
+// ================= TELECHARGEMENT =================
 
-func ytbtomp3(link string, id int) error {
+func ytbtomp3(link string, id int) (string, error) {
 	app := getYtDlpPath()
 	musicID := uuid.New().String()
 
-	// --- Audio ---
+	// Téléchargement MP3
 	audioID := uuid.New().String()
 	audioFilename := fmt.Sprintf("%s.mp3", audioID)
 
 	downloadArgs := []string{"-x", "--audio-format", "mp3", "--audio-quality", "0", "-o", audioFilename, link}
 	cmd := exec.Command(app, downloadArgs...)
 	if output, err := cmd.CombinedOutput(); err != nil {
-		fmt.Printf("⚠️ Audio MP3 indisponible, tentative fallback M4A...\n")
+		fmt.Printf("⚠️ MP3 impossible, fallback M4A...\n")
 		fmt.Println(string(output))
+
 		fallbackArgs := []string{"-f", "140", "-o", audioFilename, link}
 		cmdFallback := exec.Command(app, fallbackArgs...)
 		if fbOutput, fbErr := cmdFallback.CombinedOutput(); fbErr != nil {
-			fmt.Printf("❌ Échec du téléchargement audio : %v\nSortie: %s\n", fbErr, string(fbOutput))
+			return "", fmt.Errorf("Échec audio: %v\nSortie: %s\n", fbErr, string(fbOutput))
 		}
 	}
 
-	// --- Métadonnées ---
+	// Métadonnées
 	args := []string{"--print-json", "--skip-download", link}
 	cmdMeta := exec.Command(app, args...)
 	outputMeta, _ := cmdMeta.CombinedOutput()
 
-	// Extraire la dernière ligne JSON valide
+	// Extraire la dernière ligne JSON
 	lines := bytes.Split(outputMeta, []byte("\n"))
 	var jsonLine []byte
 	for i := len(lines) - 1; i >= 0; i-- {
@@ -231,39 +228,40 @@ func ytbtomp3(link string, id int) error {
 	}
 
 	if jsonLine == nil {
-		return fmt.Errorf("yt-dlp did not return JSON metadata:\n%s", string(outputMeta))
+		return "", fmt.Errorf("Aucune métadonnée JSON trouvée:\n%s", string(outputMeta))
 	}
 
 	var meta map[string]interface{}
 	if err := json.Unmarshal(jsonLine, &meta); err != nil {
-		return fmt.Errorf("json parse error: %v\nraw: %s", err, string(jsonLine))
+		return "", fmt.Errorf("Erreur JSON: %v\nraw: %s", err, string(jsonLine))
 	}
 
-	// --- Extraction infos ---
 	info := MusicInfo{
 		MusicID: musicID,
 		Titre:   fmt.Sprintf("%v", meta["title"]),
 		Artiste: fmt.Sprintf("%v", meta["uploader"]),
 		Album:   fmt.Sprintf("%v", meta["album"]),
 		Genre:   fmt.Sprintf("%v", meta["genre"]),
-		Event:   fmt.Sprintf("%v", meta["event"]),
+		Event:   "Musique_Published",
 	}
 
 	if dur, ok := meta["duration"].(float64); ok {
 		info.Duree = dur / 60.0
 	}
+
 	if dateStr, ok := meta["upload_date"].(string); ok && len(dateStr) == 8 {
 		if t, parseErr := time.Parse("20060102", dateStr); parseErr == nil {
 			info.DateSortie = t
 		}
 	}
 
-	// --- Associer fichier audio ---
+	// Upload MP3
 	audioPath, err := uploadFileToStorage(audioFilename, audioID, "audio/mpeg")
 	if err != nil {
 		fmt.Println("⚠️ Erreur upload audio:", err)
-		audioPath = audioFilename // fallback local
+		audioPath = audioFilename
 	}
+
 	info.Audio = FileInfo{
 		FileID:   audioID,
 		Type:     "audio/mpeg",
@@ -271,41 +269,34 @@ func ytbtomp3(link string, id int) error {
 		Filename: filepath.Base(audioFilename),
 	}
 
-	// --- Cover ---
+	// Cover
 	coverID := uuid.New().String()
 	os.MkdirAll("covers", 0755)
 	coverPath := filepath.Join("covers", fmt.Sprintf("%s.jpg", coverID))
+
 	if thumb, ok := meta["thumbnail"].(string); ok {
 		if err := downloadFile(thumb, coverPath); err == nil {
-			fmt.Println("🖼️ Cover téléchargée ->", coverPath)
-			uploadedCoverPath, err := uploadFileToStorage(coverPath, coverID, "image/jpeg")
+			uploadedCover, err := uploadFileToStorage(coverPath, coverID, "image/jpeg")
 			if err != nil {
-				fmt.Println("⚠️ Erreur upload cover:", err)
-				uploadedCoverPath = coverPath // fallback
+				uploadedCover = coverPath
 			}
+
 			info.Cover = FileInfo{
 				FileID:   coverID,
 				Type:     "image/jpeg",
-				Path:     uploadedCoverPath,
+				Path:     uploadedCover,
 				Filename: filepath.Base(coverPath),
 			}
-		} else {
-			fmt.Println("⚠️ Impossible de télécharger la cover:", err)
 		}
 	}
 
-	info.Event = "Musique_Published"
-	// 🔥 Envoi à RabbitMQ
+	// RabbitMQ
 	if err := publishToRabbit(info); err != nil {
-		return fmt.Errorf("RabbitMQ publish failed: %v", err)
+		return "", fmt.Errorf("RabbitMQ publish failed: %v", err)
 	}
 
-	// 💾 Sauvegarde locale
-	if err := saveToJSON(info, "musique.json"); err != nil {
-		fmt.Println("⚠️ Erreur sauvegarde musique.json:", err)
-	} else {
-		fmt.Println("💾 Données sauvegardées dans musique.json")
-	}
+	// JSON local
+	_ = saveToJSON(info, "musique.json")
 
-	return nil
+	return musicID, nil
 }

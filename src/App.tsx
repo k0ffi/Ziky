@@ -8,10 +8,12 @@ import { DownloadsPage } from './components/DownloadsPage';
 import { LibraryPage } from './components/LibraryPage';
 import { MiniPlayer } from './components/MiniPlayer';
 import { ProgressBar } from './components/ProgressBar';
-import type { Track } from './components/Playlist';
+import type {Playlist, Track} from './components/Playlist';
 import type { DownloadItem } from './components/DownloadList';
 import { sendLink } from './api/youtubeClient';
 import { startSignalR, stopSignalR } from "./api/signalrClient";
+import { startAlbumSignalR, stopAlbumSignalR , getAlbumConnection} from './api/albumSignalRClient';
+import { PlaylistPage } from "./components/PlaylistPage";
 
 
 
@@ -27,6 +29,10 @@ export default function App() {
     const [playlist, setPlaylist] = useState<Track[]>([]);
     const [library, setLibrary] = useState<Track[]>([]);
     const [downloads, setDownloads] = useState<DownloadItem[]>([]);
+    const [albums, setAlbums] = useState<Playlist[]>([]);
+    const [openedPlaylistId, setOpenedPlaylistId] = useState<string | null>(null);
+
+
 
     // 🎧 Audio
     const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -42,6 +48,12 @@ export default function App() {
 
         return () => stopSignalR();
     }, []);
+
+    useEffect(() => {
+        startAlbumSignalR((result) => setAlbums(result));
+        return () => stopAlbumSignalR();
+    }, []);
+
 
 
     // 🎨 Theme
@@ -130,6 +142,44 @@ export default function App() {
             try {
                 const res = await sendLink(item.url, parseInt(item.id));
                 console.log('✅ Download started:', res);
+
+                const musicId = res.musicId;
+
+                async function addToDefaultPlaylist(musicId: string) {
+                    const albumConnection = getAlbumConnection();
+                    if (!albumConnection) {
+                        console.warn("AlbumHub not connected yet.");
+                        return;
+                    }
+
+                    // Trouver ou créer la playlist "Défaut"
+                    let defaultAlbum = albums.find(a => a.title === "Défaut");
+
+                    if (!defaultAlbum) {
+                        await albumConnection.invoke("CreateAlbumSignalR", "Défaut");
+                        const updated = await albumConnection.invoke<Playlist[]>("GetAllAlbumsSignalR");
+                        setAlbums(updated);
+                        defaultAlbum = updated.find(a => a.title === "Défaut");
+                    }
+
+                    if (!defaultAlbum) {
+                        console.error("❌ Impossible de trouver ou créer 'Défaut'");
+                        return;
+                    }
+
+                    // Ajouter la musique via SignalR
+                    await albumConnection.invoke("AddMusicToAlbumSignalR", {
+                        albumId: defaultAlbum.id,
+                        musicId,
+                    });
+
+                    // Rafraîchit la liste des albums
+                    const updated = await albumConnection.invoke<Playlist[]>("GetAllAlbumsSignalR");
+                    setAlbums(updated);
+                }
+
+
+                await addToDefaultPlaylist(musicId);
                 setDownloads(prev =>
                     prev.map(d =>
                         d.id === item.id ? { ...d, status: 'completed', progress: 100 } : d
@@ -148,6 +198,18 @@ export default function App() {
 
     // 🧭 Tabs
     const renderContent = () => {
+        if (openedPlaylistId) {
+            return (
+                <PlaylistPage
+                    playlistId={openedPlaylistId}
+                    albums={albums}
+                    tracks={library}
+                    onBack={() => setOpenedPlaylistId(null)}
+                    onTrackSelect={handleTrackSelect}
+                />
+            );
+        }
+
         switch (activeTab) {
             case 'player':
                 return (
@@ -165,6 +227,7 @@ export default function App() {
                         onTrackSelect={handleTrackSelect}
                     />
                 );
+
             case 'downloads':
                 return (
                     <DownloadsPage
@@ -174,18 +237,23 @@ export default function App() {
                         onConfirmDownloads={handleConfirmDownloads}
                     />
                 );
+
             case 'library':
                 return (
                     <LibraryPage
                         tracks={library}
+                        albums={albums}
                         currentTrack={currentTrack}
                         onTrackSelect={handleTrackSelect}
+                        onOpenPlaylist={(id) => setOpenedPlaylistId(id)}
                     />
                 );
+
             default:
                 return null;
         }
     };
+
 
     return (
         <ThemeProvider theme={theme}>
