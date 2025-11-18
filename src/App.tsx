@@ -206,6 +206,7 @@ export default function App() {
                     tracks={library}
                     onBack={() => setOpenedPlaylistId(null)}
                     onTrackSelect={handleTrackSelect}
+                    onAlbumsUpdated={setAlbums}
                 />
             );
         }

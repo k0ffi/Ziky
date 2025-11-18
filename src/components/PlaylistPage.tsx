@@ -13,7 +13,8 @@ import {
     TextField,
     Divider,
 } from "@mui/material";
-import { ArrowBack, Add } from "@mui/icons-material";
+
+import { ArrowBack, Add, Delete } from "@mui/icons-material";
 import { Play, Pause } from "lucide-react";
 import type { Playlist, Track } from "./Playlist";
 import { getAlbumConnection } from "../api/albumSignalRClient";
@@ -25,10 +26,10 @@ interface Props {
     tracks: Track[];
     onBack: () => void;
     onTrackSelect: (track: Track) => void;
-    currentTrack?: Track | null;
-    isPlaying?: boolean;
     onOpenPlaylist: (id: string) => void;
     onAlbumsUpdated: (albums: Playlist[]) => void;
+    currentTrack?: Track | null;
+    isPlaying?: boolean;
 }
 
 export function PlaylistPage({
@@ -37,10 +38,10 @@ export function PlaylistPage({
                                  tracks,
                                  onBack,
                                  onTrackSelect,
-                                 currentTrack,
-                                 isPlaying,
                                  onOpenPlaylist,
                                  onAlbumsUpdated,
+                                 currentTrack,
+                                 isPlaying,
                              }: Props) {
 
     const playlist = albums.find(a => a.id === playlistId);
@@ -69,34 +70,59 @@ export function PlaylistPage({
     );
 
     // ---------------------------------------------------------
-    // 🔥 AJOUT MUSIQUE → backend → refresh setAlbums → rerender
+    // 🔥 Ajouter une musique
     // ---------------------------------------------------------
     const addMusic = async (musicId: string) => {
         const conn = getAlbumConnection();
         if (!conn) return console.error("SignalR not ready");
 
-        // 1️⃣ Ajouter la musique dans le backend
         await conn.invoke("AddMusicToAlbumSignalR", {
             albumId: playlistId,
             musicId,
         });
 
-        // 2️⃣ Récupérer les playlists mises à jour
         const updated = await conn.invoke<Playlist[]>("GetAllAlbumsSignalR");
-
-        // 3️⃣ Mise à jour App.tsx → rerender instantané
         onAlbumsUpdated(updated);
 
-        // 4️⃣ Fermer le popup
         setSearchOpen(false);
         setQuery("");
     };
 
+    // ---------------------------------------------------------
+    // 🗑️ Supprimer une musique
+    // ---------------------------------------------------------
+    const removeMusic = async (musicId: string) => {
+        const conn = getAlbumConnection();
+        if (!conn) return console.error("SignalR not ready");
+
+        await conn.invoke("RemoveMusicFromAlbumSignalR", playlistId, musicId);
+
+        const updated = await conn.invoke<Playlist[]>("GetAllAlbumsSignalR");
+        onAlbumsUpdated(updated);
+    };
+
+    // ---------------------------------------------------------
+    // 🗑️ Supprimer la playlist
+    // ---------------------------------------------------------
+    const deleteAlbum = async () => {
+        const conn = getAlbumConnection();
+        if (!conn) return console.error("SignalR not ready");
+
+        await conn.invoke("RemoveAlbumSignalR", playlistId);
+
+        const updated = await conn.invoke<Playlist[]>("GetAllAlbumsSignalR");
+        onAlbumsUpdated(updated);
+
+        onBack();
+    };
+
+    // UI -----------------------------------------------------
     return (
         <Box sx={{ p: 3, display: "flex", flexDirection: "column", gap: 3 }}>
 
             {/* HEADER */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                {/* BACK */}
                 <IconButton
                     onClick={onBack}
                     sx={{
@@ -108,6 +134,7 @@ export function PlaylistPage({
                     <ArrowBack />
                 </IconButton>
 
+                {/* TITLE */}
                 <Typography
                     variant="h4"
                     sx={{
@@ -121,7 +148,7 @@ export function PlaylistPage({
                     {playlist.title}
                 </Typography>
 
-                {/* ➕ ADD MUSIC BUTTON */}
+                {/* ADD MUSIC */}
                 <IconButton
                     onClick={() => setSearchOpen(true)}
                     sx={{
@@ -131,6 +158,18 @@ export function PlaylistPage({
                     }}
                 >
                     <Add />
+                </IconButton>
+
+                {/* DELETE ALBUM */}
+                <IconButton
+                    onClick={deleteAlbum}
+                    sx={{
+                        bgcolor: "rgba(255,0,0,0.15)",
+                        backdropFilter: "blur(10px)",
+                        "&:hover": { bgcolor: "rgba(255,0,0,0.25)" }
+                    }}
+                >
+                    <Delete />
                 </IconButton>
             </Box>
 
@@ -214,6 +253,17 @@ export function PlaylistPage({
                                     <Typography variant="body2" color="text.secondary">
                                         {track.duration}
                                     </Typography>
+
+                                    {/* DELETE MUSIC BUTTON */}
+                                    <IconButton
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            removeMusic(track.id);
+                                        }}
+                                        sx={{ ml: 1, color: "red" }}
+                                    >
+                                        <Delete />
+                                    </IconButton>
                                 </ListItemButton>
                             </ListItem>
                         );

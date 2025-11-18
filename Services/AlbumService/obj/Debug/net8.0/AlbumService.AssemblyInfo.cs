@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlbumService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4cadf442331f7c4efa4b5f5ab239ba1e9ffa61a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fac4f4bf0ffc02cc28d80b0bae1b31bf95fec8f9")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlbumService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlbumService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
