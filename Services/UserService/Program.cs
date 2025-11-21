@@ -18,6 +18,10 @@ namespace UserService
     {
         public static void Main(string[] args)
         {
+            Console.WriteLine("-----------------------------------");
+            Console.WriteLine("Starting User Service...");
+            Console.WriteLine($"Environment: {Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
+            Console.WriteLine("-----------------------------------");
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.

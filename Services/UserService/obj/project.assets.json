@@ -3316,19 +3316,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/youssef/.nuget/packages/": {}
+    "/Users/mario/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/youssef/Github/Ripostify/Services/UserService/UserService.csproj",
+      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
       "projectName": "UserService",
-      "projectPath": "/Users/youssef/Github/Ripostify/Services/UserService/UserService.csproj",
-      "packagesPath": "/Users/youssef/.nuget/packages/",
-      "outputPath": "/Users/youssef/Github/Ripostify/Services/UserService/obj/",
+      "projectPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/UserService.csproj",
+      "packagesPath": "/Users/mario/.nuget/packages/",
+      "outputPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/UserService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/youssef/.nuget/NuGet/NuGet.Config"
+        "/Users/mario/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
