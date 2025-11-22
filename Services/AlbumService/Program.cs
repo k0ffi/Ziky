@@ -80,12 +80,12 @@ else
     PrepaData.prepPopulation(app, true);
 }
 
-// ⚠️ CORS doit être AVANT MapHub
+// CORS doit être AVANT MapHub
 app.UseCors("AllowFront");
 
 app.MapControllers();
 
-// 👉 SignalR hub
+//  SignalR hub
 app.MapHub<AlbumHub>("/albumHub");
 
 app.Run();
