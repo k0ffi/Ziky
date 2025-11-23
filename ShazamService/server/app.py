@@ -2,6 +2,11 @@ import time
 import threading
 from concurrent import futures
 import socket
+import tempfile
+import asyncio
+from shazamio import Shazam
+
+
 
 import redis
 import grpc
@@ -32,19 +37,105 @@ def hello():
     count = get_hit_count()
     return f'Hello World! I have been seen {count} times.\n'
 
+
+# -----------------------------
+# Ping HTTP pour tester le serveur
+# -----------------------------
+@app.route('/ping', methods=['POST', 'GET'])
+def ping():
+    # GET : juste pong
+    if request.method == 'GET':
+        return jsonify({'success': True, 'reply': 'pong'})
+
+    # POST : message custom
+    data = request.json or {}
+    msg = data.get('message', 'hello')
+    return jsonify({'success': True, 'reply': msg})
+
+
+@app.route('/shazam', methods=['POST'])
+def shazam_post():
+    data = request.json
+    audio_path = data.get('audio_path')
+    audio_content_b64 = data.get('audio_content')  # base64 string
+
+    if not audio_path or not audio_content_b64:
+        return jsonify({'success': False, 'message': 'audio_path et audio_content requis'}), 400
+
+    # Décoder Base64 en bytes
+    import base64
+    audio_content = base64.b64decode(audio_content_b64)
+
+    # Envoyer au serveur gRPC
+    with grpc.insecure_channel('localhost:5051') as channel:
+        stub = shazam_pb2_grpc.ShazamServiceStub(channel)
+        request_grpc = shazam_pb2.SendAudioRequest(
+            audio_path=audio_path,
+            audio_content=audio_content
+        )
+        response = stub.SendAudio(request_grpc)
+
+    return jsonify({'success': response.success, 'resultat': response.message})
+
+
 # -----------------------------
 # gRPC Service
 # -----------------------------
 class ShazamServiceServicer(shazam_pb2_grpc.ShazamServiceServicer):
     def SendAudio(self, request, context):
         audio_path = request.audio_path
-        print(f"Received audio path: {audio_path}")
-        # Simulons une réponse
+        audio_content = request.audio_content  # le blob reçu
+        print(f"Received audio path: {audio_path}, {len(audio_content)} bytes")
+
+        # Créer un fichier temporaire pour Shazam
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=True) as tmp_file:
+            tmp_file.write(audio_content)
+            tmp_file.flush()  # s'assurer que tout est écrit
+            shazam = Shazam()
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            out = loop.run_until_complete(shazam.recognize(tmp_file.name))  # fichier temporaire
+            loop.close()
+
+            urlsong = out["track"]["hub"]["actions"][1]["uri"]
+            image = out["track"]["images"]["background"]
+
+            out = out["track"]
+            out.pop("layout", None)
+            out.pop("type", None)
+            out.pop("key", None)
+            out.pop("images", None)
+            out.pop("subject", None)
+            out.pop("href", None)
+            out.pop("matches", None)
+            out.pop("location", None)
+            out.pop("timestamp", None)
+            out.pop("timezone", None)
+            out.pop("hub", None)
+            out.pop("share", None)
+            out.pop("sections", None)
+
+            out.pop("url", None)
+            out.pop("artists", None)
+            out.pop("urlparams", None)
+            out.pop("myshazam", None)
+            out.pop("highlightsurls", None)
+            out.pop("relatedtracksurl", None)
+            out.pop("albumadamid", None)
+            out.pop("trackadamid", None)
+            out["genres"]= out["genres"]["primary"]
+
+            out["songlink"]=urlsong
+            out["cover"] = image
+
+            # out["images"].pop("joecolor", None)
+
+
         return shazam_pb2.SendAudioResponse(
             success=True,
-            message=f"Audio received: {audio_path}"
+            message=f"{out}"
         )
-
+        
 def serve_grpc():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     shazam_pb2_grpc.add_ShazamServiceServicer_to_server(ShazamServiceServicer(), server)
