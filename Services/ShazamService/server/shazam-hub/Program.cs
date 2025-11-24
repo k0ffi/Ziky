@@ -5,34 +5,31 @@ using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSignalR();
-
+// CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowReact", policy =>
+    options.AddPolicy("AllowAll", policy =>
     {
-        policy.WithOrigins(
-                "http://localhost:5173",
-                "http://127.0.0.1:5173"
-            )
-            .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials();  
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
     });
 });
 
+// SignalR
+builder.Services.AddSignalR();
+
 var app = builder.Build();
 
-app.UseCors("AllowReact");
-
+app.UseCors("AllowAll");
 app.UseRouting();
 
 app.MapHub<ShazamHub>("/shazamHub");
 
-// Test endpoint
 app.MapGet("/", () => "ShazamHub running");
 
-// Permet Docker/local
-app.Urls.Add("http://+:80");
+// Force port 9870
+app.Urls.Clear();
+app.Urls.Add("http://+:9870");
 
 app.Run();
