@@ -71,7 +71,7 @@ export default tseslint.config([
 
 
 
-#Kubernetese 
+# Kubernetese 
 
 
 installer le gateway   : 
