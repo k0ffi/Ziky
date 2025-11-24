@@ -1,150 +1,93 @@
-// src/components/ShazamPage.tsx
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Box, Button, Typography, CircularProgress } from "@mui/material";
-import { getShazamConnection, startShazamSignalR } from "../api/shazamSignalRClient";
+import { startShazamSignalR, getShazamConnection } from "../api/shazamSignalRClient";
 
 export function ShazamPage() {
-    const [isRecording, setIsRecording] = useState(false);
-    const [isProcessing, setIsProcessing] = useState(false);
-    const [detectedTitle, setDetectedTitle] = useState<string | null>(null);
-    const [error, setError] = useState<string | null>(null);
-
-    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-    const chunksRef = useRef<BlobPart[]>([]);
+    const [listening, setListening] = useState(false);
+    const [result, setResult] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        startShazamSignalR();
+        startShazamSignalR((title) => {
+            setLoading(false);
+            setListening(false);
+            setResult(title || "Titre inconnu");
+        });
     }, []);
 
-    const startRecording = async () => {
-        setDetectedTitle(null);
-        setError(null);
+    async function recordAndSend() {
+        setListening(true);
+        setLoading(true);
+        setResult(null);
 
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-
-            const recorder = new MediaRecorder(stream);
-            mediaRecorderRef.current = recorder;
-            chunksRef.current = [];
-
-            recorder.ondataavailable = (e) => {
-                if (e.data.size > 0) chunksRef.current.push(e.data);
-            };
-
-            recorder.onstop = () => handleAudioReady();
-
-            recorder.start();
-            setIsRecording(true);
-
-        } catch (err: any) {
-            setError(err.message);
-        }
-    };
-
-    const stopRecording = () => {
-        if (!mediaRecorderRef.current) return;
-        mediaRecorderRef.current.stop();
-        mediaRecorderRef.current.stream.getTracks().forEach(t => t.stop());
-        setIsRecording(false);
-    };
-
-    const handleAudioReady = async () => {
-        setIsProcessing(true);
-
-        try {
-            const blob = new Blob(chunksRef.current, { type: "audio/webm" });
-            const base64 = await blobToBase64(blob);
-
-            const conn = getShazamConnection();
-            if (!conn) throw new Error("SignalR non connecté à ShazamHub");
-
-            const requestId = crypto.randomUUID();
-
-            const handler = (title: string) => {
-                setDetectedTitle(title);
-                setIsProcessing(false);
-                conn.off("ReceiveResult", handler);
-            };
-
-            conn.on("ReceiveResult", handler);
-
-            await conn.invoke(
-                "SendAudioGetNameOnly",
-                requestId,
-                "",         // audioPath => vide (on utilise le base64)
-                base64      // audioBase64
-            );
-
-        } catch (err: any) {
-            setError(err.message);
-            setIsProcessing(false);
-        }
-    };
-
-    const blobToBase64 = (blob: Blob): Promise<string> =>
-        new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result?.toString().split(",")[1] || "");
-            reader.readAsDataURL(blob);
+        // 🎙 Capture audio du PC
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+            }
         });
 
+        const mediaRecorder = new MediaRecorder(stream);
+        const chunks: BlobPart[] = [];
+
+        mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+
+        return new Promise<void>((resolve) => {
+            mediaRecorder.onstop = async () => {
+                const blob = new Blob(chunks, { type: "audio/webm" });
+                const arrayBuffer = await blob.arrayBuffer();
+                const base64Audio = btoa(
+                    new Uint8Array(arrayBuffer)
+                        .reduce((data, byte) => data + String.fromCharCode(byte), "")
+                );
+
+                const conn = getShazamConnection();
+                if (!conn) {
+                    alert("SignalR pas connecté");
+                    setLoading(false);
+                    return;
+                }
+
+                const requestId = crypto.randomUUID();
+
+                await conn.invoke("SendAudioGetNameOnly", requestId, "mic-record.webm", base64Audio);
+
+                resolve();
+            };
+
+            mediaRecorder.start();
+            setTimeout(() => mediaRecorder.stop(), 3000); // 🎧 3 sec
+        });
+    }
+
     return (
-        <Box
-            sx={{
-                p: 4,
-                maxWidth: 420,
-                borderRadius: "20px",
-                background: "rgba(0,0,0,0.5)",
-                backdropFilter: "blur(12px)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-            }}
-        >
-            <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                🎵 Reconnaissance musicale
+        <Box sx={{ p: 4, textAlign: "center" }}>
+            <Typography variant="h3" sx={{ mb: 4 }}>
+                🎵 Shazam
             </Typography>
 
-            <Typography variant="body2" sx={{ opacity: 0.8 }}>
-                Appuie sur Start, laisse la musique jouer, puis Stop.
-            </Typography>
-
-            <Box sx={{ display: "flex", gap: 2 }}>
+            {!listening && (
                 <Button
                     variant="contained"
-                    color="primary"
-                    disabled={isRecording || isProcessing}
-                    onClick={startRecording}
+                    size="large"
+                    onClick={recordAndSend}
                 >
-                    Start
+                    🎤 Écouter 3 secondes
                 </Button>
+            )}
 
-                <Button
-                    variant="outlined"
-                    color="error"
-                    disabled={!isRecording}
-                    onClick={stopRecording}
-                >
-                    Stop
-                </Button>
-            </Box>
-
-            {isProcessing && (
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <CircularProgress size={22} />
-                    <Typography>Analyse en cours…</Typography>
+            {listening && (
+                <Box sx={{ my: 4 }}>
+                    <CircularProgress />
+                    <Typography sx={{ mt: 2 }}>Écoute en cours...</Typography>
                 </Box>
             )}
 
-            {detectedTitle && (
-                <Typography sx={{ mt: 2 }}>
-                    🎧 Titre détecté : <b>{detectedTitle}</b>
-                </Typography>
-            )}
-
-            {error && (
-                <Typography sx={{ color: "red", mt: 2 }}>
-                    {error}
+            {result && (
+                <Typography variant="h5" sx={{ mt: 4 }}>
+                    🎶 Résultat : <b>{result}</b>
                 </Typography>
             )}
         </Box>
