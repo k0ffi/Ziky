@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: streaming-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: streamingservice
+  template:
+    metadata:
+      labels:
+        app: streamingservice
+    spec:
+      containers:
+        - name: streamingservice
+          image: k0ffi/streamingservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: streamingservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: streamingservice
+  ports:
+  - name: streamingservice
+    protocol: TCP
+    port: 8092
+    targetPort: 8092
+

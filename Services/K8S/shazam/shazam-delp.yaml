@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shazam-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shazamservice
+  template:
+    metadata:
+      labels:
+        app: shazamservice
+    spec:
+      containers:
+        - name: shazamservice
+          image: k0ffi/shazamservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shazamservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: shazamservice
+  ports:
+  - name: shazamservice
+    protocol: TCP
+    port: 9870
+    targetPort: 9870

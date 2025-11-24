@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: searchservice
+  template:
+    metadata:
+      labels:
+        app: searchservice
+    spec:
+      containers:
+        - name: searchservice
+          image: k0ffi/searchservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: searchservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: searchservice
+  ports:
+  - name: searchservice
+    protocol: TCP  
+    port: 8090
+    targetPort: 8090
