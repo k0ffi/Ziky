@@ -1,137 +1,119 @@
+// src/components/ShazamPage.tsx
 import { useEffect, useState } from "react";
-import { Box, Button, Typography, CircularProgress } from "@mui/material";
+import {
+    Box,
+    Button,
+    Typography,
+    CircularProgress,
+} from "@mui/material";
 import { startShazamSignalR, getShazamConnection } from "../api/shazamSignalRClient";
 
 export function ShazamPage() {
     const [listening, setListening] = useState(false);
     const [result, setResult] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
+    // Connexion SignalR + handler ReceiveResult
     useEffect(() => {
-        startShazamSignalR((title) => {
+        startShazamSignalR((text) => {
+            console.log("[ShazamPage] Résultat reçu:", text);
             setLoading(false);
             setListening(false);
-            setResult(title || "Titre inconnu");
+            setError(null);
+            setResult(text || "Titre inconnu");
         });
     }, []);
-
-    // ------------------------------------------------------------
-    // 🔊 Convert WEBM → WAV (compatible avec ton backend Python)
-    // ------------------------------------------------------------
-
-    function audioBufferToWav(buffer: AudioBuffer) {
-        const numOfChan = buffer.numberOfChannels;
-        const btw = 16;
-        const length = buffer.length * (btw / 8) * numOfChan + 44;
-        const out = new ArrayBuffer(length);
-        const view = new DataView(out);
-
-        function writeUTFBytes(view: DataView, offset: number, string: string) {
-            for (let i = 0; i < string.length; i++) {
-                view.setUint8(offset + i, string.charCodeAt(i));
-            }
-        }
-
-        let offset = 0;
-
-        writeUTFBytes(view, offset, 'RIFF'); offset += 4;
-        view.setUint32(offset, length - 8, true); offset += 4;
-        writeUTFBytes(view, offset, 'WAVE'); offset += 4;
-        writeUTFBytes(view, offset, 'fmt '); offset += 4;
-        view.setUint32(offset, 16, true); offset += 4;
-        view.setUint16(offset, 1, true); offset += 2;
-        view.setUint16(offset, numOfChan, true); offset += 2;
-        view.setUint32(offset, buffer.sampleRate, true); offset += 4;
-        view.setUint32(offset, buffer.sampleRate * numOfChan * (btw / 8), true); offset += 4;
-        view.setUint16(offset, numOfChan * (btw / 8), true); offset += 2;
-        view.setUint16(offset, btw, true); offset += 2;
-        writeUTFBytes(view, offset, 'data'); offset += 4;
-        view.setUint32(offset, length - offset - 4, true); offset += 4;
-
-        for (let c = 0; c < numOfChan; c++) {
-            const channelData = buffer.getChannelData(c);
-            let pos = 44 + c * 2;
-
-            for (let i = 0; i < channelData.length; i++, pos += numOfChan * 2) {
-                let sample = Math.max(-1, Math.min(1, channelData[i]));
-                view.setInt16(pos, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
-            }
-        }
-
-        return out;
-    }
-
-    async function convertWebmToWav(webmBlob: Blob): Promise<Blob> {
-        const arrayBuffer = await webmBlob.arrayBuffer();
-        const audioCtx = new AudioContext();
-        const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-
-        const wavArrayBuffer = audioBufferToWav(audioBuffer);
-        return new Blob([wavArrayBuffer], { type: "audio/wav" });
-    }
-
-    // ------------------------------------------------------------
-    // 🎙 ENREGISTREMENT + ENVOI AU SIGNALR
-    // ------------------------------------------------------------
 
     async function recordAndSend() {
         setListening(true);
         setLoading(true);
         setResult(null);
+        setError(null);
 
-        const stream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                echoCancellation: false,
-                noiseSuppression: false,
-                autoGainControl: false
-            }
-        });
+        try {
+            // 🎙 Capture micro
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: false,
+                    noiseSuppression: false,
+                    autoGainControl: false,
+                },
+            });
 
-        const mediaRecorder = new MediaRecorder(stream);
-        const chunks: BlobPart[] = [];
+            const mediaRecorder = new MediaRecorder(stream);
+            const chunks: BlobPart[] = [];
 
-        mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
-
-        return new Promise<void>((resolve) => {
-            mediaRecorder.onstop = async () => {
-                const webmBlob = new Blob(chunks, { type: "audio/webm" });
-
-                // 🔥 Convertir WEBM en WAV compatible Shazam
-                const wavBlob = await convertWebmToWav(webmBlob);
-
-                const arrayBuffer = await wavBlob.arrayBuffer();
-                const base64Audio = btoa(
-                    new Uint8Array(arrayBuffer)
-                        .reduce((data, byte) => data + String.fromCharCode(byte), "")
-                );
-
-                const conn = getShazamConnection();
-                if (!conn) {
-                    alert("SignalR pas connecté");
-                    setLoading(false);
-                    return;
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data.size > 0) {
+                    chunks.push(e.data);
                 }
+            };
 
-                const requestId = crypto.randomUUID();
+            mediaRecorder.onerror = (e) => {
+                console.error("MediaRecorder error:", e.error);
+                setError("Erreur d'enregistrement audio");
+                setLoading(false);
+                setListening(false);
+            };
 
-                await conn.invoke(
-                    "SendAudioGetNameOnly",
-                    requestId,
-                    "mic-record.wav",
-                    base64Audio
-                );
+            mediaRecorder.onstop = async () => {
+                try {
+                    // Stopper toutes les tracks du stream
+                    stream.getTracks().forEach(t => t.stop());
 
-                resolve();
+                    const blob = new Blob(chunks, { type: "audio/webm" });
+                    const arrayBuffer = await blob.arrayBuffer();
+                    const uint8 = new Uint8Array(arrayBuffer);
+
+                    // Base64
+                    let binary = "";
+                    for (let i = 0; i < uint8.length; i++) {
+                        binary += String.fromCharCode(uint8[i]);
+                    }
+                    const base64Audio = btoa(binary);
+
+                    const conn = getShazamConnection();
+                    if (!conn) {
+                        setError("SignalR n'est pas connecté");
+                        setLoading(false);
+                        setListening(false);
+                        return;
+                    }
+
+                    const requestId = crypto.randomUUID();
+
+                    // 🔥 Appel SendAudioGetNameOnly côté Hub
+                    await conn.invoke(
+                        "SendAudioGetNameOnly",
+                        requestId,
+                        "mic-record.webm",
+                        base64Audio
+                    );
+                } catch (err: any) {
+                    console.error("Erreur post-enregistrement:", err);
+                    setError("Erreur lors de l'envoi audio");
+                    setLoading(false);
+                    setListening(false);
+                }
             };
 
             mediaRecorder.start();
-            setTimeout(() => mediaRecorder.stop(), 3000);
-        });
+            console.log("🎧 Enregistrement démarré...");
+            // 3 secondes puis stop
+            setTimeout(() => {
+                if (mediaRecorder.state !== "inactive") {
+                    mediaRecorder.stop();
+                    console.log("🎧 Enregistrement stoppé (3s)");
+                }
+            }, 3000);
+        } catch (err: any) {
+            console.error("Erreur getUserMedia:", err);
+            setError("Impossible d'accéder au micro");
+            setLoading(false);
+            setListening(false);
+        }
     }
-
-    // ------------------------------------------------------------
-    // UI
-    // ------------------------------------------------------------
 
     return (
         <Box sx={{ p: 4, textAlign: "center" }}>
@@ -144,6 +126,7 @@ export function ShazamPage() {
                     variant="contained"
                     size="large"
                     onClick={recordAndSend}
+                    disabled={loading}
                 >
                     🎤 Écouter 3 secondes
                 </Button>
@@ -154,6 +137,21 @@ export function ShazamPage() {
                     <CircularProgress />
                     <Typography sx={{ mt: 2 }}>Écoute en cours...</Typography>
                 </Box>
+            )}
+
+            {loading && !listening && (
+                <Box sx={{ my: 2 }}>
+                    <CircularProgress size={20} />
+                    <Typography sx={{ mt: 1, fontSize: 14 }}>
+                        Analyse en cours...
+                    </Typography>
+                </Box>
+            )}
+
+            {error && (
+                <Typography color="error" sx={{ mt: 3 }}>
+                    {error}
+                </Typography>
             )}
 
             {result && (
