@@ -29,7 +29,7 @@ WORKDIR /root/
 COPY --from=builder /app/streamingservice .
 
 # Exposer le port de votre service
-EXPOSE 8092
+EXPOSE 9000
 
 # Commande par défaut
 CMD ["./streamingservice"]

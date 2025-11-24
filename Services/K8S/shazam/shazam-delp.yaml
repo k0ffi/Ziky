@@ -15,6 +15,9 @@ spec:
       containers:
         - name: shazamservice
           image: k0ffi/shazamservice:latest
+          ports:
+            - containerPort: 5000
+            - containerPort: 5051
 ---
 apiVersion: v1
 kind: Service
@@ -25,7 +28,11 @@ spec:
   selector:
     app: shazamservice
   ports:
-  - name: shazamservice
-    protocol: TCP
-    port: 9870
-    targetPort: 9870
+    - name: http
+      protocol: TCP
+      port: 9870      # Port exposé pour accéder au service
+      targetPort: 5000  # Port à l’intérieur du conteneur
+    - name: grpc
+      protocol: TCP
+      port: 9871
+      targetPort: 5051
