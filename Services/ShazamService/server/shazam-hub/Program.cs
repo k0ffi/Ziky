@@ -5,36 +5,34 @@ using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Ajouter SignalR
 builder.Services.AddSignalR();
 
-// Autoriser CORS pour React Native / toute origine
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy =>
+    options.AddPolicy("AllowReact", policy =>
     {
-        policy
-            .AllowAnyMethod()
+        policy.WithOrigins(
+                "http://localhost:5173",
+                "http://127.0.0.1:5173"
+            )
             .AllowAnyHeader()
-            .AllowAnyOrigin();
+            .AllowAnyMethod()
+            .AllowCredentials();  
     });
 });
 
 var app = builder.Build();
 
-// Activer CORS
-app.UseCors();
+app.UseCors("AllowReact");
 
-// Routing
 app.UseRouting();
 
-// Map Hub SignalR
 app.MapHub<ShazamHub>("/shazamHub");
 
-// Simple endpoint pour test
+// Test endpoint
 app.MapGet("/", () => "ShazamHub running");
 
-// Écouter toutes les interfaces pour Docker / réseau local
+// Permet Docker/local
 app.Urls.Add("http://+:80");
 
 app.Run();
