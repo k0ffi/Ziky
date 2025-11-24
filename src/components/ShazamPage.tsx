@@ -1,118 +1,120 @@
-// src/components/ShazamPage.tsx
 import { useEffect, useState } from "react";
-import {
-    Box,
-    Button,
-    Typography,
-    CircularProgress,
-} from "@mui/material";
+import { Box, Button, Typography, CircularProgress } from "@mui/material";
 import { startShazamSignalR, getShazamConnection } from "../api/shazamSignalRClient";
+
+import { FFmpeg } from "@ffmpeg/ffmpeg";
+import { fetchFile } from "@ffmpeg/util";
 
 export function ShazamPage() {
     const [listening, setListening] = useState(false);
     const [result, setResult] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
-    // Connexion SignalR + handler ReceiveResult
+    // ======== INIT SIGNALR LISTENER ========
     useEffect(() => {
-        startShazamSignalR((text) => {
-            console.log("[ShazamPage] Résultat reçu:", text);
+        startShazamSignalR((title) => {
             setLoading(false);
             setListening(false);
-            setError(null);
-            setResult(text || "Titre inconnu");
+            setResult(title || "Titre inconnu");
         });
     }, []);
 
+    // ======== CONVERT WEBM → WAV (compatible Shazamio) ========
+    async function convertBlobToWavBase64(blob: Blob): Promise<string> {
+        console.log("🎧 CONVERSION WebM → WAV…");
+
+        const ffmpeg = new FFmpeg();
+        await ffmpeg.load();
+
+        const arrayBuffer = await blob.arrayBuffer();
+        const webmData = new Uint8Array(arrayBuffer);
+
+        await ffmpeg.writeFile("input.webm", webmData);
+
+        // Convertir en WAV PCM 16-bit
+        await ffmpeg.exec(["-i", "input.webm", "-ar", "44100", "-ac", "2", "output.wav"]);
+
+        const wav = await ffmpeg.readFile("output.wav");
+
+        // Convert WAV en base64
+        let binary = "";
+        wav.forEach((b) => (binary += String.fromCharCode(b)));
+
+        return btoa(binary);
+    }
+
+    // ======== ENREGISTREMENT + ENVOI ========
     async function recordAndSend() {
         setListening(true);
         setLoading(true);
         setResult(null);
-        setError(null);
+
+        console.log("🎙 Capture audio démarrée…");
+
+        let stream: MediaStream;
 
         try {
-            // 🎙 Capture micro
-            const stream = await navigator.mediaDevices.getUserMedia({
+            stream = await navigator.mediaDevices.getUserMedia({
                 audio: {
                     echoCancellation: false,
                     noiseSuppression: false,
                     autoGainControl: false,
-                },
-            });
-
-            const mediaRecorder = new MediaRecorder(stream);
-            const chunks: BlobPart[] = [];
-
-            mediaRecorder.ondataavailable = (e) => {
-                if (e.data.size > 0) {
-                    chunks.push(e.data);
                 }
-            };
+            });
+        } catch (err) {
+            alert("Micro non autorisé.");
+            setListening(false);
+            setLoading(false);
+            return;
+        }
 
-            mediaRecorder.onerror = (e) => {
-                console.error("MediaRecorder error:", e.error);
-                setError("Erreur d'enregistrement audio");
+        const mediaRecorder = new MediaRecorder(stream);
+        const chunks: BlobPart[] = [];
+
+        mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+
+        mediaRecorder.onstop = async () => {
+            console.log("🎧 Enregistrement stoppé");
+
+            const blob = new Blob(chunks, { type: "audio/webm" });
+
+            console.log("FORMAT ENREGISTRÉ:", blob.type, "taille:", blob.size);
+
+            // Convertir en WAV → compatible backend
+            const base64Wav = await convertBlobToWavBase64(blob);
+
+            console.log("📨 Envoi au SignalR… WAV:", base64Wav.length, "chars");
+
+            const conn = getShazamConnection();
+            if (!conn) {
+                alert("SignalR pas connecté");
                 setLoading(false);
                 setListening(false);
-            };
+                return;
+            }
 
-            mediaRecorder.onstop = async () => {
-                try {
-                    // Stopper toutes les tracks du stream
-                    stream.getTracks().forEach(t => t.stop());
+            const requestId = crypto.randomUUID();
 
-                    const blob = new Blob(chunks, { type: "audio/webm" });
-                    const arrayBuffer = await blob.arrayBuffer();
-                    const uint8 = new Uint8Array(arrayBuffer);
+            try {
+                await conn.invoke(
+                    "SendAudioGetNameOnly",
+                    requestId,
+                    "mic.wav",
+                    base64Wav
+                );
+            } catch (err) {
+                console.error("❌ Erreur SignalR:", err);
+                alert("Erreur d’envoi SignalR");
+                setLoading(false);
+                setListening(false);
+            }
+        };
 
-                    // Base64
-                    let binary = "";
-                    for (let i = 0; i < uint8.length; i++) {
-                        binary += String.fromCharCode(uint8[i]);
-                    }
-                    const base64Audio = btoa(binary);
+        // Lancer 3 secondes d'écoute
+        mediaRecorder.start();
+        console.log("🎧 Enregistrement (3s)…");
 
-                    const conn = getShazamConnection();
-                    if (!conn) {
-                        setError("SignalR n'est pas connecté");
-                        setLoading(false);
-                        setListening(false);
-                        return;
-                    }
-
-                    const requestId = crypto.randomUUID();
-
-                    // 🔥 Appel SendAudioGetNameOnly côté Hub
-                    await conn.invoke(
-                        "SendAudioGetNameOnly",
-                        requestId,
-                        "mic-record.webm",
-                        base64Audio
-                    );
-                } catch (err: any) {
-                    console.error("Erreur post-enregistrement:", err);
-                    setError("Erreur lors de l'envoi audio");
-                    setLoading(false);
-                    setListening(false);
-                }
-            };
-
-            mediaRecorder.start();
-            console.log("🎧 Enregistrement démarré...");
-            // 3 secondes puis stop
-            setTimeout(() => {
-                if (mediaRecorder.state !== "inactive") {
-                    mediaRecorder.stop();
-                    console.log("🎧 Enregistrement stoppé (3s)");
-                }
-            }, 3000);
-        } catch (err: any) {
-            console.error("Erreur getUserMedia:", err);
-            setError("Impossible d'accéder au micro");
-            setLoading(false);
-            setListening(false);
-        }
+        setTimeout(() => mediaRecorder.stop(), 3000);
     }
 
     return (
@@ -126,7 +128,6 @@ export function ShazamPage() {
                     variant="contained"
                     size="large"
                     onClick={recordAndSend}
-                    disabled={loading}
                 >
                     🎤 Écouter 3 secondes
                 </Button>
@@ -135,23 +136,8 @@ export function ShazamPage() {
             {listening && (
                 <Box sx={{ my: 4 }}>
                     <CircularProgress />
-                    <Typography sx={{ mt: 2 }}>Écoute en cours...</Typography>
+                    <Typography sx={{ mt: 2 }}>Écoute en cours…</Typography>
                 </Box>
-            )}
-
-            {loading && !listening && (
-                <Box sx={{ my: 2 }}>
-                    <CircularProgress size={20} />
-                    <Typography sx={{ mt: 1, fontSize: 14 }}>
-                        Analyse en cours...
-                    </Typography>
-                </Box>
-            )}
-
-            {error && (
-                <Typography color="error" sx={{ mt: 3 }}>
-                    {error}
-                </Typography>
             )}
 
             {result && (
