@@ -8,7 +8,7 @@ import {
     Typography,
     Tooltip,
 } from "@mui/material";
-import { Music, Download, Library } from "lucide-react";
+import { Music, Download, Library, Mic } from "lucide-react"; // 👈 Mic ajouté
 import { useState } from "react";
 
 interface SidebarProps {
@@ -19,10 +19,12 @@ interface SidebarProps {
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
     const [collapsed, setCollapsed] = useState(false);
 
+    // 🟣 Onglets disponibles, Shazam inclus
     const tabs = [
         { id: "player", label: "Player", icon: Music },
         { id: "downloads", label: "Downloads", icon: Download },
         { id: "library", label: "Library", icon: Library },
+        { id: "shazam", label: "Identify", icon: Mic }, // 🔥 Nouvel onglet
     ];
 
     return (
@@ -35,7 +37,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 transition: "width 0.3s ease",
                 overflow: "hidden",
 
-                /** ✅ Transparence totale, pas de ligne, pas d'ombre */
+                // Full transparent
                 backgroundColor: "transparent !important",
                 background: "transparent !important",
                 border: "none !important",
@@ -44,13 +46,8 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 WebkitBackdropFilter: "none !important",
             }}
         >
-            {/* Header */}
-            <Box
-                sx={{
-                    p: 3,
-                    textAlign: collapsed ? "center" : "left",
-                }}
-            >
+            {/* HEADER */}
+            <Box sx={{ p: 3, textAlign: collapsed ? "center" : "left" }}>
                 {!collapsed ? (
                     <Typography
                         variant="h5"
@@ -69,7 +66,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 )}
             </Box>
 
-            {/* Navigation */}
+            {/* NAVIGATION */}
             <List sx={{ flex: 1, p: collapsed ? 1 : 2 }}>
                 {tabs.map((tab) => {
                     const Icon = tab.icon;
