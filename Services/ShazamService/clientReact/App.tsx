@@ -2,9 +2,10 @@ import React, { useRef, useState, useEffect } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native';
 import { Audio } from 'expo-av';
+import * as SignalR from '@microsoft/signalr';
 
 export default function App() {
-  const [server, setServer] = useState('http://192.168.1.101:5000');
+  const [server, setServer] = useState('http://192.168.1.101:8080');
   const [response, setResponse] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [lastRecording, setLastRecording] = useState<string | null>(null);
@@ -13,13 +14,50 @@ export default function App() {
   const recordingRef = useRef<Audio.Recording | null>(null);
   const sliceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  // SignalR connection
+  const connectionRef = useRef<SignalR.HubConnection | null>(null);
+
+  // Connexion au hub
+  useEffect(() => {
+    const connection = new SignalR.HubConnectionBuilder()
+      .withUrl(`${server}/shazamHub`)
+      .withAutomaticReconnect()
+      .build();
+
+    connection.on("ReceiveResult", (requestId, success, message) => {
+      setResponse({ requestId, success, message });
+      setRecordingStatus("Réponse reçue du serveur.");
+    });
+
+    //TITRE only
+    // connection.on("ReceiveResult", (message) => {
+    //   setResponse({message });
+    //   setRecordingStatus("Réponse reçue du serveur.");
+    // });
+
+    connection.on("ReceiveAudioTitle", (title) => {
+      setResponse({ title });
+      setRecordingStatus(`Titre reçu: ${title}`);
+    });
+
+    connection.start()
+      .then(() => console.log("SignalR connecté"))
+      .catch(err => console.error("SignalR ERROR:", err));
+
+    connectionRef.current = connection;
+
+    return () => {
+      connection.stop();
+    };
+  }, [server]);
+
+  // Ping via SignalR — conforme au proto gRPC
   const sendPing = async () => {
+    if (!connectionRef.current) return;
     setLoading(true);
-    setResponse(null);
     try {
-      const res = await fetch(`${server}/ping`);
-      const data = await res.json();
-      setResponse(data);
+      await connectionRef.current.invoke("Ping", "Hello from client");
+      setResponse({ message: "Ping envoyé via SignalR" });
     } catch (err) {
       setResponse({ error: String(err) });
     } finally {
@@ -27,6 +65,7 @@ export default function App() {
     }
   };
 
+  // ---------------- Enregistrement 5s ----------------
   const startRecordingSlice = async () => {
     try {
       if (recordingRef.current) return;
@@ -46,14 +85,14 @@ export default function App() {
       await recording.prepareToRecordAsync(Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY);
       await recording.startAsync();
       recordingRef.current = recording;
-      setRecordingStatus('Enregistrement en cours (5s)...');
+      setRecordingStatus('Enregistrement (5s)...');
 
       sliceTimerRef.current = setTimeout(async () => {
         await stopRecordingSlice();
       }, 5000);
     } catch (err) {
-      console.error('Recording error:', err);
-      setRecordingStatus(`Erreur enregistrement: ${err}`);
+      console.error(err);
+      setRecordingStatus(`Erreur: ${err}`);
     }
   };
 
@@ -64,65 +103,134 @@ export default function App() {
       const uri = recordingRef.current.getURI()!;
       recordingRef.current = null;
       if (sliceTimerRef.current) clearTimeout(sliceTimerRef.current);
-      sliceTimerRef.current = null;
 
       setLastRecording(uri);
-      setRecordingStatus('Enregistrement terminé, envoi en cours...');
+      setRecordingStatus('Conversion audio...');
       await convertAndSendAudio(uri);
     } catch (err) {
-      console.error('Stop recording error:', err);
-      setRecordingStatus(`Erreur stop: ${err}`);
+      console.error(err);
+      setRecordingStatus(`Erreur: ${err}`);
     }
   };
 
   const convertAndSendAudio = async (fileUri: string) => {
     try {
-      const fileArrayBuffer = await fetch(fileUri).then(res => res.arrayBuffer());
-      const uint8Array = new Uint8Array(fileArrayBuffer);
+      const arrayBuffer = await fetch(fileUri).then(res => res.arrayBuffer());
+      const uint8Array = new Uint8Array(arrayBuffer);
 
       let binary = '';
       for (let i = 0; i < uint8Array.length; i++) {
         binary += String.fromCharCode(uint8Array[i]);
       }
-      const audioContentB64 = btoa(binary);
+
+      const audioB64 = btoa(binary);
       const fileName = fileUri.split('/').pop();
 
-      await sendAudio({ audio_path: fileName, audio_content: audioContentB64 });
+      await sendAudio("req-audio-1", fileName, audioB64);
     } catch (err) {
-      console.error('Conversion audio error:', err);
-      setRecordingStatus(`Impossible de convertir l’audio: ${err}`);
+      console.error(err);
+      setRecordingStatus(`Erreur conversion: ${err}`);
     }
   };
 
-  const sendAudio = async (payload: { audio_path: string | undefined; audio_content: string }) => {
-    setLoading(true);
-    setResponse(null);
+  const sendAudio = async (requestId: string, audioPath: string | undefined, audioBase64: string) => {
+    if (!connectionRef.current) return;
+    setRecordingStatus('Envoi audio...');
     try {
-      const res = await fetch(`${server}/shazam`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      setResponse(data);
-      setRecordingStatus('Envoi terminé'); // met à jour le status dès que le serveur répond
+      await connectionRef.current.invoke(
+        "SendAudio",
+        requestId,
+        audioPath,
+        audioBase64
+      );
+      setRecordingStatus('Audio envoyé (SignalR)');
     } catch (err) {
-      setResponse({ error: String(err) });
-      setRecordingStatus(`Erreur envoi: ${err}`);
-    } finally {
-      setLoading(false);
+      setRecordingStatus(`Erreur SignalR: ${err}`);
     }
   };
 
+  // ---------------- Enregistrement  5s et obtenir uniquemnet le titre ----------------
+  const startRecordingTitleSlice = async () => {
+    try {
+      if (recordingRef.current) return;
+
+      const { granted } = await Audio.requestPermissionsAsync();
+      if (!granted) {
+        setRecordingStatus('Microphone non autorisé');
+        return;
+      }
+
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: true,
+        playsInSilentModeIOS: true,
+      });
+
+      const recording = new Audio.Recording();
+      await recording.prepareToRecordAsync(Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY);
+      await recording.startAsync();
+      recordingRef.current = recording;
+      setRecordingStatus('Enregistrement pour titre (5s)...');
+
+      sliceTimerRef.current = setTimeout(async () => {
+        if (!recordingRef.current) return;
+        await recordingRef.current.stopAndUnloadAsync();
+        const uri = recordingRef.current.getURI()!;
+        recordingRef.current = null;
+        if (sliceTimerRef.current) clearTimeout(sliceTimerRef.current);
+
+        setLastRecording(uri);
+        setRecordingStatus('Conversion audio pour titre...');
+        await convertAndSendAudioTitleOnly(uri);
+      }, 5000);
+    } catch (err) {
+      console.error(err);
+      setRecordingStatus(`Erreur: ${err}`);
+    }
+  };
+
+  const convertAndSendAudioTitleOnly = async (fileUri: string) => {
+    try {
+      const arrayBuffer = await fetch(fileUri).then(res => res.arrayBuffer());
+      const uint8Array = new Uint8Array(arrayBuffer);
+
+      let binary = '';
+      for (let i = 0; i < uint8Array.length; i++) {
+        binary += String.fromCharCode(uint8Array[i]);
+      }
+
+      const audioB64 = btoa(binary);
+      const fileName = fileUri.split('/').pop();
+
+      await sendAudioGetNameOnly("req-audio-title", fileName, audioB64);
+    } catch (err) {
+      console.error(err);
+      setRecordingStatus(`Erreur conversion: ${err}`);
+    }
+  };
+
+  const sendAudioGetNameOnly = async (requestId: string, audioPath: string | undefined, audioBase64: string) => {
+    if (!connectionRef.current) return;
+    setRecordingStatus('Envoi audio (titre seulement)...');
+    try {
+      await connectionRef.current.invoke(
+        "SendAudioGetNameOnly",
+        requestId,
+        audioPath,
+        audioBase64
+      );
+    } catch (err) {
+      setRecordingStatus(`Erreur SignalR: ${err}`);
+    }
+  };
+
+  // ---------------- JSX ----------------
   const ResponseDisplay = ({ response }: { response: any }) => (
     <View style={styles.result}>
       <Text style={styles.subtitle}>Response:</Text>
       {response ? (
-        response.error ? (
-          <Text style={styles.error}>{response.error}</Text>
-        ) : (
-          <Text selectable>{JSON.stringify(response, null, 2)}</Text>
-        )
+        response.error
+          ? <Text style={styles.error}>{response.error}</Text>
+          : <Text selectable>{JSON.stringify(response, null, 2)}</Text>
       ) : (
         <Text style={{ opacity: 0.6 }}>Aucune réponse pour l'instant.</Text>
       )}
@@ -139,10 +247,14 @@ export default function App() {
         autoCapitalize="none"
       />
 
-      <Button title={loading ? 'Ping en cours...' : 'Ping'} onPress={sendPing} disabled={loading} />
+      <Button title="Ping (SignalR)" onPress={sendPing} disabled={loading} />
       <View style={{ marginVertical: 10 }} />
 
       <Button title="Enregistrer 5s" onPress={startRecordingSlice} />
+      <View style={{ marginVertical: 10 }} />
+
+      <Button title="Enregistrer 5s get title only" onPress={startRecordingTitleSlice} />
+      <View style={{ marginVertical: 10 }} />
 
       {recordingStatus && <Text style={{ marginVertical: 10 }}>{recordingStatus}</Text>}
 

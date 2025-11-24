@@ -12,7 +12,9 @@ docker rm -f redis || true
 docker rmi redis || true
 docker stop flask_app || true
 docker rm flask_app || true
-
+docker stop shazam_hub || true
+docker rm -f shazam_hub || true
+docker rmi shazam_hub || true
 
 # Docker Compose
 docker-compose -f "$BASE_DIR/compose.yml" down --volumes --remove-orphans
