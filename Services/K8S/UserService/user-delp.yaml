@@ -29,5 +29,5 @@ spec:
   ports:
   - name: userservice
     protocol: TCP  
-    port: 80
+    port: 50053
     targetPort: 50053

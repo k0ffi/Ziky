@@ -15,6 +15,9 @@ spec:
       containers:
         - name: musiqueservice
           image: k0ffi/musiqueservice:latest
+          env:
+              - name: ASPNETCORE_URLS
+                value: "http://*:9866"
 ---
 apiVersion: v1
 kind: Service
@@ -27,6 +30,10 @@ spec:
   ports:
   - name: musiqueservice
     protocol: TCP  
-    port: 80
+    port: 50051
     targetPort: 50051
-        
+  - name: signalr
+    protocol: TCP
+    port: 9866
+    targetPort: 9866
+

@@ -21,7 +21,7 @@ BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ⚠️ CORS – obligatoire pour SignalR + React
+// CORS – obligatoire pour SignalR + React
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFront", policy =>
