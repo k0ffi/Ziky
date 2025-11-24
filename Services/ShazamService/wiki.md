@@ -1,5 +1,5 @@
 
-# Lancement du service
+Lancement du projet
 
 Depuis le dossier **root**, exécuter :
 
@@ -53,35 +53,6 @@ Connexion depuis l'application mobile
 }
 ```
 
-## **success**
-Type : boolean
-Valeur : true
-Signification : le serveur a réussi à reconnaître la musique. Aucun problème dans la réception de l’audio, le traitement ou la réponse.
-
-
-## **resultat**
-Type : string
-Contenu : une chaîne représentant un dictionnaire Python, pas un vrai JSON.
-Signification :
-| Champ      | Type   | Description                                                |
-| ---------- | ------ | ---------------------------------------------------------- |
-| `title`    | string | Le nom du morceau, ici "Barbie Girl".                      |
-| `subtitle` | string | Le nom de l’artiste ou info complémentaire, ici "Aqua".    |
-| `genres`   | string | Genre principal de la chanson, ici "Pop".                  |
-| `isrc`     | string | Code unique international du morceau, ici "DKBKA9700403".  |
-| `songlink` | string | Lien vers un extrait audio (preview), ici URL Apple Music. |
-| `cover`    | string | URL de la pochette de l’album ou du single.                |
-
-
-
-
-
-
-
-# Utilisation
-
-
-
 
 Le serveur attend **un JSON** contenant **deux champs obligatoires** :
 
@@ -96,7 +67,7 @@ audio_path peut être vide il n'et utilisé que pour le debug
 
 
 
-Dans l'app mobile dans App.tsx, on utilise une requête HTTP (POST) vers le endpoint /shazam
+Dans l'app mobile dans App.tsx 
 
 ```ts
  const convertAndSendAudio = async (fileUri: string) => {
@@ -152,3 +123,27 @@ Le serveur renvoie :
   "resultat": "{...}"
 }
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

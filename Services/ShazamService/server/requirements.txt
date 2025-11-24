@@ -6,4 +6,5 @@ shazamio
 ffmpeg
 pydub
 ffprobe-python
+signalrcore
 #tempfile

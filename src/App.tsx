@@ -14,6 +14,8 @@ import { sendLink } from './api/youtubeClient';
 import { startSignalR, stopSignalR } from "./api/signalrClient";
 import { startAlbumSignalR, stopAlbumSignalR , getAlbumConnection} from './api/albumSignalRClient';
 import { PlaylistPage } from "./components/PlaylistPage";
+import { ShazamPage } from "./components/ShazamPage";
+
 
 
 
@@ -251,10 +253,14 @@ export default function App() {
                     />
                 );
 
+            case 'shazam':
+                return <ShazamPage />;
+
             default:
                 return null;
         }
     };
+
 
 
     return (
