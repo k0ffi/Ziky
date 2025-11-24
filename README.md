@@ -67,3 +67,13 @@ export default tseslint.config([
   },
 ])
 ```
+
+
+
+
+#Kubernetese 
+
+
+installer le gateway   : 
+helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.3.3 -n envoy-gateway-system --create-namespace --skip-crds
+
