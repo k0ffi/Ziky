@@ -3,7 +3,7 @@ services:
     build: ./shazam-hub
     container_name: shazam_hub
     ports:
-      - "9870:80"   # exposé pour dev local (hub accessible en http://localhost:8080/shazamHub)
+      - "9870:9870"   # exposé pour dev local (hub accessible en http://localhost:8080/shazamHub)
     depends_on:
       - redis
 

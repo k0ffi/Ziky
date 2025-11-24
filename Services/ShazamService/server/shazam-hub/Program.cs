@@ -5,31 +5,36 @@ using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .SetIsOriginAllowed(_ => true)
+            .AllowCredentials();
     });
 });
 
-// SignalR
-builder.Services.AddSignalR();
+
+builder.Services.AddSignalR()
+    .AddJsonProtocol(options =>
+    {
+        options.PayloadSerializerOptions.PropertyNamingPolicy = null;
+    });
 
 var app = builder.Build();
 
-app.UseCors("AllowAll");
+
 app.UseRouting();
+app.UseCors("AllowAll");
 
-app.MapHub<ShazamHub>("/shazamHub");
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapHub<ShazamHub>("/shazamHub");
+});
 
-app.MapGet("/", () => "ShazamHub running");
-
-// Force port 9870
-app.Urls.Clear();
 app.Urls.Add("http://+:9870");
 
 app.Run();
