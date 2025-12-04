@@ -5452,19 +5452,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/mario/.nuget/packages/": {}
+    "/Users/youssef/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/MusiqueService.csproj",
+      "projectUniqueName": "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj",
       "projectName": "MusiqueService",
-      "projectPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/MusiqueService.csproj",
-      "packagesPath": "/Users/mario/.nuget/packages/",
-      "outputPath": "/Users/mario/Desktop/UL/Semestre_9/Dev Mobile /projet/Kubernetes/Services/MusiqueService/obj/",
+      "projectPath": "/Users/youssef/Github/Ripostify/Services/MusiqueService/MusiqueService.csproj",
+      "packagesPath": "/Users/youssef/.nuget/packages/",
+      "outputPath": "/Users/youssef/Github/Ripostify/Services/MusiqueService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/mario/.nuget/NuGet/NuGet.Config"
+        "/Users/youssef/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
