@@ -1,4 +1,5 @@
 import { HubConnectionBuilder, HubConnection } from "@microsoft/signalr";
+import { GATEWAY_URL } from "./config";
 
 let shazamConnection: HubConnection | null = null;
 
@@ -6,7 +7,7 @@ export function startShazamSignalR(onResult: (title: string) => void) {
     if (shazamConnection) return;
 
     shazamConnection = new HubConnectionBuilder()
-        .withUrl("http://192.168.1.101:9870/shazamHub", {
+        .withUrl(`${GATEWAY_URL}/shazamHub`, {
             transport: 1 // WebSockets only
         })
         .withAutomaticReconnect()

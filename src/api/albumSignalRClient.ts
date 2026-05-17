@@ -1,5 +1,6 @@
 import { HubConnectionBuilder, HubConnection } from "@microsoft/signalr";
 import type { Playlist } from "../components/Playlist";
+import { GATEWAY_URL } from "./config";
 
 let albumConnection: HubConnection | null = null;
 
@@ -7,7 +8,7 @@ export function startAlbumSignalR(onAlbumsReceived: (albums: Playlist[]) => void
     if (albumConnection) return;
 
     albumConnection = new HubConnectionBuilder()
-        .withUrl("http://localhost:9867/albumHub")
+        .withUrl(`${GATEWAY_URL}/albumHub`)
         .withAutomaticReconnect()
         .build();
 

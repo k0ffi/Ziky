@@ -1,5 +1,6 @@
 import { HubConnectionBuilder, HubConnection } from "@microsoft/signalr";
 import type { Track } from "../components/Playlist";
+import { GATEWAY_URL } from "./config";
 
 let connection: HubConnection | null = null;
 
@@ -7,7 +8,7 @@ export function startSignalR(onTracksReceived: (tracks: Track[]) => void) {
     if (connection) return;
 
     connection = new HubConnectionBuilder()
-        .withUrl("http://localhost:9866/musiqueHub")
+        .withUrl(`${GATEWAY_URL}/musiqueHub`)
         .withAutomaticReconnect()
         .build();
 
