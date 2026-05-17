@@ -14,7 +14,6 @@ RUN dotnet publish -c Release -o out
 # final stage/image
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
-ENV ASPNETCORE_URLS=http://0.0.0.0:9866
 
 COPY --from=build /app/out .
 ENTRYPOINT ["dotnet", "MusiqueService.dll"]

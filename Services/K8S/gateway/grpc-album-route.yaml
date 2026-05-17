@@ -1,17 +1,17 @@
+# Route gRPC-Web AlbumService
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: musique-route
+  name: grpc-album-route
   namespace: default
 spec:
   parentRefs:
     - name: api-gateway
   rules:
-    # gRPC
     - matches:
         - path:
             type: PathPrefix
-            value: /GrpcMusique
+            value: /GrpcAlbum
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
@@ -25,28 +25,10 @@ spec:
               - name: Access-Control-Allow-Credentials
                 value: "true"
       backendRefs:
-        - name: musiqueservice-clusterip-srv
-          port: 50051
-
-    # SignalR Musique
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /musiqueHub
-      filters:
-        - type: ResponseHeaderModifier
-          responseHeaderModifier:
-            add:
-              - name: Access-Control-Allow-Origin
-                value: "*"
-              - name: Access-Control-Allow-Methods
-                value: "GET,POST,OPTIONS"
-              - name: Access-Control-Allow-Headers
-                value: "*"
-      backendRefs:
-        - name: musiqueservice-clusterip-srv
-          port: 9866
+        - name: albumservice-clusterip-srv
+          port: 50052
 ---
+# Route SignalR AlbumService
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -56,7 +38,6 @@ spec:
   parentRefs:
     - name: api-gateway
   rules:
-    # SignalR Album
     - matches:
         - path:
             type: PathPrefix
@@ -74,3 +55,17 @@ spec:
       backendRefs:
         - name: albumservice-clusterip-srv
           port: 9867
+---
+# Force HTTP/2 (h2c) vers le backend gRPC AlbumService
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: album-h2c
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: grpc-album-route
+  http2:
+    initialStreamWindowSize: 65535

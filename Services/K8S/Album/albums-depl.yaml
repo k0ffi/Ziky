@@ -16,8 +16,20 @@ spec:
         - name: albumservice
           image: k0ffi/albumservice:latest
           env:
-              - name: ASPNETCORE_URLS
-                value: "http://*:9867"
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_HTTP_PORTS
+              value: ""
+            - name: ASPNETCORE_HTTPS_PORTS
+              value: ""
+            - name: Kestrel__Endpoints__Http__Url
+              value: "http://0.0.0.0:9867"
+            - name: Kestrel__Endpoints__Http__Protocols
+              value: "Http1"
+            - name: Kestrel__Endpoints__Grpc__Url
+              value: "http://0.0.0.0:50052"
+            - name: Kestrel__Endpoints__Grpc__Protocols
+              value: "Http2"
 
 ---
 apiVersion: v1

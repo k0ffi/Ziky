@@ -1,3 +1,4 @@
+using AlbumService.SyncDataServices.Grpc;
 using AlbumService.Data;
 using AlbumService.Services;
 using AlbumService.Models;
@@ -27,7 +28,11 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFront", policy =>
     {
         policy
-            .WithOrigins("http://localhost:3000")  // ton front React
+            .WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:80",
+                "http://localhost"
+            )
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();                   // indispensable pour SignalR
@@ -47,6 +52,8 @@ builder.Services.AddControllers()
 
 // SignalR
 builder.Services.AddSignalR();
+builder.Services.AddGrpc();
+builder.Services.AddGrpcReflection();
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -80,10 +87,12 @@ else
     PrepaData.prepPopulation(app, true);
 }
 
-// CORS doit être AVANT MapHub
+// CORS 
 app.UseCors("AllowFront");
 
 app.MapControllers();
+app.MapGrpcService<GrpcAlbumService>();
+app.MapGrpcReflectionService();
 
 //  SignalR hub
 app.MapHub<AlbumHub>("/albumHub");

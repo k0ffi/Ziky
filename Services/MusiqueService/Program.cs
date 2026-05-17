@@ -23,7 +23,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFront", policy =>
     {
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:80",
+                "http://localhost"
+              )
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -34,8 +38,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddSignalR();
 // Add services for controllers
 builder.Services.AddControllers();
-//builder.Services.AddGrpc(); 
-//builder.Services.AddGrpcReflection();
+builder.Services.AddGrpc();
+builder.Services.AddGrpcReflection();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -88,9 +92,8 @@ else
 // app.UseHttpsRedirection(); 
 
 app.MapControllers();
-//app.MapGrpcService<GrpcMusiqueService>()  ; 
-//app.MapGrpcReflectionService();
-//app.MapGet("/", ()=> "Service gRPC Musique Acif  .... "); 
+app.MapGrpcService<GrpcMusiqueService>();
+app.MapGrpcReflectionService();
 app.UseCors("AllowFront");
 
 app.MapHub<MusiqueHub>("/musiqueHub");
