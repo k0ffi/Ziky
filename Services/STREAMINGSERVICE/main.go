@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 )
@@ -17,7 +18,11 @@ type SongMessage struct {
 
 // écoute RabbitMQ et pousse les UUIDs dans un canal
 func listenRabbitMQ(ch chan<- string) {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
+	rabbitmqURL := os.Getenv("RABBITMQ_URL")
+	if rabbitmqURL == "" {
+		rabbitmqURL = "amqp://guest:guest@localhost:5672/"
+	}
+	conn, err := amqp.Dial(rabbitmqURL)
 	if err != nil {
 		log.Fatalf("❌ Connexion RabbitMQ: %v", err)
 	}
@@ -69,7 +74,11 @@ func audioHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	storageURL := fmt.Sprintf("http://localhost:9000/music/%s", uuid)
+	storageHost := os.Getenv("STORAGE_SERVICE_URL")
+	if storageHost == "" {
+		storageHost = "http://localhost:9000"
+	}
+	storageURL := fmt.Sprintf("%s/music/%s", storageHost, uuid)
 	log.Printf("➡️ Streaming depuis storage-service : %s", storageURL)
 
 	if err := proxyFromStorage(storageURL, w, r); err != nil {

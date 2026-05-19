@@ -10,7 +10,21 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /storage
+            value: /upload
+      backendRefs:
+        - name: storageservice-clusterip-srv
+          port: 9000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /music
+      backendRefs:
+        - name: storageservice-clusterip-srv
+          port: 9000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /cover
       backendRefs:
         - name: storageservice-clusterip-srv
           port: 9000

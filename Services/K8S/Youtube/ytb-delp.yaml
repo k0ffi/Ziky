@@ -15,6 +15,11 @@ spec:
       containers:
         - name: youtubeservice
           image: k0ffi/youtubeservice:latest
+          env:
+            - name: STORAGE_SERVICE_URL
+              value: "http://storageservice-clusterip-srv:9000"
+            - name: RABBITMQ_URL
+              value: "amqp://guest:guest@rabbitmq-cluster-ip-srv:5672/"
 ---
 apiVersion: v1
 kind: Service

@@ -72,7 +72,11 @@ func downloadFile(url, filename string) error {
 }
 
 func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
-	storageURL := "http://localhost:9000/upload"
+	storageHost := os.Getenv("STORAGE_SERVICE_URL")
+	if storageHost == "" {
+		storageHost = "http://localhost:9000"
+	}
+	storageURL := storageHost + "/upload"
 
 	file, err := os.Open(filePath)
 	if err != nil {
@@ -121,7 +125,11 @@ func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
 }
 
 func publishToRabbit(info MusicInfo) error {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
+	rabbitmqURL := os.Getenv("RABBITMQ_URL")
+	if rabbitmqURL == "" {
+		rabbitmqURL = "amqp://guest:guest@localhost:5672/"
+	}
+	conn, err := amqp.Dial(rabbitmqURL)
 	if err != nil {
 		return fmt.Errorf("cannot connect to RabbitMQ: %v", err)
 	}

@@ -10,7 +10,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /search
+            value: /api/search
       backendRefs:
         - name: searchservice-clusterip-srv
           port: 8090

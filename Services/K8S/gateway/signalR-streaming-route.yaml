@@ -10,7 +10,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /streaming
+            value: /audio
       backendRefs:
         - name: streamingservice-clusterip-srv
-          port: 8082
+          port: 8092
