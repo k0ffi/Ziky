@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: str-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storageservice
+  template:
+    metadata:
+      labels:
+        app: storageservice
+    spec:
+      containers:
+        - name: storageservice
+          image: k0ffi/storageservice:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storageservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: storageservice
+  ports:
+  - name: storageservice
+    protocol: TCP  
+    port: 9000
+    targetPort: 9000
+        

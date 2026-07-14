@@ -1,0 +1,72 @@
+# Route gRPC-Web MusiqueService
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: grpc-musique-route
+  namespace: default
+spec:
+  parentRefs:
+    - name: api-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /GrpcMusique
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            add:
+              - name: Access-Control-Allow-Origin
+                value: "*"
+              - name: Access-Control-Allow-Methods
+                value: "GET,POST,PUT,DELETE,OPTIONS"
+              - name: Access-Control-Allow-Headers
+                value: "*"
+              - name: Access-Control-Allow-Credentials
+                value: "true"
+      backendRefs:
+        - name: musiqueservice-clusterip-srv
+          port: 50051
+---
+# Route SignalR MusiqueService
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: musique-route
+  namespace: default
+spec:
+  parentRefs:
+    - name: api-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /musiqueHub
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            add:
+              - name: Access-Control-Allow-Origin
+                value: "*"
+              - name: Access-Control-Allow-Methods
+                value: "GET,POST,OPTIONS"
+              - name: Access-Control-Allow-Headers
+                value: "*"
+      backendRefs:
+        - name: musiqueservice-clusterip-srv
+          port: 9866
+---
+# Force HTTP/2 (h2c) vers le backend gRPC MusiqueService
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: musique-h2c
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: grpc-musique-route
+  http2:
+    initialStreamWindowSize: 65535
+

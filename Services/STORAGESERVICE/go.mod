@@ -1,0 +1,3 @@
+module STORAGESERVICE
+
+go 1.21

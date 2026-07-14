@@ -1,0 +1,662 @@
+[
+  {
+    "musicId": "",
+    "titre": "Golden Brown x Female cover ( 𝙨𝙡𝙤𝙬𝙚𝙙 + 𝙧𝙚𝙫𝙚𝙧𝙗 ) | 𝘿𝙖𝙠𝙞𝙟𝙠𝙤",
+    "artiste": "Kvkslvr.",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.466666666666667,
+    "dateSortie": "0001-01-01T00:00:00Z",
+    "audio": {
+      "fileId": "",
+      "type": "audio/mpeg",
+      "path": "storage/music/7c6b854d-31c4-4818-8516-5eac8d5de329-7c6b854d-31c4-4818-8516-5eac8d5de329.mp3",
+      "filename": "7c6b854d-31c4-4818-8516-5eac8d5de329.mp3"
+    },
+    "cover": {
+      "fileId": "",
+      "type": "image/jpeg",
+      "path": "storage/cover/8bb56d1f-a23b-4651-96be-1bfd49b0d35a-8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg",
+      "filename": "8bb56d1f-a23b-4651-96be-1bfd49b0d35a.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "99140d70-fe62-494c-8e85-4fa172251226",
+    "titre": "wutiwant - saraunholy (Slowed and Reverb) best part | Tiktok Remix x \"who am I supposed to please!?\"",
+    "artiste": "𝙉𝙞𝙭𝙠𝙯𝙮 🎼",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 15.633333333333333,
+    "dateSortie": "2024-09-17T00:00:00Z",
+    "audio": {
+      "fileId": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251",
+      "type": "audio/mpeg",
+      "path": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251.mp3",
+      "filename": "fbbf00b0-ae59-4c5e-b30b-958a5d4c8251.mp3"
+    },
+    "cover": {
+      "fileId": "df33f5f3-c878-496d-ab00-65a37d8d9e23",
+      "type": "image/jpeg",
+      "path": "covers/df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg",
+      "filename": "df33f5f3-c878-496d-ab00-65a37d8d9e23.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "351cd6a6-ee33-4120-89f3-d8f154ca2543",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0",
+      "type": "audio/mpeg",
+      "path": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0.mp3",
+      "filename": "f1d5809d-e611-42a7-a811-c7f71e1e3fc0.mp3"
+    },
+    "cover": {
+      "fileId": "76e555b7-4b73-4d71-b169-6033c5ed8cf1",
+      "type": "image/jpeg",
+      "path": "storage/cover/76e555b7-4b73-4d71-b169-6033c5ed8cf1-76e555b7-4b73-4d71-b169-6033c5ed8cf1.jpg",
+      "filename": "76e555b7-4b73-4d71-b169-6033c5ed8cf1.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "7c2b3d4d-092e-47b8-b33d-383d0d4bea78",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "69f5b6d5-7c9c-43ac-8ec5-2e48945cb765",
+      "type": "audio/mpeg",
+      "path": "storage/music/69f5b6d5-7c9c-43ac-8ec5-2e48945cb765-69f5b6d5-7c9c-43ac-8ec5-2e48945cb765.mp3",
+      "filename": "69f5b6d5-7c9c-43ac-8ec5-2e48945cb765.mp3"
+    },
+    "cover": {
+      "fileId": "524fdb79-d649-40cc-b330-e24292de2c44",
+      "type": "image/jpeg",
+      "path": "storage/cover/524fdb79-d649-40cc-b330-e24292de2c44-524fdb79-d649-40cc-b330-e24292de2c44.jpg",
+      "filename": "524fdb79-d649-40cc-b330-e24292de2c44.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "cdf1d7bf-8822-469f-be46-887c2fadb799",
+    "titre": "Burna Boy - Common Person [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.7333333333333334,
+    "dateSortie": "2023-01-30T00:00:00Z",
+    "audio": {
+      "fileId": "83258103-ea83-4791-8a1c-31e1ecfd910a",
+      "type": "audio/mpeg",
+      "path": "storage/music/83258103-ea83-4791-8a1c-31e1ecfd910a-83258103-ea83-4791-8a1c-31e1ecfd910a.mp3",
+      "filename": "83258103-ea83-4791-8a1c-31e1ecfd910a.mp3"
+    },
+    "cover": {
+      "fileId": "6f3ce50f-1172-4dfa-b29a-87652ce13a3d",
+      "type": "image/jpeg",
+      "path": "storage/cover/6f3ce50f-1172-4dfa-b29a-87652ce13a3d-6f3ce50f-1172-4dfa-b29a-87652ce13a3d.jpg",
+      "filename": "6f3ce50f-1172-4dfa-b29a-87652ce13a3d.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "308c74a8-0508-4752-92cb-2f9b2d60976f",
+    "titre": "Burna Boy - City Boys [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.566666666666667,
+    "dateSortie": "2023-09-22T00:00:00Z",
+    "audio": {
+      "fileId": "fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e",
+      "type": "audio/mpeg",
+      "path": "storage/music/fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e-fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e.mp3",
+      "filename": "fce2c7a3-4b95-4397-a9d0-adaea3b0fb8e.mp3"
+    },
+    "cover": {
+      "fileId": "7519b663-1c28-4e61-933b-647d2c413535",
+      "type": "image/jpeg",
+      "path": "storage/cover/7519b663-1c28-4e61-933b-647d2c413535-7519b663-1c28-4e61-933b-647d2c413535.jpg",
+      "filename": "7519b663-1c28-4e61-933b-647d2c413535.jpg"
+    },
+    "Event": ""
+  },
+  {
+    "musicId": "6a4c0638-74ee-443b-90ea-74479210b42f",
+    "titre": "Burna Boy - City Boys [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.566666666666667,
+    "dateSortie": "2023-09-22T00:00:00Z",
+    "audio": {
+      "fileId": "f106255e-53b0-4654-9f9d-95d610bd95a1",
+      "type": "audio/mpeg",
+      "path": "storage/music/f106255e-53b0-4654-9f9d-95d610bd95a1-f106255e-53b0-4654-9f9d-95d610bd95a1.mp3",
+      "filename": "f106255e-53b0-4654-9f9d-95d610bd95a1.mp3"
+    },
+    "cover": {
+      "fileId": "20d28022-a99d-468e-8f58-a290f4a6e4f3",
+      "type": "image/jpeg",
+      "path": "storage/cover/20d28022-a99d-468e-8f58-a290f4a6e4f3-20d28022-a99d-468e-8f58-a290f4a6e4f3.jpg",
+      "filename": "20d28022-a99d-468e-8f58-a290f4a6e4f3.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "b5c3ffdb-5239-4c6c-ac12-f6334d92dc0e",
+    "titre": "Burna Boy - Last Last [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.9,
+    "dateSortie": "2022-05-12T00:00:00Z",
+    "audio": {
+      "fileId": "17e08465-520f-4548-abc2-d515d43140fa",
+      "type": "audio/mpeg",
+      "path": "storage/music/17e08465-520f-4548-abc2-d515d43140fa-17e08465-520f-4548-abc2-d515d43140fa.mp3",
+      "filename": "17e08465-520f-4548-abc2-d515d43140fa.mp3"
+    },
+    "cover": {
+      "fileId": "6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5",
+      "type": "image/jpeg",
+      "path": "storage/cover/6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5-6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5.jpg",
+      "filename": "6ba9702e-df34-4e0d-9a19-1fcc1b5d4bd5.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "1f53b3da-b0d3-4a9b-8a3b-1701d2f08e1a",
+    "titre": "Burna Boy - Common Person [Official Music Video]",
+    "artiste": "Burna Boy",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.7333333333333334,
+    "dateSortie": "2023-01-30T00:00:00Z",
+    "audio": {
+      "fileId": "7dd39ace-a92d-4bea-a46a-236414988bf2",
+      "type": "audio/mpeg",
+      "path": "storage/music/7dd39ace-a92d-4bea-a46a-236414988bf2-7dd39ace-a92d-4bea-a46a-236414988bf2.mp3",
+      "filename": "7dd39ace-a92d-4bea-a46a-236414988bf2.mp3"
+    },
+    "cover": {
+      "fileId": "23ddb6e8-b129-477f-ae4b-87333519beac",
+      "type": "image/jpeg",
+      "path": "storage/cover/23ddb6e8-b129-477f-ae4b-87333519beac-23ddb6e8-b129-477f-ae4b-87333519beac.jpg",
+      "filename": "23ddb6e8-b129-477f-ae4b-87333519beac.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "3e6f1bb1-43ad-4c42-baaf-fe2a65d50023",
+    "titre": "Omah Lay - Holy Ghost [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.2,
+    "dateSortie": "2024-01-10T00:00:00Z",
+    "audio": {
+      "fileId": "5af11c1b-493f-4a74-a3b6-6162ea438660",
+      "type": "audio/mpeg",
+      "path": "storage/music/5af11c1b-493f-4a74-a3b6-6162ea438660-5af11c1b-493f-4a74-a3b6-6162ea438660.mp3",
+      "filename": "5af11c1b-493f-4a74-a3b6-6162ea438660.mp3"
+    },
+    "cover": {
+      "fileId": "ac07d0de-f97e-4140-9290-ad1511b27c99",
+      "type": "image/jpeg",
+      "path": "storage/cover/ac07d0de-f97e-4140-9290-ad1511b27c99-ac07d0de-f97e-4140-9290-ad1511b27c99.jpg",
+      "filename": "ac07d0de-f97e-4140-9290-ad1511b27c99.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "0100de5a-571c-48a7-8afb-845f1aea13c8",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "fec7d876-8265-43e5-be76-97f4bd5e70e7",
+      "type": "audio/mpeg",
+      "path": "storage/music/fec7d876-8265-43e5-be76-97f4bd5e70e7-fec7d876-8265-43e5-be76-97f4bd5e70e7.mp3",
+      "filename": "fec7d876-8265-43e5-be76-97f4bd5e70e7.mp3"
+    },
+    "cover": {
+      "fileId": "91ae4a08-8037-4760-8302-7babc58a985b",
+      "type": "image/jpeg",
+      "path": "storage/cover/91ae4a08-8037-4760-8302-7babc58a985b-91ae4a08-8037-4760-8302-7babc58a985b.jpg",
+      "filename": "91ae4a08-8037-4760-8302-7babc58a985b.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "e44c2219-2a9e-4a88-be68-24c3010b17a7",
+    "titre": "Omah Lay - Understand (Official Music Video)",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.1166666666666667,
+    "dateSortie": "2021-07-29T00:00:00Z",
+    "audio": {
+      "fileId": "39a7093f-1a1f-4bfa-9790-8a28a71d3dfe",
+      "type": "audio/mpeg",
+      "path": "storage/music/39a7093f-1a1f-4bfa-9790-8a28a71d3dfe-39a7093f-1a1f-4bfa-9790-8a28a71d3dfe.mp3",
+      "filename": "39a7093f-1a1f-4bfa-9790-8a28a71d3dfe.mp3"
+    },
+    "cover": {
+      "fileId": "448add4c-2680-4c8c-a627-043caa4ab3f3",
+      "type": "image/jpeg",
+      "path": "storage/cover/448add4c-2680-4c8c-a627-043caa4ab3f3-448add4c-2680-4c8c-a627-043caa4ab3f3.jpg",
+      "filename": "448add4c-2680-4c8c-a627-043caa4ab3f3.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "2f267b98-1d81-4896-9799-d84c4027f511",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "002ac996-3e96-4edc-be05-0b46f0c6d3f4",
+      "type": "audio/mpeg",
+      "path": "storage/music/002ac996-3e96-4edc-be05-0b46f0c6d3f4-002ac996-3e96-4edc-be05-0b46f0c6d3f4.mp3",
+      "filename": "002ac996-3e96-4edc-be05-0b46f0c6d3f4.mp3"
+    },
+    "cover": {
+      "fileId": "74e28a2f-d8af-4848-a45a-91b2fdff1cc5",
+      "type": "image/jpeg",
+      "path": "storage/cover/74e28a2f-d8af-4848-a45a-91b2fdff1cc5-74e28a2f-d8af-4848-a45a-91b2fdff1cc5.jpg",
+      "filename": "74e28a2f-d8af-4848-a45a-91b2fdff1cc5.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "bea0a76c-6f11-4465-9583-e68e32ab190a",
+    "titre": "DJ Arafat - DJESSIMIDJEKA [CLIP OFFICIEL",
+    "artiste": "Dj Arafat",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.216666666666667,
+    "dateSortie": "2023-07-26T00:00:00Z",
+    "audio": {
+      "fileId": "b44d2340-cbe8-4a5c-a26a-3dd3131c15e6",
+      "type": "audio/mpeg",
+      "path": "storage/music/b44d2340-cbe8-4a5c-a26a-3dd3131c15e6-b44d2340-cbe8-4a5c-a26a-3dd3131c15e6.mp3",
+      "filename": "b44d2340-cbe8-4a5c-a26a-3dd3131c15e6.mp3"
+    },
+    "cover": {
+      "fileId": "e7eceaba-c8ab-4d39-818a-8408d22b7ca3",
+      "type": "image/jpeg",
+      "path": "storage/cover/e7eceaba-c8ab-4d39-818a-8408d22b7ca3-e7eceaba-c8ab-4d39-818a-8408d22b7ca3.jpg",
+      "filename": "e7eceaba-c8ab-4d39-818a-8408d22b7ca3.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "6d991a88-f688-48db-87d5-98c41570cecc",
+    "titre": "Omah Lay - Godly [Official Music Video]",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.933333333333333,
+    "dateSortie": "2020-12-18T00:00:00Z",
+    "audio": {
+      "fileId": "645dffef-de20-412f-8527-ac0694dc57ad",
+      "type": "audio/mpeg",
+      "path": "storage/music/645dffef-de20-412f-8527-ac0694dc57ad-645dffef-de20-412f-8527-ac0694dc57ad.mp3",
+      "filename": "645dffef-de20-412f-8527-ac0694dc57ad.mp3"
+    },
+    "cover": {
+      "fileId": "900db87c-84d2-4c49-b0a2-e0193b11fe7a",
+      "type": "image/jpeg",
+      "path": "storage/cover/900db87c-84d2-4c49-b0a2-e0193b11fe7a-900db87c-84d2-4c49-b0a2-e0193b11fe7a.jpg",
+      "filename": "900db87c-84d2-4c49-b0a2-e0193b11fe7a.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "e91e6a00-0a10-444e-bd9b-43c32d40f08e",
+    "titre": "Omah Lay - Understand (Official Music Video)",
+    "artiste": "Omah Lay",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.1166666666666667,
+    "dateSortie": "2021-07-29T00:00:00Z",
+    "audio": {
+      "fileId": "d32df551-9d05-49a8-ad43-50f52f767c39",
+      "type": "audio/mpeg",
+      "path": "storage/music/d32df551-9d05-49a8-ad43-50f52f767c39-d32df551-9d05-49a8-ad43-50f52f767c39.mp3",
+      "filename": "d32df551-9d05-49a8-ad43-50f52f767c39.mp3"
+    },
+    "cover": {
+      "fileId": "5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf",
+      "type": "image/jpeg",
+      "path": "storage/cover/5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf-5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf.jpg",
+      "filename": "5d01c63c-f2b9-4e5e-96e9-bd6df138bfaf.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "1893c4d0-5ef1-4743-b317-3d2f1461cda3",
+    "titre": "Davido - With You (Official Video) ft. Omah Lay",
+    "artiste": "Davido",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.3333333333333335,
+    "dateSortie": "2025-06-16T00:00:00Z",
+    "audio": {
+      "fileId": "3fc575f5-8b60-4499-b42d-05d8e94cd1fa",
+      "type": "audio/mpeg",
+      "path": "storage/music/3fc575f5-8b60-4499-b42d-05d8e94cd1fa-3fc575f5-8b60-4499-b42d-05d8e94cd1fa.mp3",
+      "filename": "3fc575f5-8b60-4499-b42d-05d8e94cd1fa.mp3"
+    },
+    "cover": {
+      "fileId": "8194dd27-369b-4484-bbcc-0d8d6697ed1a",
+      "type": "image/jpeg",
+      "path": "storage/cover/8194dd27-369b-4484-bbcc-0d8d6697ed1a-8194dd27-369b-4484-bbcc-0d8d6697ed1a.jpg",
+      "filename": "8194dd27-369b-4484-bbcc-0d8d6697ed1a.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "ff7d0482-5264-47a0-93b6-1f6d19b12251",
+    "titre": "Davido - With You (Official Video) ft. Omah Lay",
+    "artiste": "Davido",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2.3333333333333335,
+    "dateSortie": "2025-06-16T00:00:00Z",
+    "audio": {
+      "fileId": "9a5ea422-c3ea-48d0-a07d-7088196c8cf1",
+      "type": "audio/mpeg",
+      "path": "storage/music/9a5ea422-c3ea-48d0-a07d-7088196c8cf1-9a5ea422-c3ea-48d0-a07d-7088196c8cf1.mp3",
+      "filename": "9a5ea422-c3ea-48d0-a07d-7088196c8cf1.mp3"
+    },
+    "cover": {
+      "fileId": "e25d1f1a-7a07-4ed5-b499-9d95269deceb",
+      "type": "image/jpeg",
+      "path": "storage/cover/e25d1f1a-7a07-4ed5-b499-9d95269deceb-e25d1f1a-7a07-4ed5-b499-9d95269deceb.jpg",
+      "filename": "e25d1f1a-7a07-4ed5-b499-9d95269deceb.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "f3e6ef4b-53d7-4719-bad3-1c96a2eaaae6",
+    "titre": "Kaaris - Zoo",
+    "artiste": "Kaaris",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.45,
+    "dateSortie": "2013-01-25T00:00:00Z",
+    "audio": {
+      "fileId": "1d95fbc0-003d-4261-b53f-05bd7516f32b",
+      "type": "audio/mpeg",
+      "path": "storage/music/1d95fbc0-003d-4261-b53f-05bd7516f32b-1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3",
+      "filename": "1d95fbc0-003d-4261-b53f-05bd7516f32b.mp3"
+    },
+    "cover": {
+      "fileId": "0468dc9a-63f9-4d27-8065-b084484433d5",
+      "type": "image/jpeg",
+      "path": "storage/cover/0468dc9a-63f9-4d27-8065-b084484433d5-0468dc9a-63f9-4d27-8065-b084484433d5.jpg",
+      "filename": "0468dc9a-63f9-4d27-8065-b084484433d5.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "ca2fbf0c-d213-497f-ae4a-835caa20eb4d",
+    "titre": "SUICIDAL-IDOL - ecstacy (Official Music Video)",
+    "artiste": "SUICIDAL-IDOL",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 2,
+    "dateSortie": "2025-07-18T00:00:00Z",
+    "audio": {
+      "fileId": "c8d3828e-6e72-4a81-a860-65e7436b1e5c",
+      "type": "audio/mpeg",
+      "path": "storage/music/c8d3828e-6e72-4a81-a860-65e7436b1e5c-c8d3828e-6e72-4a81-a860-65e7436b1e5c.mp3",
+      "filename": "c8d3828e-6e72-4a81-a860-65e7436b1e5c.mp3"
+    },
+    "cover": {
+      "fileId": "60f84991-fc7d-437a-a16d-c052bc39eb07",
+      "type": "image/jpeg",
+      "path": "storage/cover/60f84991-fc7d-437a-a16d-c052bc39eb07-60f84991-fc7d-437a-a16d-c052bc39eb07.jpg",
+      "filename": "60f84991-fc7d-437a-a16d-c052bc39eb07.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "8c885513-6049-455c-9efc-57be687e3a28",
+    "titre": "Lady Gaga - Poker Face (Official Music Video)",
+    "artiste": "Lady Gaga",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.566666666666667,
+    "dateSortie": "2009-12-20T00:00:00Z",
+    "audio": {
+      "fileId": "5e0c260f-8167-4942-8fe4-0c1bf9add750",
+      "type": "audio/mpeg",
+      "path": "storage/music/5e0c260f-8167-4942-8fe4-0c1bf9add750-5e0c260f-8167-4942-8fe4-0c1bf9add750.mp3",
+      "filename": "5e0c260f-8167-4942-8fe4-0c1bf9add750.mp3"
+    },
+    "cover": {
+      "fileId": "30a15f94-0d6d-4b80-a1cd-b7715d954a99",
+      "type": "image/jpeg",
+      "path": "storage/cover/30a15f94-0d6d-4b80-a1cd-b7715d954a99-30a15f94-0d6d-4b80-a1cd-b7715d954a99.jpg",
+      "filename": "30a15f94-0d6d-4b80-a1cd-b7715d954a99.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "672be100-fec2-4ffe-b0bd-1140827a90d5",
+    "titre": "Didi B - Plus Jamais Pareil (Official Music Video)",
+    "artiste": "Didi B",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.316666666666667,
+    "dateSortie": "2025-11-14T00:00:00Z",
+    "audio": {
+      "fileId": "c70245db-c57e-4127-aff0-57edcd6d42f2",
+      "type": "audio/mpeg",
+      "path": "storage/music/c70245db-c57e-4127-aff0-57edcd6d42f2-c70245db-c57e-4127-aff0-57edcd6d42f2.mp3",
+      "filename": "c70245db-c57e-4127-aff0-57edcd6d42f2.mp3"
+    },
+    "cover": {
+      "fileId": "ffcc9d47-099c-48cf-8646-2cdb8f9dab7e",
+      "type": "image/jpeg",
+      "path": "storage/cover/ffcc9d47-099c-48cf-8646-2cdb8f9dab7e-ffcc9d47-099c-48cf-8646-2cdb8f9dab7e.jpg",
+      "filename": "ffcc9d47-099c-48cf-8646-2cdb8f9dab7e.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "253c52f2-2757-47f2-80fe-eae1e4457aec",
+    "titre": "Twenty One Pilots - “The Line” (from Arcane Season 2) [Official Music Video]",
+    "artiste": "\u003cnil\u003e",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.9166666666666665,
+    "dateSortie": "2024-11-25T00:00:00Z",
+    "audio": {
+      "fileId": "7efb5e25-80ee-4df3-83f5-5f74b0337e3b",
+      "type": "audio/mpeg",
+      "path": "storage/music/7efb5e25-80ee-4df3-83f5-5f74b0337e3b-7efb5e25-80ee-4df3-83f5-5f74b0337e3b.mp3",
+      "filename": "7efb5e25-80ee-4df3-83f5-5f74b0337e3b.mp3"
+    },
+    "cover": {
+      "fileId": "a503a461-26e2-4c55-aeaa-96c669ef75ac",
+      "type": "image/jpeg",
+      "path": "storage/cover/a503a461-26e2-4c55-aeaa-96c669ef75ac-a503a461-26e2-4c55-aeaa-96c669ef75ac.jpg",
+      "filename": "a503a461-26e2-4c55-aeaa-96c669ef75ac.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "9b170888-e7a8-4b12-afff-0a2f5cd0b15e",
+    "titre": "Patrick on a seahorse listening to fly me to the moon",
+    "artiste": "SystemFormat",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.433333333333334,
+    "dateSortie": "2019-01-28T00:00:00Z",
+    "audio": {
+      "fileId": "b642104b-97f7-478c-82e2-7c6a4c45a082",
+      "type": "audio/mpeg",
+      "path": "storage/music/b642104b-97f7-478c-82e2-7c6a4c45a082-b642104b-97f7-478c-82e2-7c6a4c45a082.mp3",
+      "filename": "b642104b-97f7-478c-82e2-7c6a4c45a082.mp3"
+    },
+    "cover": {
+      "fileId": "0d2e2f60-a69d-4a8f-ac92-56ea00941472",
+      "type": "image/jpeg",
+      "path": "storage/cover/0d2e2f60-a69d-4a8f-ac92-56ea00941472-0d2e2f60-a69d-4a8f-ac92-56ea00941472.jpg",
+      "filename": "0d2e2f60-a69d-4a8f-ac92-56ea00941472.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "076b34a4-f1b6-48d5-9ede-d16bc8b91459",
+    "titre": "Lady Gaga - Bad Romance (Official Music Video)",
+    "artiste": "Lady Gaga",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 5.133333333333334,
+    "dateSortie": "2009-11-24T00:00:00Z",
+    "audio": {
+      "fileId": "ca70b85a-5d34-4c5e-b4da-85250073d4e9",
+      "type": "audio/mpeg",
+      "path": "storage/music/ca70b85a-5d34-4c5e-b4da-85250073d4e9-ca70b85a-5d34-4c5e-b4da-85250073d4e9.mp3",
+      "filename": "ca70b85a-5d34-4c5e-b4da-85250073d4e9.mp3"
+    },
+    "cover": {
+      "fileId": "daea7889-9ced-4e15-870a-ff59a4942768",
+      "type": "image/jpeg",
+      "path": "storage/cover/daea7889-9ced-4e15-870a-ff59a4942768-daea7889-9ced-4e15-870a-ff59a4942768.jpg",
+      "filename": "daea7889-9ced-4e15-870a-ff59a4942768.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "16a019c1-d94b-4b18-9158-aa0cb5650ba9",
+    "titre": "「残酷な天使のテーゼ」MUSIC VIDEO（HDver.）/Zankoku na Tenshi no Te-ze“The Cruel Angel's Thesis”",
+    "artiste": "KING RECORDS",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.066666666666666,
+    "dateSortie": "2018-06-20T00:00:00Z",
+    "audio": {
+      "fileId": "abc106e0-da2f-473b-b9b5-0d27a4b56db7",
+      "type": "audio/mpeg",
+      "path": "storage/music/abc106e0-da2f-473b-b9b5-0d27a4b56db7-abc106e0-da2f-473b-b9b5-0d27a4b56db7.mp3",
+      "filename": "abc106e0-da2f-473b-b9b5-0d27a4b56db7.mp3"
+    },
+    "cover": {
+      "fileId": "2dd8b5f8-531a-4461-aa09-284f9a04c603",
+      "type": "image/jpeg",
+      "path": "storage/cover/2dd8b5f8-531a-4461-aa09-284f9a04c603-2dd8b5f8-531a-4461-aa09-284f9a04c603.jpg",
+      "filename": "2dd8b5f8-531a-4461-aa09-284f9a04c603.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "a56fbc08-bd5a-4a18-b213-cdc2488c6d4e",
+    "titre": "Maroon 5 - Girls Like You ft. Cardi B (Official Music Video)",
+    "artiste": "Maroon 5",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.516666666666667,
+    "dateSortie": "2018-05-31T00:00:00Z",
+    "audio": {
+      "fileId": "f5c1f434-7343-4e07-9f16-49f289f2903c",
+      "type": "audio/mpeg",
+      "path": "storage/music/f5c1f434-7343-4e07-9f16-49f289f2903c-f5c1f434-7343-4e07-9f16-49f289f2903c.mp3",
+      "filename": "f5c1f434-7343-4e07-9f16-49f289f2903c.mp3"
+    },
+    "cover": {
+      "fileId": "69455119-6a14-4e94-be98-33dcbff71286",
+      "type": "image/jpeg",
+      "path": "storage/cover/69455119-6a14-4e94-be98-33dcbff71286-69455119-6a14-4e94-be98-33dcbff71286.jpg",
+      "filename": "69455119-6a14-4e94-be98-33dcbff71286.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "d5074a44-daae-4224-b8b5-2cf792743407",
+    "titre": "Lady Gaga - Just Dance (Audio)",
+    "artiste": "Luiz Domínguez",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 4.033333333333333,
+    "dateSortie": "2020-04-23T00:00:00Z",
+    "audio": {
+      "fileId": "b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f",
+      "type": "audio/mpeg",
+      "path": "storage/music/b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f-b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f.mp3",
+      "filename": "b2fe14d8-4d6e-4d9c-afc7-e79c81ff976f.mp3"
+    },
+    "cover": {
+      "fileId": "5f5c77ca-de59-43a6-9813-53145e122183",
+      "type": "image/jpeg",
+      "path": "storage/cover/5f5c77ca-de59-43a6-9813-53145e122183-5f5c77ca-de59-43a6-9813-53145e122183.jpg",
+      "filename": "5f5c77ca-de59-43a6-9813-53145e122183.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "a5784802-564b-4fa5-b1c2-7e5d4c325fbb",
+    "titre": "AC/DC - Highway to Hell (Official Video)",
+    "artiste": "AC/DC",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.45,
+    "dateSortie": "2012-11-11T00:00:00Z",
+    "audio": {
+      "fileId": "af7ecde9-865c-4ec4-917b-6e1bf1a07214",
+      "type": "audio/mpeg",
+      "path": "storage/music/af7ecde9-865c-4ec4-917b-6e1bf1a07214-af7ecde9-865c-4ec4-917b-6e1bf1a07214.mp3",
+      "filename": "af7ecde9-865c-4ec4-917b-6e1bf1a07214.mp3"
+    },
+    "cover": {
+      "fileId": "e052c491-c30b-4933-a19d-892596d0174c",
+      "type": "image/jpeg",
+      "path": "storage/cover/e052c491-c30b-4933-a19d-892596d0174c-e052c491-c30b-4933-a19d-892596d0174c.jpg",
+      "filename": "e052c491-c30b-4933-a19d-892596d0174c.jpg"
+    },
+    "Event": "Musique_Published"
+  },
+  {
+    "musicId": "4683fae2-97b9-4183-826b-0e52535d9435",
+    "titre": "SABATON - Soldier Of Heaven (Official Music Video)",
+    "artiste": "\u003cnil\u003e",
+    "album": "\u003cnil\u003e",
+    "genre": "\u003cnil\u003e",
+    "duree": 3.6333333333333333,
+    "dateSortie": "2022-01-07T00:00:00Z",
+    "audio": {
+      "fileId": "e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a",
+      "type": "audio/mpeg",
+      "path": "storage/music/e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a-e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a.mp3",
+      "filename": "e8eba4e8-e8d8-4d3b-b1f4-76ee82452d8a.mp3"
+    },
+    "cover": {
+      "fileId": "373ae049-6aff-4bb9-ab96-46d848a71806",
+      "type": "image/jpeg",
+      "path": "storage/cover/373ae049-6aff-4bb9-ab96-46d848a71806-373ae049-6aff-4bb9-ab96-46d848a71806.jpg",
+      "filename": "373ae049-6aff-4bb9-ab96-46d848a71806.jpg"
+    },
+    "Event": "Musique_Published"
+  }
+]

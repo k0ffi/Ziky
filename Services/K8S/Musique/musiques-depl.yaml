@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: musiques-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: musiqueservice
+  template:
+    metadata:
+      labels:
+        app: musiqueservice
+    spec:
+      containers:
+        - name: musiqueservice
+          image: k0ffi/musiqueservice:latest
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_HTTP_PORTS
+              value: ""
+            - name: ASPNETCORE_HTTPS_PORTS
+              value: ""
+            - name: Kestrel__Endpoints__Http__Url
+              value: "http://0.0.0.0:9866"
+            - name: Kestrel__Endpoints__Http__Protocols
+              value: "Http1"
+            - name: Kestrel__Endpoints__Grpc__Url
+              value: "http://0.0.0.0:50051"
+            - name: Kestrel__Endpoints__Grpc__Protocols
+              value: "Http2"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: musiqueservice-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: musiqueservice
+  ports:
+  - name: musiqueservice
+    protocol: TCP  
+    port: 50051
+    targetPort: 50051
+  - name: signalr
+    protocol: TCP
+    port: 9866
+    targetPort: 9866
+

@@ -1,0 +1,16 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: youtube-signalr-route
+  namespace: default
+spec:
+  parentRefs:
+    - name: api-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /sendLink
+      backendRefs:
+        - name: youtubeservice-clusterip-srv
+          port: 45678

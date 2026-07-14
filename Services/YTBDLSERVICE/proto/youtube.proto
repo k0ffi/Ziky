@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package youtube;
+
+option go_package = "YTBDLSERVICE/proto;youtube";
+
+service YoutubeService {
+  rpc SendLink (YoutubeRequest) returns (Ack);
+}
+
+message YoutubeRequest {
+  string url = 1;
+  int32 id = 2;
+}
+
+message Ack {
+  string status = 1;
+}
+
+
