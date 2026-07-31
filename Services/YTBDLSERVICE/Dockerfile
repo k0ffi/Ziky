@@ -26,6 +26,6 @@ COPY --from=build /app/ytbservice .
 EXPOSE 45678 8080
 
 ENV STORAGE_SERVICE_URL=http://storageservice-clusterip-srv:9000
-ENV RABBITMQ_URL=amqp://guest:guest@rabbitmq-cluster-ip-srv:5672/
+# RABBITMQ_URL est injectée au déploiement (K8S Secret rabbitmq-secret), jamais en dur dans l'image.
 
 CMD ["./ytbservice"]

@@ -17,7 +17,10 @@ spec:
           image: k0ffi/searchservice:latest
           env:
             - name: YOUTUBE_API_KEY
-              value: ""   # ⚠️ À renseigner avec ta vraie clé YouTube Data API v3
+              valueFrom:
+                secretKeyRef:
+                  name: youtube-secret
+                  key: YOUTUBE_API_KEY
 ---
 apiVersion: v1
 kind: Service

@@ -23,3 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 obj/
+bin/
+out/
+
+# Secrets — ne jamais committer
+*.secret.yaml
+.env
+.env.*
+!.env.example

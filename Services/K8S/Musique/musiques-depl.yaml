@@ -30,6 +30,36 @@ spec:
               value: "http://0.0.0.0:50051"
             - name: Kestrel__Endpoints__Grpc__Protocols
               value: "Http2"
+            - name: ConnectionStrings__MusiquesConn
+              valueFrom:
+                secretKeyRef:
+                  name: mssql-secret
+                  key: MUSIQUE_CONN
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_SECRET
+            - name: JWT_ISSUER
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_ISSUER
+            - name: JWT_AUDIENCE
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_AUDIENCE
+            - name: RabbitMQUsername
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-secret
+                  key: RABBITMQ_DEFAULT_USER
+            - name: RabbitMQPassword
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-secret
+                  key: RABBITMQ_DEFAULT_PASS
 ---
 apiVersion: v1
 kind: Service

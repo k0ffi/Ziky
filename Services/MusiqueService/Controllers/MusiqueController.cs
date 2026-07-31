@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MusiqueService.Data;
 using MusiqueService.Dtos;
@@ -13,6 +14,7 @@ namespace MusiqueService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize] // écriture authentifiée ; les GET sont publics via [AllowAnonymous]
     public class MusiqueController : ControllerBase
     {
         private readonly IMusiqueRepo _repository;
@@ -34,6 +36,7 @@ namespace MusiqueService.Controllers
 
         // GET: api/Musique
         [HttpGet]
+        [AllowAnonymous]
         public ActionResult<IEnumerable<MusiqueReadDto>> GetAllMusique()
         {
             var musiqueItems = _repository.GetAllMusique();
@@ -42,6 +45,7 @@ namespace MusiqueService.Controllers
 
         // GET: api/Musique/{id}
         [HttpGet("{id}", Name = "GetMusiqueById")]
+        [AllowAnonymous]
         public ActionResult<MusiqueReadDto> GetMusiqueById(Guid id)
         {
             var musiqueItem = _repository.GetMusiqueById(id);

@@ -127,7 +127,7 @@ func uploadFileToStorage(filePath, fileID, fileType string) (string, error) {
 func publishToRabbit(info MusicInfo) error {
 	rabbitmqURL := os.Getenv("RABBITMQ_URL")
 	if rabbitmqURL == "" {
-		rabbitmqURL = "amqp://guest:guest@localhost:5672/"
+		return fmt.Errorf("RABBITMQ_URL manquante : définissez la variable d'environnement")
 	}
 	conn, err := amqp.Dial(rabbitmqURL)
 	if err != nil {

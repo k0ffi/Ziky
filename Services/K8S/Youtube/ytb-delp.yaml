@@ -19,7 +19,10 @@ spec:
             - name: STORAGE_SERVICE_URL
               value: "http://storageservice-clusterip-srv:9000"
             - name: RABBITMQ_URL
-              value: "amqp://guest:guest@rabbitmq-cluster-ip-srv:5672/"
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-secret
+                  key: RABBITMQ_URL
 ---
 apiVersion: v1
 kind: Service

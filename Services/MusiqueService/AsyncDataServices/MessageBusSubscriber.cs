@@ -34,7 +34,13 @@ namespace MusiqueService.AsyncDataServices{
 
         private void InitializeRabbitMQ()
         {
-            var factory = new ConnectionFactory() { HostName = _configuration["RabbitMQHost"], Port = int.Parse(_configuration["RabbitMQPort"])};
+            var factory = new ConnectionFactory()
+            {
+                HostName = _configuration["RabbitMQHost"],
+                Port = int.Parse(_configuration["RabbitMQPort"]),
+                UserName = _configuration["RabbitMQUsername"] ?? "guest",
+                Password = _configuration["RabbitMQPassword"] ?? "guest"
+            };
 
             _connection = factory.CreateConnection();
             _channel = _connection.CreateModel();

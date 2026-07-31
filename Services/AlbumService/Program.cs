@@ -8,6 +8,9 @@ using AlbumService.AsyncDataServices;
 using AlbumService.EventProcessing;
 using AlbumService.Hubs;
 using AutoMapper;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using MongoDB.Bson.Serialization;
@@ -55,6 +58,30 @@ builder.Services.AddSignalR();
 builder.Services.AddGrpc();
 builder.Services.AddGrpcReflection();
 
+// 🔐 Authentification JWT (même secret que UserService, injecté via env)
+var jwtSecret = Environment.GetEnvironmentVariable("JWT_SECRET")
+    ?? throw new InvalidOperationException("JWT_SECRET manquant : définissez la variable d'environnement.");
+var jwtIssuer = Environment.GetEnvironmentVariable("JWT_ISSUER") ?? "ripostify-userservice";
+var jwtAudience = Environment.GetEnvironmentVariable("JWT_AUDIENCE") ?? "ripostify-clients";
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opts =>
+    {
+        opts.RequireHttpsMetadata = false; // TODO: true quand TLS actif
+        opts.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret))
+        };
+    });
+builder.Services.AddAuthorization();
+
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -89,6 +116,9 @@ else
 
 // CORS 
 app.UseCors("AllowFront");
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 app.MapGrpcService<GrpcAlbumService>();

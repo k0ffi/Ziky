@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AlbumService.Data;
 using AlbumService.Dtos;
@@ -9,6 +10,7 @@ namespace AlbumService.Controllers
 {
      [Route("api/[controller]")]
      [ApiController]
+    [Authorize] // écriture authentifiée ; les GET sont publics via [AllowAnonymous]
     public class AlbumController : ControllerBase
     {
        
@@ -32,6 +34,7 @@ namespace AlbumService.Controllers
 
          // GET: api/album
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<AlbumModel>>> GetAll()
         {
             var albums = await _albumService.GetAsync();
@@ -40,6 +43,7 @@ namespace AlbumService.Controllers
 
         // GET: api/album/{id}
         [HttpGet("{id:length(24)}")]
+        [AllowAnonymous]
         public async Task<ActionResult<AlbumModel>> GetById(Guid id)
         {
             var album = await _albumService.GetAsync(id);

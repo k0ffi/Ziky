@@ -12,10 +12,8 @@ import (
 	"github.com/rs/cors"
 )
 
-const (
-	// ⚠️ Clé API YouTube — à sécuriser en prod
-	YouTubeAPIKey = "AIzaSyBaic8cBHjEEYASdaqnsOA5A82yiUFEe54"
-)
+// youTubeAPIKey est chargée depuis la variable d'environnement YOUTUBE_API_KEY au démarrage.
+var youTubeAPIKey string
 
 // ✅ Structure envoyée au front
 type YTVideo struct {
@@ -67,7 +65,7 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 	youtubeURL := fmt.Sprintf(
 		"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=10&q=%s&key=%s",
 		q,
-		YouTubeAPIKey,
+		youTubeAPIKey,
 	)
 
 	// 📡 Appel API YouTube
@@ -115,10 +113,12 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	// 📌 Si une clé est définie via ENV, utilise-la
-	if key := os.Getenv("YOUTUBE_API_KEY"); key != "" {
-		log.Println("✅ Clé API chargée depuis l'environnement")
+	// 📌 La clé API est obligatoire et provient uniquement de l'environnement
+	youTubeAPIKey = os.Getenv("YOUTUBE_API_KEY")
+	if youTubeAPIKey == "" {
+		log.Fatal("❌ YOUTUBE_API_KEY manquante : définissez la variable d'environnement avant de démarrer le service")
 	}
+	log.Println("✅ Clé API chargée depuis l'environnement")
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/search", searchHandler)

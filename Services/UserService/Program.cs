@@ -60,21 +60,22 @@ namespace UserService
                     opts.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
                     opts.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
                 })
-                //TODO: CHANGE THESE VALUES!!!
-                //These settings are super insecure. DO NOT USE THESE IN PRODUCTION.
                 .AddJwtBearer(opts =>
                 {
                     opts.SaveToken = true;
-                    opts.RequireHttpsMetadata = false;
+                    opts.RequireHttpsMetadata = false; // TODO: passer à true quand le TLS sera actif au gateway
                     opts.TokenValidationParameters = new TokenValidationParameters()
                     {
-                        ValidateIssuer = false,
-                        ValidateAudience = false,
-                        ValidateLifetime = false,
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                        ClockSkew = TimeSpan.FromMinutes(1),
                         ValidAudience = builder.Configuration["JWT:ValidAudience"],
                         ValidIssuer = builder.Configuration["JWT:ValidIssuer"],
                         IssuerSigningKey =
-                            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:Secret"]!))
+                            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:Secret"]
+                                ?? throw new InvalidOperationException("JWT:Secret manquant : définissez la variable d'environnement JWT_SECRET.")))
                     };
                 });
 

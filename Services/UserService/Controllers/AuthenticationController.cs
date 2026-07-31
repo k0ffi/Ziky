@@ -103,7 +103,7 @@ namespace UserService.Controllers
             var token = CreateToken(claims.ToList());
             var refreshToken = GenerateRefreshToken();
 
-            _ = int.TryParse(_configuration["Jwt:RefreshTokenExpirationDays"], out int refreshTokenExpirationDays);
+            _ = int.TryParse(_configuration["JWT:RefreshTokenValidityInDays"], out int refreshTokenExpirationDays);
             
             user.RefreshToken = refreshToken;
             user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(refreshTokenExpirationDays);

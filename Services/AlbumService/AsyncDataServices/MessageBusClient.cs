@@ -20,7 +20,9 @@ namespace AlbumService.AsyncDataServices
             var factory = new ConnectionFactory()
             {
                 HostName = _configuration["RabbitMQHost"],
-                Port = int.Parse(_configuration["RabbitMQPort"])
+                Port = int.Parse(_configuration["RabbitMQPort"]),
+                UserName = _configuration["RabbitMQUsername"] ?? "guest",
+                Password = _configuration["RabbitMQPassword"] ?? "guest"
             };
             Console.WriteLine($"--> HostName "+ _configuration["RabbitMQHost"]) ; 
             try
