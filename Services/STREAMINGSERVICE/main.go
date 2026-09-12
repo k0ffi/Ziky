@@ -20,7 +20,7 @@ type SongMessage struct {
 func listenRabbitMQ(ch chan<- string) {
 	rabbitmqURL := os.Getenv("RABBITMQ_URL")
 	if rabbitmqURL == "" {
-		rabbitmqURL = "amqp://guest:guest@localhost:5672/"
+		rabbitmqURL = "amqp://***REDACTED***@localhost:5672/"
 	}
 	conn, err := amqp.Dial(rabbitmqURL)
 	if err != nil {

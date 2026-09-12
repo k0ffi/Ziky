@@ -1,69 +1,18 @@
-# React + TypeScript + Vite
+# Ripostify / Ziky
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application musicale réunissant lecture audio, bibliothèque, playlists, recherche YouTube, téléchargement et reconnaissance musicale. Le dossier local porte le nom Ripostify ; le dépôt GitHub est `k0ffi/Ziky`.
 
-Currently, two official plugins are available:
+## Documentation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Cartographie du projet](docs/CARTOGRAPHIE.md) : composants, services, flux, données et écarts constatés dans le code.
+- [Architecture Kubernetes](docs/K8S-ARCHITECTURE.md) : documentation historique, à lire avec les corrections de la cartographie.
+- [Spécifications des services](docs/specs/)
+- [Historique des changements](docs/CHANGELOG.md)
 
-## Expanding the ESLint configuration
+## Interface locale
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Installer les dépendances avec `npm install`, définir `VITE_GATEWAY_URL` dans un fichier `.env.local`, puis lancer `npm run dev` (port 3000). Cette variable désigne la passerelle backend ; sa valeur dépend de votre environnement.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+`npm run build` produit le site et les fichiers PWA dans `build/`. `npm run preview` permet de prévisualiser cette compilation.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Le backend nécessite ses propres services et bases de données. Voir la cartographie avant d'utiliser `startall.sh` : ce script ne démarre pas toute l'infrastructure et modifie potentiellement les modules Go.
